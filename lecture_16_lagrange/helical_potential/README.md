@@ -4,7 +4,7 @@ A particle moves in three dimensions under the potential $U=U_0\rho\cos(\varphi-
 
 For $m=1\,\mathrm{kg}$, $U_0=0.6\,\mathrm{N}$, $R=0.6\,\mathrm{m}$ and $b=7.5\,\mathrm{m}$, the positive-frequency exact helix satisfies $\Omega=1\,\mathrm{rad/s}$ and $v=\Omega b/(2\pi)$. The independent Cartesian integration checks the analytical trajectory and the conservation of energy and screw momentum in both runs; the absolute sampled errors in the two invariants remain below $10^{-13}$ in their respective SI units over 120 seconds.
 
-The simulation permits changing the initial condition between the exact helix and the perturbed orbit. At six seconds the perturbed radius is approximately $0.433\,\mathrm{m}$ and its axial coordinate is $7.458\,\mathrm{m}$.
+The simulation displays the trajectory in a rotatable three-dimensional perspective, with a cylindrical reference grid and synchronized transverse projection. Drag to orbit, scroll to zoom, and use Reset view to restore the camera. The cyan trajectory shows the exact solution, the amber path shows the integrated motion; the Trail and Force controls toggle their respective overlays. The grid is a visual guide, not a physical boundary, and axial distances are displayed at one quarter of the transverse scale for clarity. The simulation permits changing the initial condition between the exact helix and the perturbed orbit. At six seconds the perturbed radius is approximately $0.433\,\mathrm{m}$ and its axial coordinate is $7.458\,\mathrm{m}$.
 
 ## Materials
 
