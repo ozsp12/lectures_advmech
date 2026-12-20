@@ -1,6 +1,10 @@
 # Lecture 42 · Ideal fluids and circulation
 
+## Introduction
+
 When does circulation follow a material loop? Circulation measures the line integral of fluid velocity around an oriented closed curve. Vorticity describes local rotation, and Stokes’ theorem relates its flux through a spanning surface to circulation around the boundary. Kelvin’s theorem adds a time-dependent question by asking what happens when the same fluid particles carry the curve along.
+
+## Worked Example — Circulation in rigid rotation
 
 Consider steady rigid rotation $\mathbf v=(-\Omega y,\Omega x,0)$. On a circle of radius $R$ centered on the axis and oriented counterclockwise as viewed from above, the tangential component is $\Omega R$. Thus
 
@@ -10,7 +14,7 @@ $$
 
 The vorticity is $2\Omega\mathbf e_z$, whose flux through the disk gives the same result. A material circle retains its radius in this flow, so its circulation stays constant.
 
-Derive the evolution of circulation for smooth inviscid barotropic flow with conservative body forces. Test the result on steady rigid rotation at constant density.
+*Further exercise.* Derive the evolution of circulation for smooth inviscid barotropic flow with conservative body forces. Test the result on steady rigid rotation at constant density.
 
 Batchelor (1967). *An Introduction to Fluid Dynamics*. [`Batchelor1967`](../references/#batchelor1967).
 

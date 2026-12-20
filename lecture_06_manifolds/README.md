@@ -1,6 +1,10 @@
 # Lecture 06 · Configuration manifolds and differential forms
 
+## Introduction
+
 Where do velocities and momenta live? A constraint can curve the space of possible configurations even when the surrounding space is Euclidean. At a given configuration, admissible velocities form a tangent space. A momentum covector assigns a scalar to each such velocity, so its coordinate components must compensate for changes in the components of the velocity.
+
+## Worked Example — A tangent vector at the north pole
 
 For a particle on a sphere of radius $R$, differentiate the constraint along a trajectory and evaluate it at the north pole $\mathbf{r}=(0,0,R)$. The result is
 
@@ -10,7 +14,7 @@ $$
 
 Any velocity $(u,w,0)$ is admissible there. The one-form $2\,dx-dy$ evaluates to $2u-w$ on that velocity, even though longitude is undefined at the pole.
 
-Describe the tangent plane of a sphere by differentiating its defining constraint. In a regular spherical chart, evaluate a one-form on a tangent vector and check invariance under a coordinate rescaling.
+*Further exercise.* Describe the tangent plane of a sphere by differentiating its defining constraint. In a regular spherical chart, evaluate a one-form on a tangent vector and check invariance under a coordinate rescaling.
 
 Lee (2013). *Introduction to Smooth Manifolds*. [`Lee2013`](../references/#lee2013).
 

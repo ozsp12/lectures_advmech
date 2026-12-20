@@ -1,6 +1,10 @@
 # Lecture 14 · Constraints and virtual work
 
+## Introduction
+
 Which forces disappear in a virtual displacement? An ideal constraint can exert a substantial force while contributing zero virtual work. The admissible virtual displacements are evaluated at a fixed instant and lie tangent to the constraint surface. Projecting the equations onto those directions removes the unknown normal reactions and leaves an equation for the allowed motion.
+
+## Worked Example — A block on a frictionless incline
 
 A block of mass $m$ slides on a fixed frictionless plane inclined at angle $\alpha$ to the horizontal. Taking $s$ positive downhill, the normal reaction is perpendicular to every admissible displacement. D’Alembert’s principle gives
 
@@ -10,7 +14,7 @@ $$
 
 At $30^\circ$ the acceleration is $g/2$. The normal equation still determines the reaction $mg\cos\alpha$, which is needed to check contact.
 
-For a bead on a fixed smooth hoop, identify the admissible virtual displacements. Project Newton’s law onto the tangent and recover the reaction from the normal equation.
+*Further exercise.* For a bead on a fixed smooth hoop, identify the admissible virtual displacements. Project Newton’s law onto the tangent and recover the reaction from the normal equation.
 
 Lanczos (1970). *The Variational Principles of Mechanics*. [`Lanczos1970`](../references/#lanczos1970).
 

@@ -1,6 +1,10 @@
 # Lecture 02 · Curves and moving frames
 
+## Introduction
+
 How can a particle accelerate at constant speed? A speedometer records how rapidly arc length accumulates along a trajectory. The direction of travel is carried separately by the unit tangent. Differentiating the product of speed and tangent splits acceleration into a tangential part and a normal part, which can be measured even when the speedometer reading stays fixed.
+
+## Worked Example — Acceleration at constant speed
 
 Consider a particle tracing a circle of radius $R$ at constant angular speed $\omega$. Twice differentiating $\mathbf{r}(t)=R(\cos\omega t,\sin\omega t)$ gives
 
@@ -10,7 +14,7 @@ $$
 
 At $6\,\mathrm{m/s}$ on a circle of radius $3\,\mathrm{m}$, the acceleration is $12\,\mathrm{m/s^2}$ toward the center. The curvature $1/R$ accounts for the entire acceleration.
 
-Parametrize a circular helix. Compute its unit tangent, curvature and torsion, then recover the acceleration at constant speed. Check the circular limit.
+*Further exercise.* Parametrize a circular helix. Compute its unit tangent, curvature and torsion, then recover the acceleration at constant speed. Check the circular limit.
 
 do Carmo (1976). *Differential Geometry of Curves and Surfaces*. [`Carmo1976`](../references/#carmo1976).
 

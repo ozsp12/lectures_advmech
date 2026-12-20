@@ -1,6 +1,10 @@
 # Lecture 03 · Curvilinear coordinates and the metric
 
+## Introduction
+
 Why does a polar basis contribute to acceleration? In polar coordinates the coordinate increments have different physical meanings. An increment in radius directly measures a length, whereas an angular increment sweeps an arc whose length depends on the distance to the origin. The metric records this dependence and determines how coordinate rates enter the kinetic energy.
+
+## Worked Example — Speed in polar coordinates
 
 For a particle at radius $r=2\,\mathrm{m}$ moving outward at $3\,\mathrm{m/s}$ with angular velocity $2\,\mathrm{rad/s}$, the radial and transverse velocities are perpendicular. The line element $ds^2=dr^2+r^2d\theta^2$ gives
 
@@ -10,7 +14,7 @@ $$
 
 The transverse contribution alone is $4\,\mathrm{m/s}$. At twice the radius the same angular rate would double that contribution.
 
-Derive the plane polar line element from Cartesian coordinates. Differentiate the position vector twice, retaining the derivatives of the moving basis and identify the radial and transverse accelerations.
+*Further exercise.* Derive the plane polar line element from Cartesian coordinates. Differentiate the position vector twice, retaining the derivatives of the moving basis and identify the radial and transverse accelerations.
 
 Riley, Hobson, Bence (2006). *Mathematical Methods for Physics and Engineering*. [`Riley2006`](../references/#riley2006).
 

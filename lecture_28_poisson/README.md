@@ -1,6 +1,10 @@
 # Lecture 28 · Poisson brackets and generators
 
+## Introduction
+
 How does angular momentum generate rotations? Poisson brackets express the infinitesimal change of a phase-space observable under a canonical transformation. The Hamiltonian generates time evolution, while angular momentum generates rotations. Fixing the order of the arguments is essential because exchanging them reverses the direction of the transformation.
+
+## Worked Example — An infinitesimal rotation about the vertical axis
 
 Use $\delta f=\epsilon\{f,G\}$ and choose $G=L_z=xp_y-yp_x$. Since the bracket of a coordinate with $G$ differentiates $G$ with respect to the corresponding momentum,
 
@@ -10,7 +14,7 @@ $$
 
 At $(1,0)$ the displacement is $(0,\epsilon)$, as expected for a positive rotation. The first-order change of $x^2+y^2$ vanishes everywhere.
 
-Compute the brackets of the third angular momentum component with Cartesian positions and momenta. Recover the infinitesimal rotation and check closure of the angular momentum algebra.
+*Further exercise.* Compute the brackets of the third angular momentum component with Cartesian positions and momenta. Recover the infinitesimal rotation and check closure of the angular momentum algebra.
 
 José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998).
 
