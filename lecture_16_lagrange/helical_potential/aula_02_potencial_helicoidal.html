@@ -1,223 +1,265 @@
 <!doctype html>
-<html lang="en-US">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>General Mechanics · Lecture 02 | Motion in a Helical Potential</title>
+<title>Motion in a Helical Potential | Simulation</title>
 <style>
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --page: #f1f4f6;
+    --paper: #fff;
+    --ink: #192637;
+    --muted: #526373;
+    --rule: #dbe2e8;
+    --navy: #102032;
+    --teal: #17627c;
+    --blue-text: #0b6887;
+    --amber-text: #8d4e18;
     font-family: system-ui, "Segoe UI", sans-serif;
-    background: #08131f;
-    color: #e8f0f6;
-    --muted: #adc1cf;
-    --cyan: #91deef;
-    --amber: #ffc37c;
-    --rule: #344b5e;
+    font-synthesis: none;
+    background: var(--page);
+    color: var(--ink);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; }
-  .wrap {
-    width: min(1440px, 100%);
-    margin: auto;
-    padding: clamp(12px, 2vw, 23px) clamp(12px, 2.6vw, 36px) 14px;
-  }
-  @media (min-width: 850px) and (min-height: 550px) {
-    .wrap { max-width: calc(177.7778vh - 170px); }
-  }
-  .stage {
-    position: relative;
-    overflow: hidden;
-    border-radius: 13px;
-    background: #08131f;
-    outline-offset: 3px;
-  }
-  .frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    container-type: inline-size;
-    background: #122333;
-  }
-  .stage:fullscreen, .stage.expanded {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-  }
-  .stage.expanded { position: fixed; inset: 0; z-index: 2; }
-  .stage:fullscreen .frame, .stage.expanded .frame { width: min(100vw, 177.7778vh); }
-  .stage:focus { outline: none; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .scene-header {
-    position: absolute;
-    inset: 6.6% 5% auto;
-    pointer-events: none;
-  }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  select { cursor: pointer; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid #08749a; outline-offset: 3px; }
+  .wrap { width: min(1400px, 100%); margin: auto; padding: 35px clamp(14px, 3.2vw, 48px) 30px; }
+  .header { display: flex; align-items: baseline; gap: 18px; justify-content: space-between; }
   h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -.045em;
+    font-size: clamp(2.35rem, 4.4vw, 3.8rem);
     margin: 0;
-    font: 400 max(18px, 3.55cqw)/1.04 Georgia, "Times New Roman", serif;
-    letter-spacing: -.023em;
+    line-height: 1.05;
   }
-  .scene-header p {
-    margin: .58cqw 0 0;
-    color: var(--muted);
-    font-size: max(9px, 1.42cqw);
-  }
-  .readings {
-    position: absolute;
-    inset: auto 5% 5.8%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--rule);
-    padding-top: 1.35cqw;
-    margin: 0;
-    pointer-events: none;
-  }
-  .reading + .reading { padding-left: 2.2cqw; border-left: 1px solid var(--rule); }
-  dt { color: var(--muted); font-size: max(8px, 1.36cqw); }
-  dd {
-    margin: .24cqw 0 0;
-    font-size: max(13px, 2.65cqw);
-    font-variant-numeric: tabular-nums;
-    font-weight: 630;
-    white-space: nowrap;
-  }
-  .horizontal { color: var(--cyan); }
-  .angular { color: var(--amber); }
-  .unit { font-size: .65em; font-weight: 450; margin-left: .2em; }
-  .controls {
+  .course { color: var(--muted); font-size: .82rem; margin: 0; }
+  .grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 18px; align-items: start; }
+  .card { min-width: 0; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+  .display { overflow: hidden; }
+  .scene-head {
+    color: #e9eff5;
+    background: var(--navy);
+    padding: 13px 17px 10px;
+    border-bottom: 1px solid #324455;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-top: 11px;
-  }
-  button, select {
-    color: inherit;
-    background: #132536;
-    border: 1px solid var(--rule);
-    padding: 8px 11px;
-    border-radius: 7px;
-    min-height: 38px;
-    cursor: pointer;
-    font: inherit;
-    font-size: .85rem;
-  }
-  button:hover, select:hover { background: #203a50; }
-  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-  #play {
-    min-width: 96px;
-    background: var(--cyan);
-    border-color: var(--cyan);
-    color: #0d2939;
-    font-weight: 700;
-  }
-  #play:hover { background: #b2e9f5; }
-  .chooser { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .79rem; }
-  .chooser select { color: #e8f0f6; }
-  #fullscreen { margin-left: auto; }
-  .exit-video {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 1;
-  }
-  canvas { cursor: grab; touch-action: none; }
-  canvas.dragging { cursor: grabbing; }
-  .toggle { white-space: nowrap; padding: 5px; }
-  .toggle input { accent-color: var(--cyan); }
-  .stage:fullscreen { cursor: default; }
-  .stage.expanded .exit-video { display: block; }
-  .foot {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 6px 16px;
-    font-size: .76rem;
-    color: var(--muted);
+    gap: 8px 16px;
+    flex-wrap: wrap;
   }
-  .foot p { margin: 0; }
-  a { color: var(--cyan); text-underline-offset: 3px; }
-  @media (max-width: 600px) {
-    #fullscreen { margin-left: 0; }
-    .stage { border-radius: 8px; }
+  h2 { font-size: 1rem; margin: 0; font-weight: 650; }
+  .legend { display: flex; align-items: center; gap: 7px 14px; flex-wrap: wrap; font-size: .75rem; color: #c4d1df; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 14px; height: 2px; border-radius: 2px; background: #81d4ee; }
+  .legend .particle-mark i { width: 8px; height: 8px; background: #ffc078; border-radius: 50%; }
+  #scene { background: #0d1a29; height: clamp(300px, 31vw, 425px); outline-offset: -4px; }
+  #scene.orbit { cursor: grab; touch-action: pan-y; }
+  #scene.dragging { cursor: grabbing; }
+  #scene:fullscreen { width: 100vw; height: 100vh; }
+  canvas { display: block; width: 100%; }
+  .transport { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 15px; border-bottom: 1px solid var(--rule); }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 1px solid #cad5de;
+    border-radius: 7px;
+    padding: 6px 12px;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: .83rem;
+    font-weight: 630;
+  }
+  .button:hover { background: #edf3f7; }
+  .primary { background: var(--teal); border-color: var(--teal); color: white; }
+  .primary:hover { background: #104c64; border-color: #104c64; }
+  #play { min-width: 84px; }
+  .transport-options { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-left: auto; font-size: .78rem; color: var(--muted); }
+  .speed { display: flex; align-items: center; gap: 6px; }
+  .trail-toggle { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .trail-toggle input { accent-color: var(--teal); margin: 0; }
+  select, input[type="number"] {
+    border: 1px solid #cbd6df;
+    border-radius: 7px;
+    background: #f8fafb;
+    color: var(--ink);
+  }
+  .speed select { min-height: 32px; padding: 3px 5px; }
+  .error { margin: 0; padding: 9px 15px; font-size: .82rem; background: #fdf0e9; color: #8e3e18; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+  .stat { padding: 11px 14px 12px; min-width: 0; }
+  .stat + .stat { border-left: 1px solid var(--rule); }
+  .stat dt { font-size: .75rem; color: var(--muted); }
+  .stat dd { margin: 3px 0 0; font-size: clamp(.82rem, 1.3vw, 1.05rem); font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat dd .unit { color: var(--muted); margin-left: 3px; font-size: .68em; font-weight: 450; }
+  .plot { margin-top: 16px; padding: 12px 14px 3px; }
+  .plot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .plot-head p { margin: 0; font-size: .75rem; color: var(--muted); }
+  #history { height: 182px; }
+  aside { padding: 17px; }
+  form { margin: 0; }
+  fieldset { border: 0; border-top: 1px solid var(--rule); padding: 10px 0 0; margin: 17px 0 0; min-width: 0; }
+  fieldset legend { font-size: .8rem; font-weight: 620; padding-right: 7px; color: var(--muted); }
+  .form-label { display: block; font-size: .77rem; color: var(--muted); margin-top: 12px; margin-bottom: 5px; }
+  #preset { width: 100%; height: 36px; padding: 5px 8px; font-size: .82rem; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 10px; }
+  .fields label { display: block; min-width: 0; }
+  .symbol { display: block; font-size: .82rem; margin: 0 0 3px; }
+  .symbol small { margin-left: 3px; color: var(--muted); font-size: .69rem; }
+  input[type="number"] { width: 100%; min-width: 0; min-height: 33px; padding: 5px 7px; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  #apply { width: 100%; margin-top: 15px; }
+  #apply:disabled { cursor: default; opacity: .62; background: #edf2f5; color: var(--muted); border-color: var(--rule); }
+  .form-note { font-size: .73rem; color: var(--muted); line-height: 1.45; margin: 9px 0 0; }
+  details { margin-top: 16px; padding: 0 15px; }
+  summary { cursor: pointer; font-size: .86rem; font-weight: 630; padding: 12px 0; }
+  .model { font-size: .88rem; color: var(--muted); line-height: 1.6; padding: 0 0 4px; }
+  .model p { margin: 0 0 10px; }
+  .equations {
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    color: var(--ink);
+    background: #eef3f6;
+    border-left: 2px solid #83aaba;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  footer { margin-top: 16px; color: var(--muted); font-size: .77rem; line-height: 1.55; }
+  @media (max-width: 970px) {
+    .grid { grid-template-columns: minmax(0, 1fr) 262px; gap: 12px; }
+    aside { padding: 14px; }
+  }
+  @media (max-width: 740px) {
+    .wrap { padding-top: 23px; }
+    .header { display: block; }
+    .course { margin-top: 6px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .transport-options { margin-left: 0; }
+    .stat { padding: 10px 9px; }
+    #scene { height: clamp(250px, 57vw, 395px); }
+  }
+  @media (max-width: 405px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
   }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <section id="stage" class="stage" tabindex="-1" aria-labelledby="scene-title">
-    <div class="frame">
-      <canvas id="drawing" role="img" aria-label="Interactive three-dimensional particle trajectory and transverse projection. Cyan marks the exact helix; amber marks the particle."></canvas>
-      <header class="scene-header">
-        <h1 id="scene-title">Motion in a Helical Potential</h1>
-        <p>Screw symmetry · exact and perturbed trajectories</p>
-      </header>
-      <dl class="readings" aria-label="Instantaneous values">
-        <div class="reading">
-          <dt>Time</dt>
-          <dd><span id="time">0.00</span><span class="unit">s</span></dd>
+  <header class="header">
+    <h1>Motion in a Helical Potential</h1>
+    <p class="course">Physics 110A · UC San Diego</p>
+  </header>
+
+  <section id="simulation" class="grid" aria-labelledby="scene-title">
+    <div>
+      <section class="card display" aria-labelledby="scene-title">
+        <div class="scene-head">
+          <h2 id="scene-title">Three-dimensional view</h2>
+          <div class="legend" aria-label="Legend">
+            <span><i aria-hidden="true"></i><span id="structure-label">Phase curve at ρ = 1 m</span></span>
+            <span class="particle-mark"><i aria-hidden="true"></i>Particle of mass m</span>
+          </div>
         </div>
-        <div class="reading">
-          <dt>Radial distance · ρ</dt>
-          <dd class="horizontal"><span id="radius">0.60</span><span class="unit">m</span></dd>
+        <canvas id="scene" role="img" aria-label="Particle in a helical potential">Three-dimensional view of the particle.</canvas>
+        <div class="transport" aria-label="Playback controls">
+          <button id="play" class="button primary" type="button">Play</button>
+          <button id="reset" class="button" type="button">Reset</button>
+          <button id="step" class="button" type="button" title="Advance one second of physical time">Step 1 s</button>
+          <button id="fullscreen" class="button" type="button">Full screen</button>
+          <div class="transport-options">
+            <label class="speed">Speed
+              <select id="speed">
+                <option value=".25">0.25×</option>
+                <option value=".5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <label class="trail-toggle"><input type="checkbox" id="trail" checked> Trail</label>
+          </div>
         </div>
-        <div class="reading">
-          <dt>Axial position · z</dt>
-          <dd class="angular"><span id="axial">0.00</span><span class="unit">m</span></dd>
+        <p id="error" class="error" role="alert" hidden></p>
+        <dl class="stats" id="stats" aria-label="Simulation state"></dl>
+      </section>
+
+      <section class="card plot" aria-labelledby="plot-title">
+        <div class="plot-head">
+          <h2 id="plot-title">Time series</h2>
+          <p>12 s window</p>
         </div>
-      </dl>
+        <canvas id="history" role="img" aria-label="Time series of ρ and z">Time series of the coordinates.</canvas>
+      </section>
     </div>
-    <button id="exit-video" class="exit-video" type="button">Exit video mode</button>
+
+    <aside class="card" aria-labelledby="parameters-title">
+      <h2 id="parameters-title">Configuration</h2>
+      <form id="parameters">
+        <label class="form-label" for="preset">Presets</label>
+        <select id="preset"></select>
+        <fieldset>
+          <legend>Physical parameters</legend>
+          <div class="fields" id="physical-fields"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Initial conditions</legend>
+          <div class="fields" id="initial-fields"></div>
+        </fieldset>
+        <button id="apply" class="button" type="submit" disabled>Apply and reset</button>
+        <p class="form-note" id="condition-note"></p>
+      </form>
+    </aside>
   </section>
 
-  <div class="controls" role="group" aria-label="Simulation controls">
-    <button id="play" type="button">Play</button>
-    <button id="reset" type="button">Reset</button>
-    <label class="chooser">Initial conditions
-      <select id="start">
-        <option value="exact">Exact helix</option>
-        <option value="perturbed">Perturbed orbit</option>
-      </select>
-    </label>
-    <label class="chooser">Speed
-      <select id="speed">
-        <option value="0.25">0.25×</option>
-        <option value="0.5">0.5×</option>
-        <option value="1" selected>1×</option>
-      </select>
-    </label>
-    <button id="camera-reset" type="button">Reset view</button>
-    <label class="chooser toggle"><input type="checkbox" id="trail" checked> Trail</label>
-    <label class="chooser toggle"><input type="checkbox" id="force"> Force</label>
-    <button id="fullscreen" type="button">Full screen</button>
-  </div>
-  <div class="foot">
-    <p>Space: play/pause · → next second · R reset · F full screen · drag to orbit</p>
-    <p>UC San Diego, 2007 · <a href="https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf#page=3" target="_blank" rel="noopener noreferrer">Physics 110A, problem 2</a></p>
-  </div>
-  <noscript><p>Enable JavaScript to run the simulation.</p></noscript>
-</main>
+  <details class="card">
+    <summary>Equations and numerical method</summary>
+    <div id="helix-equations" class="model">
+      <p>With <i>κ</i> = 2π/<i>b</i>, the Cartesian potential is also regular on the axis <i>ρ</i> = 0. The reference curve marks the phase <i>φ</i> = <i>κz</i> on a cylinder of radius 1 m; it is a geometric guide, not a constraint or the exact orbit at radius 0.6 m. The particle has three degrees of freedom, and its trail follows its trajectory.</p>
+      <div class="equations">
+        <div><i>U</i> = <i>U</i>₀(<i>x</i> cos(<i>κz</i>) + <i>y</i> sin(<i>κz</i>))</div>
+        <div><i>mẍ</i> = −<i>U</i>₀ cos(<i>κz</i>), &nbsp; <i>mÿ</i> = −<i>U</i>₀ sin(<i>κz</i>)</div>
+        <div><i>mz̈</i> = <i>U</i>₀<i>κ</i>(<i>x</i> sin(<i>κz</i>) − <i>y</i> cos(<i>κz</i>))</div>
+      </div>
+      <p>The energy <i>E</i> = <i>T</i> + <i>U</i> and the Noether charge <i>Λ</i> = <i>m</i>(<i>xẏ</i> − <i>yẋ</i> + <i>ż</i>/<i>κ</i>) are conserved.</p>
+      <p>In the constant-radius orbit, <i>φ</i> = <i>κz</i> and <i>U</i>₀ = <i>mρ</i>(<i>κż</i>)². The transverse force is centripetal and <i>z̈</i> = 0.</p>
+    </div>
+    <p class="model">Integration uses fourth-order Runge–Kutta with a local error estimate from two half-steps. The maximum accepted substep is 1/480 s. Step 1 s advances one second in physical time. The indicators show absolute deviations of conserved quantities from their initial values.</p>
+  </details>
 
+  <footer>UC San Diego. <a href="https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf">Physics 110A, Midterm Exam #2</a>, 2007, problem 2.</footer>
+</main>
 <script>
 "use strict";
-
 const TAU = 2 * Math.PI;
-const parameters = { m: 1, U0: .6, b: 7.5 };
-const axialSpeed = parameters.b / TAU;
-const initialConditions = {
-  exact: [.6, 0, 0, 0, .60, axialSpeed],
-  perturbed: [.6, 0, 0, 0, .64, axialSpeed]
+const RECORD_INTERVAL = 1 / 60;
+const MAX_TRIAL_STEP = 1 / 240;
+const HISTORY_SECONDS = 12;
+const TRAIL_SECONDS = 5;
+const CAMERA = { yaw: -.55, elevation: .32 };
+const COLORS = {
+  background: "#0d1a29",
+  grid: "#1b2c3f",
+  axis: "#577188",
+  light: "#d4e3ef",
+  secondary: "#9bb0c4",
+  blue: "#91d9ed",
+  amber: "#ffc078",
+  plotBlue: "#1d7798",
+  plotAmber: "#a85d26"
 };
-const STEP = 1 / 480;
-const SAMPLE_STRIDE = 16;
-const MAX_SAMPLES = 480;
 
-function derivatives([x, y, z, vx, vy, vz], p) {
+function helixDerivative([x, y, z, vx, vy, vz], p) {
   const kappa = TAU / p.b;
   const cosine = Math.cos(kappa * z);
   const sine = Math.sin(kappa * z);
@@ -225,317 +267,654 @@ function derivatives([x, y, z, vx, vy, vz], p) {
   return [vx, vy, vz, -slope * cosine, -slope * sine, slope * kappa * (x * sine - y * cosine)];
 }
 
-function rk4(state, step, p) {
-  const k1 = derivatives(state, p);
-  const k2 = derivatives(state.map((value, i) => value + step * k1[i] / 2), p);
-  const k3 = derivatives(state.map((value, i) => value + step * k2[i] / 2), p);
-  const k4 = derivatives(state.map((value, i) => value + step * k3[i]), p);
+function helixEnergy([x, y, z, vx, vy, vz], p) {
+  const phase = TAU * z / p.b;
+  const potential = p.U0 * (x * Math.cos(phase) + y * Math.sin(phase));
+  return p.m * (vx * vx + vy * vy + vz * vz) / 2 + potential;
+}
+
+function helixCharge([x, y, , vx, vy, vz], p) {
+  return p.m * (x * vy - y * vx + p.b * vz / TAU);
+}
+
+function rk4(derivative, state, step, parameters) {
+  const k1 = derivative(state, parameters);
+  const k2 = derivative(state.map((value, i) => value + step * k1[i] / 2), parameters);
+  const k3 = derivative(state.map((value, i) => value + step * k2[i] / 2), parameters);
+  const k4 = derivative(state.map((value, i) => value + step * k3[i]), parameters);
   return state.map((value, i) => value + step * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
 }
 
-const WIDTH = 1280;
-const HEIGHT = 720;
-const CYAN = "#91deef";
-const AMBER = "#ffc37c";
-const SILVER = "#a5bacb";
-const GUIDE = "#54728a";
+function advanceState(model, state, parameters, duration) {
+  let remaining = duration;
+  let trialStep = MAX_TRIAL_STEP;
+  let attempts = 0;
 
-const camera = {yaw: -.58, elevation: .37, roll: -1.12, zoom: 1};
-const defaultCamera = {...camera};
-const clamp = (x, a, b) => Math.max(a, Math.min(b,x));
-const rad = .6;
-function write(ctx,text,x,y,{color=SILVER,size=18,align="left",font="system-ui, sans-serif",weight=400}={}) {
-  ctx.font=weight+" "+size+"px "+font; ctx.textAlign=align; ctx.textBaseline="middle";
-  ctx.fillStyle=color; ctx.fillText(text,x,y);
-}
-function stroke(ctx,points,color,width=1,dash=[]) {
-  if(points.length<2)return;
-  ctx.beginPath(); ctx.moveTo(points[0][0],points[0][1]);
-  for(let i=1;i<points.length;i++)ctx.lineTo(points[i][0],points[i][1]);
-  ctx.strokeStyle=color; ctx.lineWidth=width; ctx.setLineDash(dash);ctx.stroke();ctx.setLineDash([]);
-}
-function point(ctx,x,y,r,color) {
-  ctx.beginPath();ctx.arc(x,y,r,0,TAU);ctx.fillStyle=color;ctx.fill();
-}
-function arrow3(ctx,a,b,color,width=2,head=9) {
-  stroke(ctx,[a,b],color,width);
-  const t=Math.atan2(b[1]-a[1],b[0]-a[0]);
-  ctx.beginPath();ctx.moveTo(b[0],b[1]);
-  ctx.lineTo(b[0]-head*Math.cos(t-.39),b[1]-head*Math.sin(t-.39));
-  ctx.lineTo(b[0]-head*Math.cos(t+.39),b[1]-head*Math.sin(t+.39));
-  ctx.closePath();ctx.fillStyle=color;ctx.fill();
-}
-function drawScene(ctx,state,historyPoints) {
-  const [x,y,z]=state, kappa=TAU/parameters.b;
-  const bg=ctx.createLinearGradient(0,0,WIDTH,HEIGHT);
-  bg.addColorStop(0,"#10283c");bg.addColorStop(1,"#0a1726");ctx.fillStyle=bg;ctx.fillRect(0,0,WIDTH,HEIGHT);
-  const panel={x:42,y:134,w:842,h:447};
-  const inset={x:910,y:134,w:328,h:447};
-  ctx.fillStyle="#0b1928";ctx.beginPath();ctx.roundRect(panel.x,panel.y,panel.w,panel.h,12);ctx.fill();
-  ctx.beginPath();ctx.roundRect(inset.x,inset.y,inset.w,inset.h,12);ctx.fill();
-  ctx.strokeStyle="#294154";ctx.lineWidth=1;ctx.stroke();
-  write(ctx,"3D trajectory",62,156,{size:18,color:"#c8d9e6",weight:600});
-  write(ctx,"Drag to orbit · scroll to zoom",861,156,{size:15,align:"right",color:"#8ca8bd"});
-  write(ctx,"Transverse projection",931,156,{size:18,weight:600,color:"#c8d9e6"});
-  const zMin=Math.max(-2,z-10.8),zMax=zMin+17.5,zCenter=(zMin+zMax)/2;
-  const [cy,sy]=[Math.cos(camera.yaw),Math.sin(camera.yaw)];
-  const [ce,se]=[Math.cos(camera.elevation),Math.sin(camera.elevation)];
-  const [cr,sr]=[Math.cos(camera.roll),Math.sin(camera.roll)];
-  const axScale=.25; // display only: one axial metre has one quarter of the radial scale
-  const nominal=106*camera.zoom, focal=12;
-  const radialExtent=Math.max(.9,Math.hypot(x,y),...historyPoints.filter(p=>p[2]>=zMin&&p[2]<=zMax).map(p=>Math.hypot(p[0],p[1])));
-  const scale=nominal/Math.max(1,radialExtent/1.10);
-  function project(p) {
-    const [u,v,w]=p;
-    const a=u*cy-v*sy, d=u*sy+v*cy, zz=(w-zCenter)*axScale;
-    const up=zz*ce-d*se, depth=d*ce+zz*se;
-    const perspective=focal/(focal-depth);
-    const xx=a*cr-up*sr, yy=a*sr+up*cr;
-    return [463+scale*perspective*xx,361-scale*perspective*yy,depth,perspective];
-  }
-  function circle(r,zz,n=80) {return Array.from({length:n+1},(_,i)=>[r*Math.cos(TAU*i/n),r*Math.sin(TAU*i/n),zz]);}
-  let segments=[];
-  function add(points,{color="#27465a",width=1,fade=false,dash=[]}={}) {
-    for(let i=1;i<points.length;i++){
-      const a=project(points[i-1]),b=project(points[i]);
-      segments.push({a,b,depth:(a[2]+b[2])/2,color,width,fade,dash});
+  while (remaining > 1e-14) {
+    if (++attempts > 480) {
+      throw new Error("The integrator reached its subdivision limit for these conditions.");
     }
+    const h = Math.min(remaining, trialStep, MAX_TRIAL_STEP, model.stepLimit(state, parameters));
+    const fullStep = rk4(model.derivative, state, h, parameters);
+    const midpoint = rk4(model.derivative, state, h / 2, parameters);
+    const halfSteps = rk4(model.derivative, midpoint, h / 2, parameters);
+
+    // The difference between one full and two half steps estimates the fifth-order local error.
+    let error = 0;
+    for (let i = 0; i < state.length; i++) {
+      const tolerance = 1e-11 + 1e-10 * Math.max(Math.abs(state[i]), Math.abs(halfSteps[i]));
+      error = Math.max(error, Math.abs(halfSteps[i] - fullStep[i]) / (15 * tolerance));
+    }
+    if (!Number.isFinite(error)) {
+      throw new Error("The numerical state exceeded available precision.");
+    }
+    if (error <= 1) {
+      state = halfSteps;
+      remaining -= h;
+    }
+    trialStep = h * Math.max(.2, Math.min(2, .9 / error ** .2));
   }
-  const shell=Math.max(.95,radialExtent*1.06);
-  ctx.save();ctx.beginPath();ctx.rect(panel.x+8,panel.y+38,panel.w-16,panel.h-65);ctx.clip();
-  // Depth-sorted cylindrical lattice and exact orbit. A wireframe is rendered rather than a physical constraint.
-  const rings=[];
-  for(let mark=Math.ceil(zMin/(parameters.b/4))*(parameters.b/4);mark<=zMax;mark+=parameters.b/4)rings.push(mark);
-  for(const mark of [zMin,...rings,zMax])add(circle(shell,mark),{color:"#2e4d60",width:1,fade:true});
-  for(let i=0;i<8;i++){const phi=TAU*i/8; const xx=shell*Math.cos(phi),yy=shell*Math.sin(phi);
-    add([[xx,yy,zMin],[xx,yy,zMax]],{color:"#26475b",width:1,fade:true});}
-  add([[0,0,zMin],[0,0,zMax]],{color:"#7292a7",width:1.5});
-  // Constant-phase reference is shown at R=0.6 m, not at the cylinder radius.
-  const ref=Array.from({length:350},(_,i)=>{const w=zMin+(zMax-zMin)*i/349;return [rad*Math.cos(kappa*w),rad*Math.sin(kappa*w),w]});
-  add(ref,{color:"#58cbe6",width:2.6,fade:true});
-  const trail=[...historyPoints,state].filter(p=>p[2]>=zMin&&p[2]<=zMax);
-  if(showTrail.checked)add(trail,{color:"#ffb866",width:4,fade:true});
-  segments.sort((a,b)=>a.depth-b.depth);
-  for(const seg of segments){ctx.globalAlpha=seg.fade?clamp(.44+(seg.depth+1.5)*.16,.30,1):1;stroke(ctx,[seg.a,seg.b],seg.color,seg.width,seg.dash);}
-  ctx.globalAlpha=1;
-  const axisEnd=project([0,0,zMax]);const axisPrev=project([0,0,zMax-.8]);arrow3(ctx,axisPrev,axisEnd,"#a1b8c7",1.7,9);
-  write(ctx,"z",axisEnd[0]+9,axisEnd[1]-6,{size:20,color:"#c5d6e3",font:"Georgia"});
-  const base=project([0,0,zMin]);
-  for(const [p,label] of [[[shell*1.15,0,zMin],"x"],[[0,shell*1.15,zMin],"y"]]){
-    const tip=project(p);arrow3(ctx,base,tip,"#7896aa",1.5,8);
-    write(ctx,label,tip[0]+7,tip[1]+7,{size:20,color:"#b7cbd9",font:"Georgia"});
-  }
-  const center=project([0,0,z]), a=project(state);
-  stroke(ctx,[center,a],"#d1aa72",1.6,[4,5]);
-  const exactAtZ=project([rad*Math.cos(kappa*z),rad*Math.sin(kappa*z),z]);
-  point(ctx,exactAtZ[0],exactAtZ[1],4.5,"#62d8ec");
-  if(showForce.checked) {
-    const f=derivatives(state,parameters).slice(3); const n=Math.hypot(...f);
-    if(n>0){const tip=project([x+.40*f[0]/n,y+.40*f[1]/n,z+.40*f[2]/n]);arrow3(ctx,a,tip,"#e2e9f1",2.5,10);write(ctx,"F",tip[0]+10,tip[1]-7,{size:18,color:"#e2e9f1",font:"Georgia"});}
-  }
-  const glow=ctx.createRadialGradient(a[0]-2,a[1]-2,0,a[0],a[1],22);
-  glow.addColorStop(0,"rgba(255,191,101,.7)");glow.addColorStop(1,"rgba(255,177,75,0)");
-  point(ctx,a[0],a[1],22,glow);
-  const orb=ctx.createRadialGradient(a[0]-3,a[1]-4,1,a[0],a[1],10);
-  orb.addColorStop(0,"#fff6dc");orb.addColorStop(.35,"#ffd189");orb.addColorStop(1,"#d77b28");point(ctx,a[0],a[1],10,orb);
-  ctx.restore();
-  // Legend and explicitly labelled anisotropic scale.
-  stroke(ctx,[[62,556],[95,556]],"#58cbe6",3);write(ctx,"Exact helix",104,556,{size:15,color:"#a9dbe4"});
-  stroke(ctx,[[245,556],[278,556]],"#ffb866",4);write(ctx,"Particle path",287,556,{size:15,color:"#f7c78d"});
-  write(ctx,"Axial scale: ¼ radial · mesh is a guide",861,556,{size:14,align:"right",color:"#8ba5b7"});
-  // Fixed-scale transverse inset, with the same physical R and current state.
-  const cx=1074, yy=320, R=117/Math.max(.90,Math.hypot(x,y)*1.2), toXY=p=>[cx+R*p[0],yy-R*p[1]];
-  for(const r of [.3,.6,.9]){
-    ctx.beginPath();ctx.arc(cx,yy,R*r,0,TAU);ctx.strokeStyle=r===.6?"#52cce6":"#283f52";ctx.lineWidth=r===.6?2.2:1;ctx.setLineDash(r===.6?[]:[3,5]);ctx.stroke();ctx.setLineDash([]);
-  }
-  arrow3(ctx,[cx-132,yy],[cx+132,yy],"#456379",1.2,7);
-  arrow3(ctx,[cx,yy+132],[cx,yy-132],"#456379",1.2,7);
-  write(ctx,"x",cx+143,yy-11,{size:16,font:"Georgia"});write(ctx,"y",cx+13,yy-135,{size:16,font:"Georgia"});
-  ctx.save();ctx.beginPath();ctx.rect(inset.x+8,inset.y+34,inset.w-16,285);ctx.clip();
-  if(showTrail.checked)stroke(ctx,trail.slice(-190).map(toXY),"#c88848",2.4);
-  const xy=toXY(state);stroke(ctx,[[cx,yy],xy],"#ffca86",1.7,[4,4]);point(ctx,...xy,7,"#ffc67b");point(ctx,xy[0]-1.4,xy[1]-1.8,2,"#fff1ca");
-  ctx.restore();
-  write(ctx,"R = 0.60 m",931,476,{size:17,color:"#95d8e6"});
-  const phi=Math.atan2(y,x), psi=Math.atan2(Math.sin(phi-kappa*z),Math.cos(phi-kappa*z));
-  write(ctx,"Phase ψ",931,510,{size:16,color:"#a4b9c8"});
-  write(ctx,format(psi,3)+" rad",1218,510,{size:20,align:"right",color:"#ffc67b",weight:600});
-  write(ctx,"Pitch b",931,545,{size:16,color:"#a4b9c8"});
-  write(ctx,"7.50 m",1218,545,{size:20,align:"right",color:"#c8d9e6",weight:600});
+  return state;
 }
 
+const orbitBase = {
+  m: 1, U0: .6, b: 7.5, x0: .6, y0: 0, z0: 0, vx0: 0, vy0: .6, vz0: 7.5 / TAU
+};
 
-const get = id => document.getElementById(id);
-const stage = get("stage");
-const canvas = get("drawing");
-const ctx = canvas.getContext("2d");
-const playButton = get("play");
-const fullscreenButton = get("fullscreen");
-const startingPoint = get("start");
-const speedControl = get("speed");
-const showTrail = get("trail");
-const showForce = get("force");
-const timeReading = get("time");
-const radiusReading = get("radius");
-const axialReading = get("axial");
-let state = initialConditions[startingPoint.value].slice();
-let historyPoints = [state];
-let steps = 0;
-let playing = false;
-let request = 0;
-let previousFrame = null;
-let owedTime = 0;
+const MODEL = {
+    derivative: helixDerivative,
+    energy: helixEnergy,
+    charge: helixCharge,
+    stepLimit: ([x, y, , , , vz], p) => {
+      const kappa = TAU / p.b;
+      const phaseRate = kappa * Math.abs(vz);
+      const localRate = kappa * Math.sqrt(Math.abs(p.U0 / p.m) * Math.hypot(x, y));
+      return .15 / Math.max(1, phaseRate, localRate);
+    },
+    initial: p => [p.x0, p.y0, p.z0, p.vx0, p.vy0, p.vz0],
+    position: state => state.slice(0, 3),
+    series: ([x, y, z]) => [Math.hypot(x, y), z],
+    seriesLabels: ["ρ (m)", "z (m)"],
+    minimumPlotSpan: [.1, .5],
+    controls: [
+      [
+        ["m", "m", "kg", "Particle mass", .05, 20],
+        ["U0", "U₀", "N", "Potential coefficient", -20, 20],
+        ["b", "b", "m", "Helical pitch", .5, 20]
+      ],
+      [
+        ["x0", "x₀", "m", "Initial x position", -10, 10],
+        ["vx0", "ẋ₀", "m/s", "Initial x velocity", -15, 15],
+        ["y0", "y₀", "m", "Initial y position", -10, 10],
+        ["vy0", "ẏ₀", "m/s", "Initial y velocity", -15, 15],
+        ["z0", "z₀", "m", "Initial z position", -10, 10],
+        ["vz0", "ż₀", "m/s", "Initial z velocity", -15, 15]
+      ]
+    ],
+    presets: [
+      ["Exact helix", orbitBase],
+      ["Perturbed orbit", { ...orbitBase, vy0: .64 }],
+      ["General perturbation", { ...orbitBase, y0: .16, vx0: .18, vy0: .47, vz0: 1.28 }],
+      ["Launch on axis", { ...orbitBase, x0: 0, vy0: .4 }]
+    ],
+    title: "Three-dimensional view",
+    structureLabel: "Phase curve at ρ = 1 m",
+    sceneAria: "Particle in the helical potential. Drag or use the arrow keys to orbit.",
+    note: "Drag the 3D view or use arrow keys with the canvas focused.",
+    metrics: [["Time t", "s"], ["Axial position z", "m"], ["|ΔE|", "J"], ["|ΔΛ|", "kg·m²/s"]]
+};
 
-function format(value, decimals) {
-  const rounded = Math.abs(value) < .5 * 10 ** -decimals ? 0 : value;
-  return rounded.toFixed(decimals).replace("-", "−");
+function newRun(model, parameters, presetIndex, camera = { ...CAMERA }) {
+  const state = model.initial(parameters);
+  const energy = model.energy(state, parameters);
+  const charge = model.charge?.(state, parameters);
+  return {
+    model, parameters, presetIndex, state, energy, charge, camera,
+    draft: null,
+    tick: 0,
+    trail: [model.position(state, parameters)],
+    history: [[0, ...model.series(state)]]
+  };
 }
 
-function render() {
+function tickRun(run) {
+  run.state = advanceState(run.model, run.state, run.parameters, RECORD_INTERVAL);
+  run.tick++;
+  if (run.tick % 2 === 0) {
+    run.trail.push(run.model.position(run.state, run.parameters));
+    if (run.trail.length > TRAIL_SECONDS * 30 + 1) run.trail.shift();
+  }
+  if (run.tick % 4 === 0) {
+    run.history.push([run.tick * RECORD_INTERVAL, ...run.model.series(run.state)]);
+    if (run.history.length > HISTORY_SECONDS * 15 + 2) run.history.shift();
+  }
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function number(value, digits) {
+  return (Math.abs(value) < .5 * 10 ** -digits ? 0 : value).toFixed(digits).replace("-", "−");
+}
+
+function deviation(value) {
+  return value === 0 ? "0" : value.toExponential(1).replace("e-", "e−");
+}
+
+function displayFrame(canvas, context) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
   const density = Math.min(window.devicePixelRatio || 1, 3);
-  const deviceWidth = Math.max(1, Math.round(canvas.clientWidth * density));
-  const deviceHeight = Math.max(1, Math.round(canvas.clientHeight * density));
+  const deviceWidth = Math.round(width * density);
+  const deviceHeight = Math.round(height * density);
   if (canvas.width !== deviceWidth || canvas.height !== deviceHeight) {
     canvas.width = deviceWidth;
     canvas.height = deviceHeight;
   }
-  ctx.setTransform(deviceWidth / WIDTH, 0, 0, deviceHeight / HEIGHT, 0, 0);
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  drawScene(ctx, state, historyPoints);
-  timeReading.textContent = format(steps * STEP, 2);
-  radiusReading.textContent = format(Math.hypot(state[0], state[1]), 3);
-  axialReading.textContent = format(state[2], 2);
+  context.setTransform(density, 0, 0, density, 0, 0);
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  return { width, height };
 }
 
-function requestFrame() {
-  if (!request) request = requestAnimationFrame(frame);
+function line(ctx, x1, y1, x2, y2, color, thickness = 1) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = thickness;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
 }
 
-function advanceOneStep() {
-  state = rk4(state, STEP, parameters);
-  steps++;
-  if (steps % SAMPLE_STRIDE === 0) {
-    historyPoints.push(state);
-    if (historyPoints.length > MAX_SAMPLES) historyPoints.shift();
+function label(ctx, message, x, y, options = {}) {
+  const { color = COLORS.light, size = 13, align = "left", font = "system-ui", weight = 500 } = options;
+  ctx.font = weight + " " + size + "px " + font;
+  ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillText(message, x, y);
+}
+
+function disk(ctx, x, y, radius, color) {
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, TAU);
+  ctx.fillStyle = color;
+  ctx.fill();
+}
+
+function arrow(ctx, x1, y1, x2, y2, color, thickness = 1.3, head = 6) {
+  const direction = Math.atan2(y2 - y1, x2 - x1);
+  line(ctx, x1, y1, x2, y2, color, thickness);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - head * Math.cos(direction - .45), y2 - head * Math.sin(direction - .45));
+  ctx.lineTo(x2 - head * Math.cos(direction + .45), y2 - head * Math.sin(direction + .45));
+  ctx.closePath();
+  ctx.fill();
+}
+
+function gridBackground(ctx, width, height) {
+  ctx.fillStyle = COLORS.background;
+  ctx.fillRect(0, 0, width, height);
+  ctx.beginPath();
+  for (let x = (width / 2) % 24; x < width; x += 24) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
+  }
+  for (let y = (height / 2) % 24; y < height; y += 24) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.strokeStyle = COLORS.grid;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+}
+
+function scaleBar(ctx, scale, height) {
+  const goal = 60 / scale;
+  const power = 10 ** Math.floor(Math.log10(goal));
+  const steps = [1, 2, 5];
+  const magnitude = (steps.findLast(step => step * power <= goal) ?? 1) * power;
+  const span = scale * magnitude;
+  const x = 15;
+  const y = height - 17;
+  line(ctx, x, y, x + span, y, COLORS.secondary, 1.2);
+  line(ctx, x, y - 3, x, y + 3, COLORS.secondary, 1.2);
+  line(ctx, x + span, y - 3, x + span, y + 3, COLORS.secondary, 1.2);
+  const digits = Math.max(0, -Math.floor(Math.log10(magnitude)));
+  label(ctx, number(magnitude, digits) + " m", x + span + 7, y, { color: COLORS.secondary, size: 11 });
+}
+
+function drawTrail(ctx, trail, endPosition, project) {
+  const points = [...trail, endPosition];
+  if (points.length < 2) return;
+  let previous = project(points[0]);
+  for (let i = 1; i < points.length; i++) {
+    const current = project(points[i]);
+    const opacity = .055 + .58 * i / points.length;
+    line(ctx, ...previous, ...current, "rgba(255, 192, 120, " + opacity + ")", 1.8);
+    previous = current;
   }
 }
 
-function advanceToSecond() {
-  owedTime = 0;
-  const ticksPerSecond = Math.round(1 / STEP);
-  const target = steps + ticksPerSecond - steps % ticksPerSecond;
-  while (steps < target) advanceOneStep();
-  setPlaying(false);
-  requestFrame();
+function particle(ctx, x, y) {
+  disk(ctx, x, y, 12, "rgba(255, 192, 120, .15)");
+  disk(ctx, x, y, 6.5, COLORS.amber);
+  disk(ctx, x - 2, y - 2, 1.5, "#fff4df");
 }
 
-function frame(timestamp) {
-  request = 0;
-  if (playing) {
-    if (previousFrame !== null) {
-      owedTime += Math.min((timestamp - previousFrame) / 1000, .15) * Number(speedControl.value);
+function helixCamera(width, height, run, showTrail) {
+  const position = run.model.position(run.state, run.parameters);
+  const { b } = run.parameters;
+  const { yaw, elevation } = run.camera;
+  const zFocus = position[2];
+  const halfSpan = .6 * b;
+  let radialExtent = Math.max(1.45, Math.hypot(position[0], position[1]));
+  if (showTrail) {
+    for (const [x, y, z] of run.trail) {
+      if (Math.abs(z - zFocus) <= halfSpan) radialExtent = Math.max(radialExtent, Math.hypot(x, y));
     }
-    previousFrame = timestamp;
-    // Evita perder um passo por arredondamento nos limites de quadro.
-    const ticks = Math.floor((owedTime + 1e-10) / STEP);
-    for (let i = 0; i < ticks; i++) advanceOneStep();
-    owedTime = Math.max(0, owedTime - ticks * STEP);
-    requestFrame();
+  }
+  const [cosYaw, sinYaw] = [Math.cos(yaw), Math.sin(yaw)];
+  const [cosElevation, sinElevation] = [Math.cos(elevation), Math.sin(elevation)];
+  const scale = Math.min(
+    (height - 67) / (2 * (halfSpan * cosElevation + radialExtent * sinElevation)),
+    (width - 66) / (2 * radialExtent)
+  );
+  const project = ([x, y, z]) => {
+    const horizontal = cosYaw * x - sinYaw * y;
+    const depth = sinYaw * x + cosYaw * y;
+    const vertical = (z - zFocus) * cosElevation - depth * sinElevation;
+    return [width / 2 + scale * horizontal, height * .49 - scale * vertical];
+  };
+  return { project, scale, zMin: zFocus - halfSpan, zMax: zFocus + halfSpan };
+}
+
+function drawPhaseCurve(ctx, project, zMin, zMax, pitch) {
+  const phasePosition = z => [Math.cos(TAU * z / pitch), Math.sin(TAU * z / pitch), z];
+  let previous = project(phasePosition(zMin));
+  for (let i = 1; i <= 144; i++) {
+    const z = zMin + (zMax - zMin) * i / 144;
+    const current = project(phasePosition(z));
+    line(ctx, ...previous, ...current, "rgba(145, 217, 237, .75)", 1.8);
+    previous = current;
+  }
+}
+
+function drawCrossSection(ctx, width, height, position) {
+  const [x, y] = position;
+  const radius = 39;
+  const cx = width - 65;
+  const cy = height - 66;
+  disk(ctx, cx, cy, radius + 13, "#122437");
+  const scale = radius / Math.max(1.2, Math.hypot(x, y) * 1.12);
+  ctx.beginPath();
+  ctx.arc(cx, cy, scale, 0, TAU);
+  ctx.strokeStyle = COLORS.axis;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  arrow(ctx, cx - radius, cy, cx + radius, cy, COLORS.axis, 1, 4);
+  arrow(ctx, cx, cy + radius, cx, cy - radius, COLORS.axis, 1, 4);
+  label(ctx, "x", cx + radius + 4, cy - 6, { size: 11, color: COLORS.secondary });
+  label(ctx, "y", cx + 6, cy - radius - 4, { size: 11, color: COLORS.secondary });
+  disk(ctx, cx + x * scale, cy - y * scale, 4, COLORS.amber);
+  label(ctx, "xy projection", cx, height - 8, { align: "center", size: 10, color: COLORS.secondary });
+}
+
+function drawHelix(ctx, width, height, run, showTrail) {
+  const { project, scale, zMin, zMax } = helixCamera(width, height, run, showTrail);
+  const position = run.model.position(run.state, run.parameters);
+  const base = project([0, 0, zMin]);
+  const top = project([0, 0, zMax]);
+  const zGrid = zMin + (zMax - zMin) * .045;
+  ctx.setLineDash([3, 6]);
+  for (let i = 0; i < 4; i++) {
+    const phi = TAU * i / 4;
+    const [x, y] = [Math.cos(phi), Math.sin(phi)];
+    line(ctx, ...project([x, y, zMin]), ...project([x, y, zMax]), "#2b4157");
+  }
+  ctx.setLineDash([]);
+
+  ctx.beginPath();
+  for (let i = 0; i <= 72; i++) {
+    const phi = TAU * i / 72;
+    const point = project([Math.cos(phi), Math.sin(phi), zGrid]);
+    if (i === 0) ctx.moveTo(...point);
+    else ctx.lineTo(...point);
+  }
+  ctx.strokeStyle = COLORS.axis;
+  ctx.lineWidth = 1;
+  ctx.stroke();
+  const reference = project([0, 0, zGrid]);
+  const xTip = project([1.35, 0, zGrid]);
+  const yTip = project([0, 1.35, zGrid]);
+  arrow(ctx, ...reference, ...xTip, COLORS.axis, 1, 5);
+  arrow(ctx, ...reference, ...yTip, COLORS.axis, 1, 5);
+  label(ctx, "x", xTip[0] + 6, xTip[1], { size: 11, color: COLORS.secondary });
+  label(ctx, "y", yTip[0] + 5, yTip[1] + 7, { size: 11, color: COLORS.secondary });
+  arrow(ctx, ...base, ...top, COLORS.axis, 1, 6);
+  label(ctx, "z", top[0] + 9, top[1], { size: 12, color: COLORS.secondary });
+
+  drawPhaseCurve(ctx, project, zMin, zMax, run.parameters.b);
+  if (showTrail) {
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(0, 14, width, height - 42);
+    ctx.clip();
+    drawTrail(ctx, run.trail, position, project);
+    ctx.restore();
+  }
+  particle(ctx, ...project(position));
+  if (width > 510) drawCrossSection(ctx, width, height, position);
+  scaleBar(ctx, scale, height);
+}
+
+function plotDomain(points, index, minimumSpan) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const point of points) {
+    min = Math.min(min, point[index]);
+    max = Math.max(max, point[index]);
+  }
+  const middle = (min + max) / 2;
+  const spread = Math.max(max - min, minimumSpan) * 1.16;
+  const power = 10 ** Math.floor(Math.log10(spread / 2));
+  const step = ([1, 2, 5, 10].find(value => value * power >= spread / 2) ?? 10) * power;
+  const bottom = Math.floor((middle - spread / 2) / step) * step;
+  const top = Math.ceil((middle + spread / 2) / step) * step;
+  return { bottom, top, step };
+}
+
+function drawHistory(ctx, width, height, run) {
+  ctx.clearRect(0, 0, width, height);
+  const now = run.tick * RECORD_INTERVAL;
+  const recent = [now, ...run.model.series(run.state)];
+  const points = run.history[run.history.length - 1][0] === now ? run.history : [...run.history, recent];
+  const start = Math.max(0, now - HISTORY_SECONDS);
+  const left = 56;
+  const right = width - 14;
+  const plotHeight = (height - 48) / 2;
+  const toX = time => left + (time - start) / HISTORY_SECONDS * (right - left);
+  const palette = [COLORS.plotBlue, COLORS.plotAmber];
+
+  for (let j = 0; j < 2; j++) {
+    const index = j + 1;
+    const top = 14 + j * (plotHeight + 12);
+    const bottom = top + plotHeight;
+    const limits = plotDomain(points, index, run.model.minimumPlotSpan[j]);
+    const toY = value => bottom - (value - limits.bottom) / (limits.top - limits.bottom) * plotHeight;
+    const digits = Math.max(0, -Math.floor(Math.log10(limits.step) + 1e-9));
+    for (let level = limits.bottom; level <= limits.top + limits.step / 100; level += limits.step) {
+      const y = toY(level);
+      const isZero = Math.abs(level) < limits.step / 1e6;
+      line(ctx, left, y, right, y, isZero ? "#bbcad5" : "#e3e9ee");
+      label(ctx, number(level, digits), left - 6, y, { color: "#536779", size: 10, align: "right" });
+    }
+
+    for (let i = 0; i <= 4; i++) {
+      const x = toX(start + i * HISTORY_SECONDS / 4);
+      line(ctx, x, top, x, bottom, "#e3e9ee");
+    }
+    label(ctx, run.model.seriesLabels[j], left + 6, top - 7, { color: palette[j], size: 11, weight: 650 });
+    ctx.save();
+    ctx.beginPath();
+    ctx.rect(left - 1, top - 1, right - left + 2, plotHeight + 2);
+    ctx.clip();
+    ctx.strokeStyle = palette[j];
+    ctx.lineWidth = 1.75;
+    ctx.beginPath();
+    for (const [i, point] of points.entries()) {
+      const x = toX(point[0]);
+      const y = toY(point[index]);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    disk(ctx, toX(recent[0]), toY(recent[index]), 3, palette[j]);
+    ctx.restore();
+  }
+
+  for (let i = 0; i <= 4; i++) {
+    const time = start + i * HISTORY_SECONDS / 4;
+    label(ctx, number(time, start === 0 ? 0 : 1), toX(time), height - 13,
+      { color: "#536779", size: 10, align: "center" });
+  }
+  label(ctx, "t (s)", 2, height - 13, { color: "#536779", size: 10 });
+}
+
+const select = id => document.getElementById(id);
+const scene = select("scene");
+const historyCanvas = select("history");
+const sceneContext = scene.getContext("2d");
+const historyContext = historyCanvas.getContext("2d");
+const form = select("parameters");
+const preset = select("preset");
+const applyButton = select("apply");
+const playButton = select("play");
+const speed = select("speed");
+const trailCheckbox = select("trail");
+const stats = select("stats");
+const errorMessage = select("error");
+let run = newRun(MODEL, MODEL.presets[0][1], 0);
+let playing = false;
+let frameRequest = 0;
+let lastTime = null;
+let timeOwed = 0;
+let metricValues = [];
+let drag = null;
+
+function render() {
+  const { width, height } = displayFrame(scene, sceneContext);
+  gridBackground(sceneContext, width, height);
+  drawHelix(sceneContext, width, height, run, trailCheckbox.checked);
+  const graph = displayFrame(historyCanvas, historyContext);
+  drawHistory(historyContext, graph.width, graph.height, run);
+
+  const energyError = deviation(Math.abs(run.model.energy(run.state, run.parameters) - run.energy));
+  const time = number(run.tick * RECORD_INTERVAL, 2);
+  const values = [time, number(run.state[2], 3), energyError, deviation(Math.abs(run.model.charge(run.state, run.parameters) - run.charge))];
+  values.forEach((value, i) => { metricValues[i].textContent = value; });
+}
+
+function requestRender() {
+  if (!frameRequest) frameRequest = requestAnimationFrame(onFrame);
+}
+
+function updatePlaybackControls() {
+  playButton.textContent = playing ? "Pause" : run.tick ? "Resume" : "Play";
+}
+
+function pause() {
+  playing = false;
+  lastTime = null;
+  timeOwed = 0;
+  updatePlaybackControls();
+}
+
+function stepRun() {
+  try {
+    tickRun(run);
+    return true;
+  } catch (error) {
+    pause();
+    errorMessage.textContent = error.message + " Adjust parameters and reset.";
+    errorMessage.hidden = false;
+    return false;
+  }
+}
+
+function onFrame(timestamp) {
+  frameRequest = 0;
+  if (playing) {
+    if (lastTime !== null) {
+      timeOwed += Math.min((timestamp - lastTime) / 1000, .08) * Number(speed.value);
+    }
+    lastTime = timestamp;
+    while (timeOwed >= RECORD_INTERVAL && playing) {
+      if (!stepRun()) break;
+      timeOwed -= RECORD_INTERVAL;
+    }
   }
   render();
+  if (playing) requestRender();
 }
 
-function setPlaying(value) {
-  playing = value;
-  previousFrame = null;
-  playButton.textContent = playing ? "Pause" : steps > 0 ? "Resume" : "Play";
-  if (playing) requestFrame();
-}
-
-function reset() {
-  steps = 0;
-  owedTime = 0;
-  state = initialConditions[startingPoint.value].slice();
-  historyPoints = [state];
-  setPlaying(false);
-  requestFrame();
-}
-
-function leaveExpandedMode() {
-  stage.classList.remove("expanded");
-  fullscreenButton.focus();
-}
-
-async function toggleFullscreen() {
-  if (document.fullscreenElement === stage) {
-    await document.exitFullscreen();
-  } else if (stage.classList.contains("expanded")) {
-    leaveExpandedMode();
-  } else {
-    try {
-      await stage.requestFullscreen();
-    } catch {
-      stage.classList.add("expanded");
-    }
-    stage.focus({ preventScroll: true });
+function togglePlayback() {
+  if (playing) pause();
+  else {
+    playing = true;
+    updatePlaybackControls();
+    requestRender();
   }
 }
 
-playButton.addEventListener("click", () => setPlaying(!playing));
-let drag = null;
-canvas.addEventListener("pointerdown", event => {
-  if(event.button !== 0) return;
-  drag={id:event.pointerId,x:event.clientX,y:event.clientY};
-  canvas.setPointerCapture(event.pointerId);
-  canvas.classList.add("dragging");
+function replaceRun(parameters, presetIndex, draft = null) {
+  run = newRun(run.model, parameters, presetIndex, run.camera);
+  run.draft = draft;
+  errorMessage.hidden = true;
+  pause();
+  requestRender();
+}
+
+function field([name, symbol, unit, description, min, max], value) {
+  const wrapper = document.createElement("label");
+  const caption = document.createElement("span");
+  caption.className = "symbol";
+  caption.textContent = symbol;
+  const unitText = document.createElement("small");
+  unitText.textContent = unit;
+  caption.append(unitText);
+  const input = document.createElement("input");
+  input.type = "number";
+  input.name = name;
+  input.step = "any";
+  input.min = min;
+  input.max = max;
+  input.value = value;
+  input.required = true;
+  input.title = description;
+  input.setAttribute("aria-label", description + " (" + unit + ")");
+  wrapper.append(caption, input);
+  return wrapper;
+}
+
+function renderForm() {
+  const options = run.model.presets.map(([name], i) => new Option(name, i));
+  const custom = new Option("Custom", "custom");
+  custom.disabled = true;
+  preset.replaceChildren(...options, custom);
+  preset.value = run.draft ? "custom" : run.presetIndex;
+  const fieldGroups = ["physical-fields", "initial-fields"];
+  fieldGroups.forEach((id, group) => {
+    const fields = run.model.controls[group].map(spec =>
+      field(spec, run.draft ? run.draft[spec[0]] : run.parameters[spec[0]]));
+    select(id).replaceChildren(...fields);
+  });
+  applyButton.disabled = !run.draft;
+  select("condition-note").textContent = run.model.note;
+}
+
+function renderMetricLabels(model) {
+  const elements = model.metrics.map(([title, unit]) => {
+    const metric = document.createElement("div");
+    metric.className = "stat";
+    const name = document.createElement("dt");
+    name.textContent = title;
+    const reading = document.createElement("dd");
+    const value = document.createElement("span");
+    const unitLabel = document.createElement("span");
+    unitLabel.className = "unit";
+    unitLabel.textContent = unit;
+    reading.append(value, unitLabel);
+    metric.append(name, reading);
+    return { metric, value };
+  });
+  metricValues = elements.map(element => element.value);
+  stats.replaceChildren(...elements.map(element => element.metric));
+}
+
+form.addEventListener("input", event => {
+  if (event.target.type !== "number") return;
+  run.draft = Object.fromEntries(new FormData(form));
+  preset.value = "custom";
+  applyButton.disabled = false;
 });
-canvas.addEventListener("pointermove", event => {
-  if(!drag || event.pointerId!==drag.id) return;
-  camera.yaw += (event.clientX-drag.x)*.009;
-  camera.elevation=clamp(camera.elevation+(event.clientY-drag.y)*.008,-1.1,1.1);
-  drag.x=event.clientX;drag.y=event.clientY;requestFrame();
+preset.addEventListener("change", () => {
+  const presetIndex = Number(preset.value);
+  replaceRun(run.model.presets[presetIndex][1], presetIndex);
+  renderForm();
+  preset.focus();
 });
-canvas.addEventListener("lostpointercapture", () => { drag=null;canvas.classList.remove("dragging"); });
-canvas.addEventListener("wheel", event => {
-  event.preventDefault();camera.zoom=clamp(camera.zoom*Math.exp(-event.deltaY*.001),.65,1.8);requestFrame();
-},{passive:false});
-canvas.addEventListener("dblclick", () => { Object.assign(camera,defaultCamera);requestFrame(); });
-get("camera-reset").addEventListener("click", () => { Object.assign(camera,defaultCamera);requestFrame(); });
-showTrail.addEventListener("change",requestFrame);showForce.addEventListener("change",requestFrame);
-get("reset").addEventListener("click", () => {
-  reset();
-  stage.focus({ preventScroll: true });
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!run.draft) return;
+  const entries = Array.from(form.querySelectorAll('input[type="number"]'), input => [input.name, input.valueAsNumber]);
+  replaceRun(Object.fromEntries(entries), "custom");
+  renderForm();
 });
-startingPoint.addEventListener("change", () => {
-  reset();
-  stage.focus({ preventScroll: true });
+playButton.addEventListener("click", togglePlayback);
+select("reset").addEventListener("click", () => {
+  replaceRun(run.parameters, run.presetIndex, run.draft);
 });
-speedControl.addEventListener("change", () => stage.focus({ preventScroll: true }));
-fullscreenButton.addEventListener("click", toggleFullscreen);
-get("exit-video").addEventListener("click", leaveExpandedMode);
-document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement) fullscreenButton.focus();
+select("step").addEventListener("click", () => {
+  pause();
+  for (let i=0; i<60; i++) if (!stepRun()) break;
+  updatePlaybackControls();
+  requestRender();
 });
-document.addEventListener("visibilitychange", () => { previousFrame = null; });
+trailCheckbox.addEventListener("change", requestRender);
+
+function rotateCamera(dx, dy) {
+  const camera = run.camera;
+  camera.yaw += dx;
+  camera.elevation = clamp(camera.elevation + dy, .07, 1.03);
+  requestRender();
+}
+
+scene.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || drag) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  scene.setPointerCapture(event.pointerId);
+  scene.classList.add("dragging");
+});
+scene.addEventListener("pointermove", event => {
+  if (!drag || event.pointerId !== drag.id) return;
+  rotateCamera((event.clientX - drag.x) * .01, (event.clientY - drag.y) * .007);
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+});
+scene.addEventListener("lostpointercapture", () => {
+  drag = null;
+  scene.classList.remove("dragging");
+});
+scene.addEventListener("keydown", event => {
+  const directions = { ArrowLeft: [-.13, 0], ArrowRight: [.13, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] };
+  if (!directions[event.key]) return;
+  event.preventDefault();
+  rotateCamera(...directions[event.key]);
+});
+select("fullscreen").addEventListener("click", async () => {
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await scene.requestFullscreen(); }
+  catch (error) { errorMessage.textContent = "Full screen is unavailable."; errorMessage.hidden = false; }
+});
 document.addEventListener("keydown", event => {
-  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-  const key = event.key.toLowerCase();
-  if (key === " " && !event.target.closest?.("button, select, a")) {
-    event.preventDefault();
-    setPlaying(!playing);
-  } else if (key === "arrowright" && !event.target.closest?.("select")) {
-    event.preventDefault();
-    advanceToSecond();
-  } else if (key === "r") {
-    reset();
-  } else if (key === "f") {
-    toggleFullscreen();
-  } else if (key === "escape" && stage.classList.contains("expanded")) {
-    leaveExpandedMode();
-  }
+  if (event.target === scene && event.key.startsWith("Arrow")) return;
+  if (["INPUT","SELECT","BUTTON"].includes(event.target.tagName)) return;
+  if (event.key === " ") {event.preventDefault(); togglePlayback();}
+  if (event.key === "ArrowRight") {event.preventDefault();pause();for(let i=0;i<60;i++)if(!stepRun())break;requestRender();}
+  if (event.key.toLowerCase() === "r") {replaceRun(run.parameters,run.presetIndex,run.draft);}
 });
-new ResizeObserver(requestFrame).observe(canvas);
-render();
+document.addEventListener("visibilitychange", () => { lastTime = null; });
+new ResizeObserver(requestRender).observe(scene);
+new ResizeObserver(requestRender).observe(historyCanvas);
+scene.setAttribute("aria-label", MODEL.sceneAria);
+scene.className = "orbit";
+scene.tabIndex = 0;
+renderForm();
+renderMetricLabels(MODEL);
+requestRender();
 </script>
 </body>
 </html>
