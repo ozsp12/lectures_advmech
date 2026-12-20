@@ -1,0 +1,25 @@
+{
+  "normal_frequencies_rad_s": [
+    2.468411402191303,
+    4.446605000078706
+  ],
+  "bead_displaced": {
+    "initial_accelerations": [
+      1.2432745187012704,
+      -9.597206811027348
+    ],
+    "theta_at_1s_deg": -41.712545342115774,
+    "max_sampled_energy_error_J_120s": 1.2128698045899e-09
+  },
+  "ring_displaced": {
+    "initial_accelerations": [
+      -5.25,
+      5.526315789473685
+    ],
+    "theta_at_1s_deg": -9.91413085133136,
+    "max_sampled_energy_error_J_120s": 5.696945137856346e-10
+  },
+  "linear_error_6deg_max_deg": 0.16500409872308147,
+  "linear_error_60deg_max_deg": 83.68906802563308,
+  "status": "PASS"
+}

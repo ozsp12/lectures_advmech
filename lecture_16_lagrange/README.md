@@ -16,6 +16,15 @@ For release from rest at $x=A$, the solution is $x(t)=A\cos(\sqrt{k/m}\,t)$. Sta
 
 *Further exercise.* Derive the oscillator equation from the action. Test its second variation with a half-sine perturbation vanishing at both endpoints as the time interval crosses half a period.
 
+## Complete lecture notes and simulations
+
+The following two extended studies complement the introductory example above. Each directory contains a compiled lecture note, its complete LaTeX and BibTeX sources, an interactive HTML simulation, vector figures and independent Python verification with numerical evidence.
+
+| Study | Content |
+|---|---|
+| [A Bead on a Spring-Mounted Ring](spring_mounted_ring/) | Moving constraints, coupled Euler–Lagrange equations, small oscillations, normal modes and numerical energy conservation. |
+| [Motion in a Helical Potential](helical_potential/) | Cylindrical coordinates, screw symmetry, Noether's theorem, cyclic coordinates, exact and perturbed orbits, and conserved energy and momentum. |
+
 Hand, Finch (1998). *Analytical Mechanics*. [`Hand1998`](../references/#hand1998).
 
 José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998).

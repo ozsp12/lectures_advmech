@@ -1,0 +1,40 @@
+# A Bead on a Spring-Mounted Ring
+
+A bead of mass $m$ slides without friction along a vertical circular ring of mass $M$, mounted horizontally between two springs. The independent coordinates are the displacement $X$ of the ring and the bead's angle $\theta$ from the downward vertical. The lecture derives the kinetic coupling, the nonlinear Euler–Lagrange equations and the normal modes close to equilibrium, and compares two release experiments. It explains how momentum can be exchanged through the moving constraint even in the absence of an instantaneous spring force. Numerical investigations contrast the full dynamics with the small-angle solution and quantify conservation of energy over 120 seconds.
+
+For the parameters used in the note ($M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$ and $k=14\,\mathrm{N/m}$ per spring), the two natural frequencies are approximately $2.468$ and $4.447\,\mathrm{rad/s}$. The bead released at $60^\circ$ initially drives the ring to the right. The companion simulation reproduces the two release conditions, and the verification script independently solves the coupled mass-matrix equations.
+
+The included test checks the mode ordering, initial acceleration, energy conservation, and the maximum angular discrepancy between the nonlinear and linearized solutions. The largest sampled energy drift over 120 seconds is approximately $1.21\times10^{-9}\,\mathrm{J}$.
+
+## Materials
+
+- [Lecture notes (PDF)](lecture_01_ring.pdf)
+- [LaTeX source](lecture_01_ring.tex), [shared style](lecture_style.tex), [author page](about_author.tex), [TikZ cover](cover_art.tex)
+- [BibTeX bibliography](references.bib) and [compiled bibliography](lecture_01_ring.bbl)
+- [Interactive HTML simulation](aula_01_anel_com_molas.html) — download and open locally in a browser with JavaScript enabled.
+- [Figures](figures/) — vector illustrations used by the manuscript.
+- [Verification script](verify.py) and [numerical evidence](assets/) (JSON report, terminal output and sampled trajectories over the first 12 seconds).
+
+## Reproducibility
+
+From this directory, compile the lecture with a standard TeX Live or MiKTeX installation:
+
+```sh
+pdflatex lecture_01_ring.tex
+bibtex lecture_01_ring
+pdflatex lecture_01_ring.tex
+pdflatex lecture_01_ring.tex
+```
+
+The included bibliography file also permits compilation without regenerating BibTeX. To reproduce the numerical evidence, install NumPy and run:
+
+```sh
+python -m pip install numpy
+python verify.py
+```
+
+The verification uses independent Python implementations of classical fourth-order Runge–Kutta integration with a time step of 1/480 s. The CSV files sample the first 12 seconds at 60 Hz; the JSON and text reports include the checks over 120 seconds. Floating-point roundoff may vary slightly across platforms.
+
+The editorial layout reserves white space on the illustrated cover and limits the unused body height at the end of interior pages to 5%.
+
+[Return to Lecture 16](../) · [Course index](../../)

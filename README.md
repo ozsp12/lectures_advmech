@@ -9,7 +9,7 @@ The central-force problem provides a recurring example. In [Lecture 11](lecture_
 
 ## How to use these lectures
 
-The intended audience is advanced undergraduates and beginning graduate students familiar with calculus, linear algebra and ordinary differential equations. Each directory currently contains a lecture outline with a guiding question, a proposed problem and selected readings. The [reading guide](references/) groups the sources by subject. The [BibTeX database](references/mechanics.bib) collects the citation keys used throughout the course.
+The intended audience is advanced undergraduates and beginning graduate students familiar with calculus, linear algebra and ordinary differential equations. Each directory contains a lecture outline with a guiding question, a worked example and selected readings. [Lecture 16](lecture_16_lagrange/) also contains complete lecture notes with source files, interactive simulations and reproducible numerical checks. The [reading guide](references/) groups the sources by subject. The [BibTeX database](references/mechanics.bib) collects the citation keys used throughout the course.
 
 ## Lecture sequence
 
@@ -47,6 +47,8 @@ The intended audience is advanced undergraduates and beginning graduate students
 | [18](lecture_18_noether/) | Continuous symmetries and Noether’s theorem | What changes when the Lagrangian acquires a total derivative? |
 | [19](lecture_19_routh/) | Cyclic coordinates and Routh reduction | Why can direct substitution of a conserved momentum give the wrong force? |
 | [20](lecture_20_rolling/) | Nonholonomic constraints | Can a rolling constraint be integrated into a position constraint? |
+
+Complete Lagrangian studies: [A Bead on a Spring-Mounted Ring](lecture_16_lagrange/spring_mounted_ring/) and [Motion in a Helical Potential](lecture_16_lagrange/helical_potential/).
 
 ### IV. Oscillations and rigid bodies
 

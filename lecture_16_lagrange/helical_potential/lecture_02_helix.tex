@@ -1,0 +1,191 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\LectureNumber}{02}
+\newcommand{\ShortTitle}{Motion in a helical potential}
+\newcommand{\LectureTitle}{Motion in a Helical Potential}
+\newcommand{\LectureTopic}{Symmetry and conservation laws}
+\input{lecture_style}
+\begin{document}
+\coverpage
+\begingroup\input{about_author}\endgroup
+\clearpage\opening
+\section*{Preface}
+A simulation can suggest a conservation law if we know which quantities to plot together. In this lecture we derive such a law, test it on two trajectories and explain why the same symmetry permits different orbits. The calculation assumes familiarity with vectors, partial derivatives and Newton's laws.
+
+\section{Introduction}
+Imagine climbing a spiral staircase in a tower with no windows. After one turn you face the same way, one floor higher. On every step someone has painted an arrow pointing towards the central column. How far must you climb for the arrows to turn through a right angle?
+
+The second problem in a University of California San Diego mechanics examination~\cite{ucsd2007} gives this question a dynamical setting. A particle of mass $m>0$ can move freely in three dimensions. In cylindrical coordinates, $\rho$ is the distance from the $z$ axis and $\varphi$ is the azimuth measured from the positive $x$ axis towards $y$. Given a pitch $b>0$ and a force scale $U_0>0$, define
+\be
+ \kappa=\frac{2\pi}{b},\qquad \psi=\varphi-\kappa z,\qquad
+ U(\rho,\varphi,z)=U_0\rho\cos\psi .
+ \label{eq:potential}
+\ee
+At fixed $\rho$ and phase $\psi$, Eq.~\eqref{eq:potential} assigns the same potential energy to every point on the helix in Figure~\ref{fig:geometry}. A quarter turn corresponds to a rise of $b/4$.
+\fig{.86}{helix}{geometry}{One revolution raises the point by a pitch $b$ (left). Viewed along the axis, the same curve projects onto a circle of radius $\rho$ (right).}
+\noindent The staircase describes the geometry of the field. The particle has no rail to guide it. What determines whether it follows a helix, and what remains constant if it wanders away?
+
+The pitch sets a length scale for the rotation of the force field. The phase is an angle, so $\kappa$ has units of inverse length and $\kappa z$ is dimensionless. The factor $U_0$ has units of force rather than energy because the potential contains the radial distance as a multiplicative factor. These dimensional checks help avoid confusing the pitch with an angular frequency.
+
+The distinction between a geometrical helix and a dynamical orbit is fundamental. A helix of constant phase is a curve on which the potential is constant, but this alone does not imply that Newton's equations admit motion along that curve. To remain on it, the particle must have a particular initial velocity and the force must provide the required acceleration. We will derive both requirements rather than impose them as constraints.
+
+Unlike a bead on a wire, the particle may depart from a helix without violating a constraint. The symmetry instead restricts momentum exchange.
+
+\lecturepage{Literature review and the force field}
+Goldstein, Poole and Safko~\cite[Chs.~1--2]{goldstein2002} show how the absence of a coordinate from the Lagrangian implies conservation of its conjugate momentum. For example, a potential independent of azimuth conserves angular momentum about the axis. In Eq.~\eqref{eq:potential}, both the azimuth and the axial position appear explicitly. Neither of these coordinates is cyclic.
+
+Noether's 1918 paper, available in Tavel's English translation~\cite{noether1971}, connects continuous symmetries of the action with conservation laws. The treatment in Tong~\cite[Ch.~2]{tongnotes} gives the particle mechanics version of this argument. Here a simultaneous rotation and translation leaves the phase unchanged. We will use that observation twice, first to construct the conserved momentum and then to identify a cyclic coordinate.
+
+\subsection*{What does the force look like at a fixed height?}
+Writing $x=\rho\cos\varphi$ and $y=\rho\sin\varphi$, expand the cosine of the difference in Eq.~\eqref{eq:potential}. The Cartesian potential is
+\be
+ U=U_0\big[x\cos(\kappa z)+y\sin(\kappa z)\big].
+ \label{eq:cart}
+\ee
+At a given height, Eq.~\eqref{eq:cart} is linear in $x$ and $y$. Taking the negative gradient gives the transverse force $\mathbf F_\perp=(F_x,F_y)$ and the axial force $F_z$,
+\begin{align}
+ \mathbf F_\perp&=-U_0\big(\cos(\kappa z),\sin(\kappa z)\big),\label{eq:transverse}\\
+ F_z&=\kappa U_0\big[x\sin(\kappa z)-y\cos(\kappa z)\big].\label{eq:axialforce}
+\end{align}
+Equations~\eqref{eq:transverse} and \eqref{eq:axialforce} are obtained by differentiating with respect to one Cartesian coordinate at a time. The derivative with respect to $z$ acts on the trigonometric factors, whereas the derivatives with respect to $x$ and $y$ leave those factors unchanged. The force is not restricted to the horizontal plane merely because the field rotates in that plane.
+
+Figure~\ref{fig:field} shows the rotation predicted by Eq.~\eqref{eq:transverse}. The transverse force always has magnitude $U_0$. At $z=0$ it points along $-x$, and at $z=b/4$ it points along $-y$.
+\fig{.94}{helix_field}{field}{Horizontal slices of the field. The arrows show the transverse force, perpendicular to the lines of constant potential in each slice.}
+\noindent The axial force in Eq.~\eqref{eq:axialforce} varies across a slice. At $z=0$, for instance, it equals $-\kappa U_0 y$. Two particles at opposite values of $y$ experience equal transverse forces and opposite axial forces. Both force equations remain regular on the axis, where the azimuth is undefined.
+
+The horizontal potential contours are parallel straight lines, not concentric circles. Moving along a contour preserves the potential at fixed height, but moving vertically generally does not.
+
+\lecturepage{Derivation of the equations of motion}
+Cylindrical coordinates separate the distance to the axis from the angle of rotation. To obtain the kinetic energy in these coordinates, differentiate the relations for $x$ and $y$ used in Eq.~\eqref{eq:cart}. The product rule gives
+\begin{align}
+ \dot x&=\dot\rho\cos\varphi-\rho\dot\varphi\sin\varphi,\label{eq:vx}\\
+ \dot y&=\dot\rho\sin\varphi+\rho\dot\varphi\cos\varphi.\label{eq:vy}
+\end{align}
+On squaring and adding Eqs.~\eqref{eq:vx} and \eqref{eq:vy}, the mixed terms cancel. The transverse speed squared is $\dot\rho^2+\rho^2\dot\varphi^2$. Adding the axial contribution and subtracting the potential in Eq.~\eqref{eq:potential} gives the Lagrangian
+\be
+ L=\tfrac12m\big(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2\big)
+       -U_0\rho\cos(\varphi-\kappa z).
+ \label{eq:L}
+\ee
+For each coordinate $q$, define $p_q=\partial L/\partial\dot q$. The three velocity derivatives of Eq.~\eqref{eq:L} are
+\be
+ p_\rho=m\dot\rho,\qquad p_\varphi=m\rho^2\dot\varphi,\qquad p_z=m\dot z.
+ \label{eq:momenta}
+\ee
+The middle expression in Eq.~\eqref{eq:momenta} is the angular momentum about the $z$ axis. The other two momenta have dimensions of linear momentum.
+
+\subsection*{Radial acceleration, torque and axial force}
+The Euler--Lagrange equations read $\dot p_q=\partial L/\partial q$. Both the kinetic energy and the potential in Eq.~\eqref{eq:L} depend on $\rho$. Their derivatives give
+\be
+ m\ddot\rho=m\rho\dot\varphi^2-U_0\cos\psi .
+ \label{eq:radial}
+\ee
+Moving the first term on the right of Eq.~\eqref{eq:radial} to the left recovers the radial component of Newton's law. The physical radial acceleration is $\ddot\rho-\rho\dot\varphi^2$. It can be nonzero even at constant radius.
+
+For the two remaining equations, use $\partial\psi/\partial\varphi=1$ and $\partial\psi/\partial z=-\kappa$. The chain rule applied to $-U_0\rho\cos\psi$ gives
+\begin{align}
+ \dot p_\varphi&=U_0\rho\sin\psi,\label{eq:torque}\\
+ \dot p_z&=-\kappa U_0\rho\sin\psi.\label{eq:axial}
+\end{align}
+The right side of Eq.~\eqref{eq:torque} is the torque about the axis. Differentiating the angular momentum in Eq.~\eqref{eq:momenta} explicitly gives
+\be
+ m\rho^2\ddot\varphi+2m\rho\dot\rho\dot\varphi=U_0\rho\sin\psi .
+ \label{eq:angular}
+\ee
+The second term in Eq.~\eqref{eq:angular} accounts for a changing moment of inertia. In Eq.~\eqref{eq:axial} the right side equals the force in Eq.~\eqref{eq:axialforce}, as follows by expanding $\sin(\varphi-\kappa z)$. Thus a single phase controls the torque and the axial force, with a fixed ratio whenever they are nonzero.
+
+\subsection*{Energy conservation}
+The Lagrangian in Eq.~\eqref{eq:L} has no explicit time dependence. Along a solution, the time derivative of $\sum_q p_q\dot q-L$ equals $-\partial L/\partial t=0$. Substitution of Eq.~\eqref{eq:momenta} gives the conserved energy
+\be
+ E=\tfrac12m\big(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2\big)
+      +U_0\rho\cos\psi .
+ \label{eq:energy}
+\ee
+The potential term in Eq.~\eqref{eq:energy} is constant on any curve of fixed radius and phase. Along such a trajectory the speed must therefore be constant. A second conservation law follows from the geometry of the field.
+
+\lecturepage{Screw symmetry and the conserved momentum}
+Consider a rotation by a constant angle $\varepsilon$ accompanied by a translation along the axis,
+\be
+ \rho'=\rho,\qquad \varphi'=\varphi+\varepsilon,\qquad
+ z'=z+\frac{\varepsilon}{\kappa}.
+ \label{eq:screw}
+\ee
+The changes in $\varphi$ and $\kappa z$ cancel in the phase. Equation~\eqref{eq:screw} also preserves all three generalized velocities. The Lagrangian in Eq.~\eqref{eq:L} is therefore invariant for every $\varepsilon$.
+
+The transformation is continuous: its parameter is not restricted to complete turns. It maps every point and velocity to another admissible point and velocity, without selecting a particular trajectory. This is why the conserved momentum applies even when the phase changes.
+
+Let $\xi_q=\partial q'/\partial\varepsilon|_0$ be the infinitesimal displacement per unit angle. Differentiate the invariance identity along a solution, using $\partial L/\partial q=\dot p_q$ in the second step. This gives Noether's identity for the present transformation,
+\be
+ 0=\left.\frac{\partial L(q',\dot q')}{\partial\varepsilon}\right|_0
+   =\sum_q(\dot p_q\xi_q+p_q\dot\xi_q)
+   =\frac{\dd}{\dd t}\sum_q p_q\xi_q .
+ \label{eq:noether}
+\ee
+Inserting $(\xi_\rho,\xi_\varphi,\xi_z)=(0,1,1/\kappa)$ into Eq.~\eqref{eq:noether} gives the conserved quantity
+\be
+ \Lambda=p_\varphi+\frac{p_z}{\kappa}
+         =m\rho^2\dot\varphi+\frac{mb}{2\pi}\dot z .
+ \label{eq:lambda}
+\ee
+Both terms in Eq.~\eqref{eq:lambda} have units of angular momentum. Subtracting the initial value from the value at time $t$ gives a prediction for the changes plotted in Figure~\ref{fig:exchange},
+\be
+ \Delta p_z=-\kappa\,\Delta p_\varphi .
+ \label{eq:exchange}
+\ee
+We can also verify Eq.~\eqref{eq:exchange} by adding Eq.~\eqref{eq:torque} to Eq.~\eqref{eq:axial} divided by $\kappa$ and integrating in time.
+\fig{.82}{helix_exchange}{exchange}{Momentum changes for the perturbed orbit of Section~\ref{sec:orbits}. At six seconds the two contributions are approximately $-0.1574$ and $+0.1574\,\mathrm{kg\,m^2/s}$, respectively.}
+
+\subsection*{A cyclic coordinate}
+Use $(\rho,\psi,s)$ with $s=z$ and $\varphi=\psi+\kappa s$. The coordinate $s$ enters the Lagrangian only through its velocity, since $\dot\varphi=\dot\psi+\kappa\dot s$. At fixed $\dot\psi$ the chain rule gives
+\be
+ p_s=\frac{\partial L}{\partial\dot s}
+     =\kappa p_\varphi+p_z=\kappa\Lambda .
+ \label{eq:cyclic}
+\ee
+Equation~\eqref{eq:cyclic} recovers the same conservation law from $\dot p_s=0$. The factor $\kappa$ converts the momentum per unit angle to momentum per unit axial displacement.
+
+\lecturepage{An exact helix and a perturbed orbit}\label{sec:orbits}
+Suppose $\rho=R>0$, $\varphi=\Omega t$ and $z=vt$, with constant $\Omega$ and $v$. The phase stays zero if $\Omega=\kappa v$. The torque and axial force in Eqs.~\eqref{eq:torque} and \eqref{eq:axial} then vanish. Setting $\ddot\rho=0$ in Eq.~\eqref{eq:radial} leaves the two conditions
+\be
+ mR\Omega^2=U_0,\qquad v=\frac{\Omega}{\kappa}.
+ \label{eq:conditions}
+\ee
+The transverse force supplies exactly the centripetal acceleration required by the first relation in Eq.~\eqref{eq:conditions}. With the particle starting on the positive $x$ axis, its position is
+\be
+ \mathbf r(t)=\big(R\cos\Omega t,\ R\sin\Omega t,\ \Omega t/\kappa\big).
+ \label{eq:orbit}
+\ee
+Both signs of $\Omega$ satisfy the force-balance condition in Eq.~\eqref{eq:conditions}, provided the sign of $v$ changes with it. They describe motion in opposite directions along the same geometric helix. The analysis below uses the positive branch.
+
+For $m=1.00\,\mathrm{kg}$, $U_0=0.60\,\mathrm N$, $R=0.60\,\mathrm m$ and $b=7.50\,\mathrm m$, the positive root is $\Omega=1.00\,\mathrm{rad/s}$. Equation~\eqref{eq:orbit} predicts a rise of $7.50\,\mathrm m$ in one period of $2\pi\,\mathrm s$.
+
+\subsection*{Changing one component of the velocity}
+Start both trajectories at $(R,0,0)$ with $\dot x_0=0$ and $\dot z_0=\Omega/\kappa\simeq1.194\,\mathrm{m/s}$. Increase $\dot y_0$ from $0.60$ to $0.64\,\mathrm{m/s}$ in the second run. Since $\dot\varphi_0=\dot y_0/R$, the initial radial acceleration of the perturbed particle is
+\be
+ \ddot\rho_0=\frac{\dot y_0^2}{R}-\frac{U_0}{m}
+           \simeq 0.0827\,\mathrm{m/s^2} .
+ \label{eq:departure}
+\ee
+Equation~\eqref{eq:departure} predicts an initial increase in radius. As the phase changes, the axial force also changes, producing the displacement seen in Figure~\ref{fig:runs}.
+\fig{.88}{helix_runs}{runs}{Distance to the axis (top) and axial displacement $\Delta z=z-\Omega t/\kappa$ relative to the exact helix (bottom). Both trajectories start with the same axial velocity.}
+
+\noindent Open \texttt{aula\_02\_potencial\_helicoidal.html} and select the second orbit. From the paused initial state, press the right arrow six times. At $t=6\,\mathrm s$ the perturbed particle has $\rho\simeq0.433\,\mathrm m$ and $z\simeq7.458\,\mathrm m$. It is about $0.296\,\mathrm m$ ahead of the exact helix along the axis.
+
+The perturbation changes the angular velocity but not the axial velocity, so the phase velocity is nonzero. Torque and axial force subsequently develop.
+
+\lecturepage{Technical discussion}
+\subsection*{Comparing the two orbits}
+The two launches have different values of both invariants. Increasing $\dot y_0$ adds $0.0248\,\mathrm J$ to the energy in Eq.~\eqref{eq:energy} and $0.024\,\mathrm{kg\,m^2/s}$ to $\Lambda$ in Eq.~\eqref{eq:lambda}. Conservation holds separately along each orbit. Figure~\ref{fig:projection} shows how a small change in launch speed alters the radial motion.
+\fig{.85}{helix_projection}{projection}{Transverse path (left) and radial velocity versus radius (right) over twelve seconds. The exact helix projects to a single point in the radial plane.}
+
+\noindent During this interval the perturbed orbit returns to the same radius with different radial velocities. The radial plot omits the phase and axial velocity. A crossing in this projection therefore need not indicate a return to the full initial state. A finite orbit segment alone cannot establish stability.
+
+\subsection*{Checks on the numerical integration}
+The simulation integrates Eqs.~\eqref{eq:transverse} and \eqref{eq:axialforce} with the classical fourth-order Runge--Kutta method~\cite[Ch.~II]{hairer1993} and step $1/480\,\mathrm s$. To evaluate Eq.~\eqref{eq:lambda} without reconstructing the azimuth, use the Cartesian form
+\be
+ \Lambda=m\left(x\dot y-y\dot x+\dot z/\kappa\right).
+ \label{eq:cartLambda}
+\ee
+Sampling both runs at $60\,\mathrm{Hz}$ for $120\,\mathrm s$ gave maximum absolute changes below $1.1\times10^{-13}\,\mathrm J$ in energy and $1.1\times10^{-13}\,\mathrm{kg\,m^2/s}$ in Eq.~\eqref{eq:cartLambda}. The exact run also satisfied $|\rho-R|<4.4\times10^{-11}\,\mathrm m$. This last check compares a coordinate directly with the analytical solution. The offset in Figure~\ref{fig:runs} measures the effect of a different initial velocity.
+\readinglist
+
+\end{document}

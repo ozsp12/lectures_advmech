@@ -1,0 +1,203 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\LectureNumber}{01}
+\newcommand{\ShortTitle}{A bead on a moving ring}
+\newcommand{\LectureTitle}{A Bead on a Spring-Mounted Ring}
+\newcommand{\LectureTopic}{Coupled oscillations}
+\input{lecture_style}
+\begin{document}
+\coverpage
+\begingroup\input{about_author}\endgroup
+\clearpage\opening
+\section*{Preface}
+These notes accompany a short simulation of a bead sliding on a ring. Before starting the animation, try to predict the first motion of the ring. The calculation that settles this question also explains why the system has two natural frequencies. The derivation assumes familiarity with Newton's laws, differentiation and elementary matrix algebra.
+
+\section{Introduction}
+Imagine holding a bead on the lower right arc of a vertical ring, sixty degrees from the bottom. The ring can slide horizontally, and two identical springs attach it to the walls. You arrange the ring so that both springs are relaxed. You then release the bead and the ring together. The bead begins to slide down. Which way does the ring move?
+
+\fig{.88}{ring}{geometry}{The centre $C$ is shown to the right of its equilibrium position. The fixed dashed line marks $X=0$. The second vertical passes through $C$ and moves with the ring.}
+
+Figure~\ref{fig:geometry} shows the geometry of the first problem in the University of California San Diego mechanics examination~\cite{ucsd2007}. The rigid ring has mass $M$ and radius $a$. Its orientation and the height of its centre are fixed. A bead of mass $m$ moves without friction along the circumference. Each spring has stiffness $k$.
+
+The bead can push sideways on the ring even when the springs exert no force. At the instant of release, the total horizontal momentum has zero time derivative. The bead and ring can still acquire opposite horizontal accelerations. To find the direction of each acceleration, we need to distinguish the motion of the bead relative to the ring from its motion in the laboratory.
+
+An important simplification is that the ring is not allowed to rotate or move vertically. Its motion is described by a single horizontal displacement, while the bead requires one angular coordinate. Consequently, two independent initial positions and two independent initial velocities specify a state. The geometrical constraint is not an additional dynamical equation once the angle is used as a coordinate.
+
+The springs act on the ring rather than directly on the bead. Nevertheless, their effect reaches the bead through the moving constraint. It is useful to compare the two limiting situations: a ring that is held fixed behaves like an ordinary pendulum, whereas a freely translating ring responds to the bead through the exchange of horizontal momentum. 
+
+\lecturepage{Literature review and choice of coordinates}
+Goldstein, Poole and Safko~\cite[Chs.~1--2]{goldstein2002} develop the use of generalized coordinates to eliminate ideal constraint forces. The ring illustrates the advantage of this procedure. A Cartesian description of the bead requires a moving circular constraint. Measuring its angle from the moving centre builds the constraint into the coordinates.
+
+Tong's treatment of the Lagrangian formalism~\cite[Ch.~2]{tongnotes} explains how a coordinate choice can couple velocities in the kinetic energy. His discussion of small oscillations~\cite{tong2025} then relates the quadratic parts of the kinetic and potential energies to a generalized eigenvalue problem. Here the two springs contribute only to the horizontal restoring force. The coupling between horizontal and angular motion enters through the kinetic energy.
+
+\subsection*{Position and velocity in the laboratory}
+Take $x$ positive to the right and $y$ positive upwards, with the origin at the equilibrium position of $C$. Let $X$ denote the horizontal coordinate of $C$. Measure $\theta$ from the downward vertical, increasing towards the right at the bottom. The bead has coordinates
+\be
+ x=X+a\sin\theta,\qquad y=-a\cos\theta .
+ \label{eq:position}
+\ee
+Equation~\eqref{eq:position} satisfies $(x-X)^2+y^2=a^2$ identically. Differentiation gives the two components of the laboratory velocity,
+\be
+ \dot x=\dot X+a\dot\theta\cos\theta,\qquad
+ \dot y=a\dot\theta\sin\theta .
+ \label{eq:velocity}
+\ee
+Figure~\ref{fig:vectors} shows the vector addition in Eq.~\eqref{eq:velocity}. The cross term in the squared speed is twice the scalar product of the two velocity contributions.
+\fig{.78}{ring_vectors}{vectors}{Left, the outward radial direction and the tangent for increasing $\theta$. Right, the velocity of the centre and the tangential velocity relative to it add to give the bead velocity $\mathbf v_m$.}
+
+\noindent Squaring and adding the components in Eq.~\eqref{eq:velocity} gives
+\be
+ v_m^2=\dot X^2+2a\cos\theta\,\dot X\dot\theta+a^2\dot\theta^2 .
+ \label{eq:speed}
+\ee
+The cross term in Eq.~\eqref{eq:speed} is largest in magnitude at the bottom for fixed speeds. It vanishes when the bead is level with the centre because the tangent is then vertical.
+
+This distinction is also essential when interpreting the animation. The displacement measured along the circumference is relative to the centre, whereas the horizontal displacement seen by an observer at rest includes the translation of the entire ring. For example, at the lowest point both velocity contributions are horizontal. If their signs are opposite, the bead can momentarily be at rest in the laboratory while sliding relative to the ring.
+
+The coefficient of the mixed term in Eq.~\eqref{eq:speed} depends on the configuration, not on a material property of the springs. This dependence anticipates a configuration-dependent inertia in the equations of motion. Dropping the term would incorrectly decouple the motions.
+
+\lecturepage{Derivation of the equations of motion}
+The ring translates with speed $|\dot X|$. Adding its kinetic energy to that of the bead in Eq.~\eqref{eq:speed} gives
+\be
+ T=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
+                   +\tfrac12ma^2\dot\theta^2 .
+ \label{eq:kinetic}
+\ee
+In Eq.~\eqref{eq:kinetic}, the first and last terms describe translation and relative motion; the middle term accounts for their interference.
+
+The spring extensions are $X$ and $-X$. With the gravitational zero at the height of $C$, the potential energy is
+\be
+ U=\tfrac12 kX^2+\tfrac12 k(-X)^2+mgy=kX^2-mga\cos\theta .
+ \label{eq:potential}
+\ee
+The stored energies add even though one spring is compressed and the other stretched. The equivalent stiffness is $2k$.
+
+Subtracting Eq.~\eqref{eq:potential} from Eq.~\eqref{eq:kinetic} yields the Lagrangian
+\be
+ L=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta+
+       \tfrac12ma^2\dot\theta^2-kX^2+mga\cos\theta .
+ \label{eq:lagrangian}
+\ee
+For either coordinate $q$, the Euler--Lagrange equation reads $\dot p_q=\partial L/\partial q$, with $p_q=\partial L/\partial\dot q$. The derivatives of Eq.~\eqref{eq:lagrangian} with respect to $\dot X$ and $X$ give
+\be
+ p_X=(M+m)\dot X+ma\cos\theta\,\dot\theta,\qquad
+ \frac{\partial L}{\partial X}=-2kX .
+ \label{eq:px}
+\ee
+In Eq.~\eqref{eq:px}, $p_X=M\dot X+m\dot x$ is the total horizontal momentum. Applying the product rule to $\cos\theta\,\dot\theta$ yields its balance law,
+\be
+ (M+m)\ddot X+ma\cos\theta\,\ddot\theta-ma\sin\theta\,\dot\theta^2=-2kX .
+ \label{eq:horizontal}
+\ee
+Equation~\eqref{eq:horizontal} makes the external-force balance explicit. The term proportional to $\dot\theta^2$ arises from the changing direction of the bead's velocity, and is present even if its angular speed is momentarily constant.
+
+The angular derivatives of Eq.~\eqref{eq:lagrangian} are
+\begin{align}
+ p_\theta&=ma^2\dot\theta+ma\cos\theta\,\dot X,\label{eq:ptheta}\\
+ \frac{\partial L}{\partial\theta}
+ &=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta .\label{eq:angleforce}
+\end{align}
+Differentiating Eq.~\eqref{eq:ptheta} produces the mixed term on the right of Eq.~\eqref{eq:angleforce}. It cancels from the angular equation, leaving, after division by $ma$,
+\be
+ a\ddot\theta+\ddot X\cos\theta=-g\sin\theta .
+ \label{eq:angular}
+\ee
+\subsection*{A check using Newton's second law}
+The unit tangent in Figure~\ref{fig:vectors} is $\mathbf e_\theta=(\cos\theta,\sin\theta)$. Writing $\mathbf e_r=(\sin\theta,-\cos\theta)$, we find by differentiating Eq.~\eqref{eq:velocity} that
+\be
+ \ddot{\mathbf r}=\ddot X\,\mathbf e_x+a\ddot\theta\,\mathbf e_\theta
+                 -a\dot\theta^2\mathbf e_r .
+ \label{eq:vectoracc}
+\ee
+Projecting Eq.~\eqref{eq:vectoracc} onto $\mathbf e_\theta$ eliminates the radial acceleration and the normal reaction. Gravity contributes $-g\sin\theta$ per unit mass, reproducing Eq.~\eqref{eq:angular}. Together with Eq.~\eqref{eq:horizontal}, this determines both accelerations.
+
+The normal reaction does no net virtual work on the ideal system, although it can transfer energy between the bead and ring.
+
+\lecturepage{Small oscillations and normal modes}
+Near the lower equilibrium, expand Eqs.~\eqref{eq:horizontal} and \eqref{eq:angular} to first order in displacements and velocities. The factor $\sin\theta\,\dot\theta^2$ is of third order. Replacing $\cos\theta$ by unity in the acceleration terms gives
+\begin{align}
+ (M+m)\ddot X+ma\ddot\theta+2kX&=0,\label{eq:linearX}\\
+ \ddot X+a\ddot\theta+g\theta&=0.\label{eq:linearTheta}
+\end{align}
+A normal mode has a common time dependence for both coordinates. Insert $(X,\theta)=(A,B)\cos(\omega t)$ in Eqs.~\eqref{eq:linearX} and \eqref{eq:linearTheta}. The amplitudes then satisfy
+\be
+ \begin{pmatrix} 2k-(M+m)\omega^2 & -ma\omega^2\\
+                 -\omega^2 & g-a\omega^2\end{pmatrix}
+ \begin{pmatrix}A\\B\end{pmatrix}=0 .
+ \label{eq:matrix}
+\ee
+The two rows in Eq.~\eqref{eq:matrix} must hold at the same frequency. Solving either row alone would incorrectly leave the relative amplitude undetermined. The determinant imposes compatibility between the two restoring mechanisms.
+
+A nonzero solution of Eq.~\eqref{eq:matrix} requires a vanishing determinant. With $s=\omega^2$ and $D=(M+m)g+2ka$, expansion gives
+\be
+ P(s)=Ma s^2-Ds+2kg=0 .
+ \label{eq:polynomial}
+\ee
+The roots of Eq.~\eqref{eq:polynomial} and the second row of Eq.~\eqref{eq:matrix} give
+\be
+ \omega_\pm^2=\frac{D\pm\sqrt{D^2-8Makg}}{2Ma},\qquad
+ \frac{B_\pm}{A_\pm}=\frac{\omega_\pm^2}{g-a\omega_\pm^2}.
+ \label{eq:modes}
+\ee
+For positive parameters, $P(0)>0$, $P(g/a)=-mg^2/a<0$ and $P(s)$ tends to positive infinity as $s$ increases. The two squared frequencies therefore straddle $g/a$. Equation~\eqref{eq:modes} predicts opposite signs for the two amplitude ratios.
+
+\fig{.94}{ring_modes}{modes}{The two linear modes for the parameters in Section~\ref{sec:experiment}. The solid curve shows $X$ and the dashed curve shows $a\theta$. Each panel covers one period of its own mode.}
+
+\noindent Figure~\ref{fig:modes} compares quantities with units of length. In the slow mode the ring and the bead's displacement relative to the centre reach positive maxima together. In the fast mode their extrema have opposite signs. A general release excites both modes.
+
+A pure normal mode requires the initial displacement and velocity vectors to lie in its eigendirection. A release displacing only one coordinate generally excites both modes.
+
+\lecturepage{Two release experiments}\label{sec:experiment}
+To compute the full motion, eliminate $a\ddot\theta$ from Eq.~\eqref{eq:horizontal} using Eq.~\eqref{eq:angular}. The coefficient of $\ddot X$ becomes $M+m-m\cos^2\theta=M+m\sin^2\theta$, which is positive for $M>0$. The resulting evolution equations are
+\begin{align}
+ \ddot X&=\frac{-2kX+m\sin\theta\,(a\dot\theta^2+g\cos\theta)}
+                       {M+m\sin^2\theta},\label{eq:ax}\\
+ \ddot\theta&=-\frac{g\sin\theta+\ddot X\cos\theta}{a}.\label{eq:alpha}
+\end{align}
+Equations~\eqref{eq:ax} and \eqref{eq:alpha} have a useful computational order: calculate the horizontal acceleration from the instantaneous state, then substitute it into the angular acceleration. No iteration between the two equations is necessary. Positivity of the denominator prevents a singularity for any bead angle.
+
+For both releases take $M=2.40\,\mathrm{kg}$, $m=0.90\,\mathrm{kg}$, $a=0.95\,\mathrm m$, $k=14\,\mathrm{N/m}$ per spring and $g=9.81\,\mathrm{m/s^2}$. Both velocities initially vanish. Table~\ref{tab:release} evaluates Eqs.~\eqref{eq:ax} and \eqref{eq:alpha} at release.
+
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\captionof{table}{Initial conditions and predicted accelerations.}\label{tab:release}
+\smallskip\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Release & $X_0$ (m) & $\theta_0$ & $\ddot X_0$ (m/s$^2$) & $\ddot\theta_0$ (rad/s$^2$)\\
+\midrule
+Bead displaced & $0$ & $60^\circ$ & $+1.243$ & $-9.597$\\
+Ring displaced & $0.45$ & $0^\circ$ & $-5.250$ & $+5.526$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+The first row answers the opening question. The ring accelerates to the right while the bead slides down towards the left. In the second release, $\ddot x_0=\ddot X_0+a\ddot\theta_0=0$. The ring begins to move under a bead whose horizontal acceleration is initially zero.
+
+\fig{.92}{ring_runs}{runs}{Numerical solutions of the nonlinear equations. The line style identifies the release in Table~\ref{tab:release}. The angle is integrated in radians and plotted in degrees.}
+
+\noindent To reproduce Figure~\ref{fig:runs}, open \texttt{aula\_01\_anel\_com\_molas.html} and select either release in the order shown above. Press the right arrow once from rest. At $t=1\,\mathrm s$ the first run gives $\theta\simeq-41.7^\circ$, whereas the second gives $\theta\simeq-9.9^\circ$.
+
+In Figure~\ref{fig:runs}, a turning point is a local extremum, not necessarily a zero crossing. Compare the times of the extrema of both coordinates to see the coupling.
+
+\lecturepage{Technical discussion}
+\subsection*{Energy and numerical accuracy}
+The Lagrangian in Eq.~\eqref{eq:lagrangian} has no explicit time dependence. By the chain rule and the equations of motion, the energy satisfies
+\be
+ \frac{\dd}{\dd t}\left(\sum_{q=X,\theta}p_q\dot q-L\right)
+ =\sum_{q=X,\theta}\left(\dot p_q-\frac{\partial L}{\partial q}\right)\dot q
+       -\frac{\partial L}{\partial t}=0 .
+ \label{eq:energy}
+\ee
+Equations~\eqref{eq:px} and \eqref{eq:ptheta} give $p_X\dot X+p_\theta\dot\theta=2T$. The invariant in Eq.~\eqref{eq:energy} thus equals $E=T+U$, with $T$ and $U$ from Eqs.~\eqref{eq:kinetic} and \eqref{eq:potential}. The simulation uses classical fourth-order Runge--Kutta integration~\cite[Ch.~II]{hairer1993} with a time step of $1/480\,\mathrm s$. In both runs the maximum sampled value of $|E(t)-E(0)|$ over $120\,\mathrm s$ was below $1.3\times10^{-9}\,\mathrm J$ at a sampling rate of $60\,\mathrm{Hz}$.
+
+\subsection*{When does the linear approximation lose phase?}
+For a bead released at angle $\theta_0$ with $X_0=0$, set $r_\pm=B_\pm/A_\pm$ in Eq.~\eqref{eq:modes}. The initial conditions require $A_++A_-=0$ and $r_+A_++r_-A_-=\theta_0$. Solving gives
+\be
+ \theta_{\rm lin}(t)=\theta_0
+ \frac{r_-\cos(\omega_-t)-r_+\cos(\omega_+t)}{r_--r_+}.
+ \label{eq:linearSolution}
+\ee
+Figure~\ref{fig:error} compares Eq.~\eqref{eq:linearSolution} with the full solution. Over twelve seconds the largest sampled angular discrepancy grows from $0.165^\circ$ to $83.69^\circ$ as the release angle increases tenfold. The large discrepancy includes accumulated phase error.
+\fig{.80}{ring_error}{error}{Angular discrepancy divided by the release angle. The $6^\circ$ run is an additional calculation using the same ring and springs.}
+\readinglist
+\end{document}

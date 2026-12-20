@@ -1,0 +1,60 @@
+% Shared style for the General Mechanics lecture notes. Use pdfLaTeX and BibTeX.
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr,xcolor,caption}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,
+            headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{086579}
+\definecolor{linkblue}{HTML}{105C97}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={en}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL MECHANICS}
+\fancyhead[R]{\small\sffamily\color{teal}Lecture \LectureNumber\enspace\textbar\enspace\ShortTitle}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=teal},labelsep=period,
+             justification=justified,singlelinecheck=false,skip=5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.075}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\fig}[4]{%
+  \par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}
+  \centering\includegraphics[width=#1\linewidth]{figures/#2.pdf}
+  \captionof{figure}{#4}\label{fig:#3}
+  \end{minipage}\par\addvspace{7pt}}
+\newcommand{\contactlines}{\par\noindent{\small\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par\noindent ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}\par}
+\newcommand{\authoridentity}{%
+\noindent{\color{ink}\bfseries\fontsize{19}{23}\selectfont Osvaldo L. Santos-Pereira, PhD\par}\vspace{4pt}
+\noindent{\small Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)}\par
+\contactlines\par\medskip}
+\newcommand{\opening}{%
+\noindent{\color{ink}\bfseries\fontsize{22}{25}\selectfont\LectureTitle\par}\vspace{5pt}}
+\newcommand{\coverpage}{\thispagestyle{empty}\begin{center}
+\vspace*{20mm}{\fontsize{29}{34}\selectfont\bfseries\LectureTitle\par}
+\vfill\input{cover_art}\vfill
+{\large Osvaldo L. Santos-Pereira, PhD\par}\vspace*{12mm}
+\end{center}\clearpage}
+\newcommand{\lecturepage}[1]{\clearpage\section{#1}}
+\newcommand{\readinglist}{%
+  \begingroup\small\renewcommand{\refname}{References}
+  \bibliographystyle{unsrt}\bibliography{references}
+  \endgroup}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -2pt}
+ {6pt plus 1pt}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -1pt minus -1pt}
+ {4pt plus 1pt}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}}
+

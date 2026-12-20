@@ -1,0 +1,533 @@
+<!doctype html>
+<html lang="en-US">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>General Mechanics · Lecture 02 | Motion in a Helical Potential</title>
+<style>
+  :root {
+    color-scheme: dark;
+    font-family: system-ui, "Segoe UI", sans-serif;
+    background: #08131f;
+    color: #e8f0f6;
+    --muted: #adc1cf;
+    --cyan: #91deef;
+    --amber: #ffc37c;
+    --rule: #344b5e;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  .wrap {
+    width: min(1440px, 100%);
+    margin: auto;
+    padding: clamp(12px, 2vw, 23px) clamp(12px, 2.6vw, 36px) 14px;
+  }
+  @media (min-width: 850px) and (min-height: 550px) {
+    .wrap { max-width: calc(177.7778vh - 170px); }
+  }
+  .stage {
+    position: relative;
+    overflow: hidden;
+    border-radius: 13px;
+    background: #08131f;
+    outline-offset: 3px;
+  }
+  .frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    container-type: inline-size;
+    background: #122333;
+  }
+  .stage:fullscreen, .stage.expanded {
+    display: grid;
+    place-items: center;
+    width: 100%;
+    height: 100%;
+    border-radius: 0;
+  }
+  .stage.expanded { position: fixed; inset: 0; z-index: 2; }
+  .stage:fullscreen .frame, .stage.expanded .frame { width: min(100vw, 177.7778vh); }
+  .stage:focus { outline: none; }
+  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .scene-header {
+    position: absolute;
+    inset: 6.6% 5% auto;
+    pointer-events: none;
+  }
+  h1 {
+    margin: 0;
+    font: 400 max(18px, 3.55cqw)/1.04 Georgia, "Times New Roman", serif;
+    letter-spacing: -.023em;
+  }
+  .scene-header p {
+    margin: .58cqw 0 0;
+    color: var(--muted);
+    font-size: max(9px, 1.42cqw);
+  }
+  .readings {
+    position: absolute;
+    inset: auto 5% 5.8%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    border-top: 1px solid var(--rule);
+    padding-top: 1.35cqw;
+    margin: 0;
+    pointer-events: none;
+  }
+  .reading + .reading { padding-left: 2.2cqw; border-left: 1px solid var(--rule); }
+  dt { color: var(--muted); font-size: max(8px, 1.36cqw); }
+  dd {
+    margin: .24cqw 0 0;
+    font-size: max(13px, 2.65cqw);
+    font-variant-numeric: tabular-nums;
+    font-weight: 630;
+    white-space: nowrap;
+  }
+  .horizontal { color: var(--cyan); }
+  .angular { color: var(--amber); }
+  .unit { font-size: .65em; font-weight: 450; margin-left: .2em; }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-top: 11px;
+  }
+  button, select {
+    color: inherit;
+    background: #132536;
+    border: 1px solid var(--rule);
+    padding: 8px 11px;
+    border-radius: 7px;
+    min-height: 38px;
+    cursor: pointer;
+    font: inherit;
+    font-size: .85rem;
+  }
+  button:hover, select:hover { background: #203a50; }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
+  #play {
+    min-width: 96px;
+    background: var(--cyan);
+    border-color: var(--cyan);
+    color: #0d2939;
+    font-weight: 700;
+  }
+  #play:hover { background: #b2e9f5; }
+  .chooser { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .79rem; }
+  .chooser select { color: #e8f0f6; }
+  #fullscreen { margin-left: auto; }
+  .exit-video {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 1;
+  }
+  .stage:fullscreen { cursor: none; }
+  .stage.expanded .exit-video { display: block; }
+  .foot {
+    margin-top: 10px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 6px 16px;
+    font-size: .76rem;
+    color: var(--muted);
+  }
+  .foot p { margin: 0; }
+  a { color: var(--cyan); text-underline-offset: 3px; }
+  @media (max-width: 600px) {
+    #fullscreen { margin-left: 0; }
+    .stage { border-radius: 8px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <section id="stage" class="stage" tabindex="-1" aria-labelledby="scene-title">
+    <div class="frame">
+      <canvas id="drawing" role="img" aria-label="Particle trajectory and transverse projection. The dashed line indicates the exact orbit."></canvas>
+      <header class="scene-header">
+        <h1 id="scene-title">Motion in a Helical Potential</h1>
+        <p>Trajectory and transverse projection</p>
+      </header>
+      <dl class="readings" aria-label="Instantaneous values">
+        <div class="reading">
+          <dt>Time</dt>
+          <dd><span id="time">0.00</span><span class="unit">s</span></dd>
+        </div>
+        <div class="reading">
+          <dt>Radial distance · ρ</dt>
+          <dd class="horizontal"><span id="radius">0.60</span><span class="unit">m</span></dd>
+        </div>
+        <div class="reading">
+          <dt>Axial position · z</dt>
+          <dd class="angular"><span id="axial">0.00</span><span class="unit">m</span></dd>
+        </div>
+      </dl>
+    </div>
+    <button id="exit-video" class="exit-video" type="button">Exit video mode</button>
+  </section>
+
+  <div class="controls" role="group" aria-label="Simulation controls">
+    <button id="play" type="button">Play</button>
+    <button id="reset" type="button">Reset</button>
+    <label class="chooser">Initial conditions
+      <select id="start">
+        <option value="exact">Exact helix</option>
+        <option value="perturbed">Perturbed orbit</option>
+      </select>
+    </label>
+    <label class="chooser">Speed
+      <select id="speed">
+        <option value="0.25">0.25×</option>
+        <option value="0.5">0.5×</option>
+        <option value="1" selected>1×</option>
+      </select>
+    </label>
+    <button id="fullscreen" type="button">Full screen</button>
+  </div>
+  <div class="foot">
+    <p>Space: play/pause · → next second · R reset · F full screen</p>
+    <p>UC San Diego, 2007 · <a href="https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf#page=3" target="_blank" rel="noopener noreferrer">Physics 110A, problem 2</a></p>
+  </div>
+  <noscript><p>Enable JavaScript to run the simulation.</p></noscript>
+</main>
+
+<script>
+"use strict";
+
+const TAU = 2 * Math.PI;
+const parameters = { m: 1, U0: .6, b: 7.5 };
+const axialSpeed = parameters.b / TAU;
+const initialConditions = {
+  exact: [.6, 0, 0, 0, .60, axialSpeed],
+  perturbed: [.6, 0, 0, 0, .64, axialSpeed]
+};
+const STEP = 1 / 480;
+const SAMPLE_STRIDE = 16;
+const MAX_SAMPLES = 480;
+
+function derivatives([x, y, z, vx, vy, vz], p) {
+  const kappa = TAU / p.b;
+  const cosine = Math.cos(kappa * z);
+  const sine = Math.sin(kappa * z);
+  const slope = p.U0 / p.m;
+  return [vx, vy, vz, -slope * cosine, -slope * sine, slope * kappa * (x * sine - y * cosine)];
+}
+
+function rk4(state, step, p) {
+  const k1 = derivatives(state, p);
+  const k2 = derivatives(state.map((value, i) => value + step * k1[i] / 2), p);
+  const k3 = derivatives(state.map((value, i) => value + step * k2[i] / 2), p);
+  const k4 = derivatives(state.map((value, i) => value + step * k3[i]), p);
+  return state.map((value, i) => value + step * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
+}
+
+const WIDTH = 1280;
+const HEIGHT = 720;
+const CYAN = "#91deef";
+const AMBER = "#ffc37c";
+const SILVER = "#a5bacb";
+const GUIDE = "#54728a";
+
+function line(ctx, x1, y1, x2, y2, color, thickness = 2) {
+  ctx.strokeStyle = color;
+  ctx.lineWidth = thickness;
+  ctx.beginPath();
+  ctx.moveTo(x1, y1);
+  ctx.lineTo(x2, y2);
+  ctx.stroke();
+}
+
+function disk(ctx, x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.fill();
+}
+
+function label(ctx, text, x, y, color, size = 27) {
+  ctx.font = "italic " + size + "px Georgia, serif";
+  ctx.fillStyle = color;
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillText(text, x, y);
+}
+
+function arrow(ctx, x1, y1, x2, y2, color) {
+  const angle = Math.atan2(y2 - y1, x2 - x1);
+  line(ctx, x1, y1, x2, y2, color, 2.4);
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - 12 * Math.cos(angle - .45), y2 - 12 * Math.sin(angle - .45));
+  ctx.lineTo(x2 - 12 * Math.cos(angle + .45), y2 - 12 * Math.sin(angle + .45));
+  ctx.closePath();
+  ctx.fill();
+}
+
+function caption(ctx, text, x, y, color = SILVER) {
+  ctx.textAlign = "left";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = color;
+  ctx.font = "21px system-ui, sans-serif";
+  ctx.fillText(text, x, y);
+}
+
+function drawScene(ctx, state, historyPoints) {
+  ctx.clearRect(0, 0, WIDTH, HEIGHT);
+  const [x, y, z] = state;
+  const kappa = TAU / parameters.b;
+  const centerY = 340;
+  const centerX = 1027;
+  const left = Math.max(-3, z - 15);
+  const right = left + 21.4;
+  const endViewScale = 137 / Math.max(.85, Math.hypot(x, y));
+  const path = [...historyPoints, state];
+  const scale = 150;
+  const axialScale = 32;
+  const horizontalScale = Math.sqrt(scale ** 2 - axialScale ** 2);
+
+  // Projeção oblíqua. As duas vistas usam as mesmas amostras cartesianas.
+  function project([u, v, w]) {
+    return [103 + axialScale * (w - left) + horizontalScale * u, centerY - scale * v];
+  }
+  function transverse([u, v]) {
+    return [centerX + endViewScale * u, centerY - endViewScale * v];
+  }
+  function strokePath(points, projection, color, weight) {
+    ctx.beginPath();
+    points.forEach((point, index) => {
+      if (index === 0) ctx.moveTo(...projection(point));
+      else ctx.lineTo(...projection(point));
+    });
+    ctx.strokeStyle = color;
+    ctx.lineWidth = weight;
+    ctx.stroke();
+  }
+
+  caption(ctx, "Oblique view", 65, 177);
+  caption(ctx, "xy plane", 879, 177);
+  line(ctx, 840, 162, 840, 505, "#344b5e", 1.5);
+  arrow(ctx, 72, centerY, 807, centerY, GUIDE);
+  label(ctx, "z", 804, centerY - 25, SILVER);
+  for (let mark = Math.ceil(left); mark <= right; mark++) {
+    const [tx] = project([0, 0, mark]);
+    line(ctx, tx, centerY - 5, tx, centerY + 5, GUIDE, 1.5);
+  }
+  const pitchEnd = 128 + axialScale * parameters.b;
+  line(ctx, 128, 473, pitchEnd, 473, GUIDE);
+  for (const end of [128, pitchEnd]) line(ctx, end, 464, end, 482, SILVER);
+  label(ctx, "b = 7,50 m", (128 + pitchEnd) / 2, 497, SILVER, 22);
+  arrow(ctx, centerX - 150, centerY, centerX + 150, centerY, GUIDE);
+  arrow(ctx, centerX, centerY + 150, centerX, centerY - 150, GUIDE);
+  label(ctx, "x", centerX + 164, centerY - 5, SILVER, 24);
+  label(ctx, "y", centerX + 18, centerY - 145, SILVER, 24);
+
+  const reference = [];
+  for (let i = 0; i <= 288; i++) {
+    const w = left + (right - left) * i / 288;
+    reference.push([.6 * Math.cos(kappa * w), .6 * Math.sin(kappa * w), w]);
+  }
+  ctx.setLineDash([8, 8]);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(63, 201, 751, 266);
+  ctx.clip();
+  strokePath(reference, project, CYAN, 2.8);
+  ctx.restore();
+  ctx.strokeStyle = CYAN;
+  ctx.lineWidth = 2.8;
+  ctx.beginPath();
+  ctx.arc(centerX, centerY, endViewScale * .6, 0, TAU);
+  ctx.stroke();
+  line(ctx, 66, 549, 121, 549, CYAN, 3);
+  ctx.setLineDash([]);
+  caption(ctx, "Exact helix", 135, 549);
+  line(ctx, 319, 549, 375, 549, AMBER, 4);
+  caption(ctx, "Particle trajectory", 390, 549);
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(63, 201, 751, 266);
+  ctx.clip();
+  strokePath(path, project, AMBER, 4);
+  disk(ctx, ...project(state), 10, AMBER);
+  ctx.restore();
+
+  line(ctx, centerX, centerY, ...transverse(state), CYAN, 2);
+  const radius = Math.hypot(x, y);
+  if (radius > .15) {
+    const labelX = centerX + .5 * endViewScale * x;
+    const labelY = centerY - .5 * endViewScale * y;
+    label(ctx, "ρ", labelX + 16 * y / radius, labelY + 16 * x / radius, CYAN, 22);
+  }
+  ctx.save();
+  ctx.beginPath();
+  ctx.rect(centerX - 151, centerY - 151, 302, 302);
+  ctx.clip();
+  strokePath(path.slice(-190), transverse, AMBER, 3.5);
+  disk(ctx, ...transverse(state), 10, AMBER);
+  ctx.restore();
+}
+
+
+const get = id => document.getElementById(id);
+const stage = get("stage");
+const canvas = get("drawing");
+const ctx = canvas.getContext("2d");
+const playButton = get("play");
+const fullscreenButton = get("fullscreen");
+const startingPoint = get("start");
+const speedControl = get("speed");
+const timeReading = get("time");
+const radiusReading = get("radius");
+const axialReading = get("axial");
+let state = initialConditions[startingPoint.value].slice();
+let historyPoints = [state];
+let steps = 0;
+let playing = false;
+let request = 0;
+let previousFrame = null;
+let owedTime = 0;
+
+function format(value, decimals) {
+  const rounded = Math.abs(value) < .5 * 10 ** -decimals ? 0 : value;
+  return rounded.toFixed(decimals).replace("-", "−");
+}
+
+function render() {
+  const density = Math.min(window.devicePixelRatio || 1, 3);
+  const deviceWidth = Math.max(1, Math.round(canvas.clientWidth * density));
+  const deviceHeight = Math.max(1, Math.round(canvas.clientHeight * density));
+  if (canvas.width !== deviceWidth || canvas.height !== deviceHeight) {
+    canvas.width = deviceWidth;
+    canvas.height = deviceHeight;
+  }
+  ctx.setTransform(deviceWidth / WIDTH, 0, 0, deviceHeight / HEIGHT, 0, 0);
+  ctx.lineJoin = "round";
+  ctx.lineCap = "round";
+  drawScene(ctx, state, historyPoints);
+  timeReading.textContent = format(steps * STEP, 2);
+  radiusReading.textContent = format(Math.hypot(state[0], state[1]), 3);
+  axialReading.textContent = format(state[2], 2);
+}
+
+function requestFrame() {
+  if (!request) request = requestAnimationFrame(frame);
+}
+
+function advanceOneStep() {
+  state = rk4(state, STEP, parameters);
+  steps++;
+  if (steps % SAMPLE_STRIDE === 0) {
+    historyPoints.push(state);
+    if (historyPoints.length > MAX_SAMPLES) historyPoints.shift();
+  }
+}
+
+function advanceToSecond() {
+  owedTime = 0;
+  const ticksPerSecond = Math.round(1 / STEP);
+  const target = steps + ticksPerSecond - steps % ticksPerSecond;
+  while (steps < target) advanceOneStep();
+  setPlaying(false);
+  requestFrame();
+}
+
+function frame(timestamp) {
+  request = 0;
+  if (playing) {
+    if (previousFrame !== null) {
+      owedTime += Math.min((timestamp - previousFrame) / 1000, .15) * Number(speedControl.value);
+    }
+    previousFrame = timestamp;
+    // Evita perder um passo por arredondamento nos limites de quadro.
+    const ticks = Math.floor((owedTime + 1e-10) / STEP);
+    for (let i = 0; i < ticks; i++) advanceOneStep();
+    owedTime = Math.max(0, owedTime - ticks * STEP);
+    requestFrame();
+  }
+  render();
+}
+
+function setPlaying(value) {
+  playing = value;
+  previousFrame = null;
+  playButton.textContent = playing ? "Pause" : steps > 0 ? "Resume" : "Play";
+  if (playing) requestFrame();
+}
+
+function reset() {
+  steps = 0;
+  owedTime = 0;
+  state = initialConditions[startingPoint.value].slice();
+  historyPoints = [state];
+  setPlaying(false);
+  requestFrame();
+}
+
+function leaveExpandedMode() {
+  stage.classList.remove("expanded");
+  fullscreenButton.focus();
+}
+
+async function toggleFullscreen() {
+  if (document.fullscreenElement === stage) {
+    await document.exitFullscreen();
+  } else if (stage.classList.contains("expanded")) {
+    leaveExpandedMode();
+  } else {
+    try {
+      await stage.requestFullscreen();
+    } catch {
+      stage.classList.add("expanded");
+    }
+    stage.focus({ preventScroll: true });
+  }
+}
+
+playButton.addEventListener("click", () => setPlaying(!playing));
+canvas.addEventListener("click", () => {
+  stage.focus({ preventScroll: true });
+  setPlaying(!playing);
+});
+get("reset").addEventListener("click", () => {
+  reset();
+  stage.focus({ preventScroll: true });
+});
+startingPoint.addEventListener("change", () => {
+  reset();
+  stage.focus({ preventScroll: true });
+});
+speedControl.addEventListener("change", () => stage.focus({ preventScroll: true }));
+fullscreenButton.addEventListener("click", toggleFullscreen);
+get("exit-video").addEventListener("click", leaveExpandedMode);
+document.addEventListener("fullscreenchange", () => {
+  if (!document.fullscreenElement) fullscreenButton.focus();
+});
+document.addEventListener("visibilitychange", () => { previousFrame = null; });
+document.addEventListener("keydown", event => {
+  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
+  const key = event.key.toLowerCase();
+  if (key === " " && !event.target.closest?.("button, select, a")) {
+    event.preventDefault();
+    setPlaying(!playing);
+  } else if (key === "arrowright" && !event.target.closest?.("select")) {
+    event.preventDefault();
+    advanceToSecond();
+  } else if (key === "r") {
+    reset();
+  } else if (key === "f") {
+    toggleFullscreen();
+  } else if (key === "escape" && stage.classList.contains("expanded")) {
+    leaveExpandedMode();
+  }
+});
+new ResizeObserver(requestFrame).observe(canvas);
+render();
+</script>
+</body>
+</html>
