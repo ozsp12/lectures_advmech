@@ -3,240 +3,413 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>General Mechanics · Lecture 01 | A Bead on a Spring-Mounted Ring</title>
+<title>A Bead on a Spring-Mounted Ring | Simulation</title>
 <style>
   :root {
-    color-scheme: dark;
+    color-scheme: light;
+    --page: #f1f4f6;
+    --paper: #fff;
+    --ink: #192637;
+    --muted: #526373;
+    --rule: #dbe2e8;
+    --navy: #102032;
+    --teal: #17627c;
+    --blue-text: #0b6887;
+    --amber-text: #8d4e18;
     font-family: system-ui, "Segoe UI", sans-serif;
-    background: #08131f;
-    color: #e8f0f6;
-    --muted: #adc1cf;
-    --cyan: #91deef;
-    --amber: #ffc37c;
-    --rule: #344b5e;
+    font-synthesis: none;
+    background: var(--page);
+    color: var(--ink);
   }
   * { box-sizing: border-box; }
+  [hidden] { display: none !important; }
   body { margin: 0; }
-  .wrap {
-    width: min(1440px, 100%);
-    margin: auto;
-    padding: clamp(12px, 2vw, 23px) clamp(12px, 2.6vw, 36px) 14px;
-  }
-  @media (min-width: 850px) and (min-height: 550px) {
-    .wrap { max-width: calc(177.7778vh - 170px); }
-  }
-  .stage {
-    position: relative;
-    overflow: hidden;
-    border-radius: 13px;
-    background: #08131f;
-    outline-offset: 3px;
-  }
-  .frame {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16 / 9;
-    container-type: inline-size;
-    background: #122333;
-  }
-  .stage:fullscreen, .stage.expanded {
-    display: grid;
-    place-items: center;
-    width: 100%;
-    height: 100%;
-    border-radius: 0;
-  }
-  .stage.expanded { position: fixed; inset: 0; z-index: 2; }
-  .stage:fullscreen .frame, .stage.expanded .frame { width: min(100vw, 177.7778vh); }
-  .stage:focus { outline: none; }
-  canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
-  .scene-header {
-    position: absolute;
-    inset: 6.6% 5% auto;
-    pointer-events: none;
-  }
+  button, input, select { font: inherit; }
+  button { cursor: pointer; }
+  select { cursor: pointer; }
+  a { color: var(--teal); text-underline-offset: 3px; }
+  :focus-visible { outline: 2px solid #08749a; outline-offset: 3px; }
+  .wrap { width: min(1400px, 100%); margin: auto; padding: 35px clamp(14px, 3.2vw, 48px) 30px; }
+  .header { display: flex; align-items: baseline; gap: 18px; justify-content: space-between; }
   h1 {
+    font-family: Georgia, "Times New Roman", serif;
+    font-weight: 400;
+    letter-spacing: -.045em;
+    font-size: clamp(2.35rem, 4.4vw, 3.8rem);
     margin: 0;
-    font: 400 max(18px, 3.55cqw)/1.04 Georgia, "Times New Roman", serif;
-    letter-spacing: -.023em;
+    line-height: 1.05;
   }
-  .scene-header p {
-    margin: .58cqw 0 0;
-    color: var(--muted);
-    font-size: max(9px, 1.42cqw);
-  }
-  .readings {
-    position: absolute;
-    inset: auto 5% 5.8%;
-    display: grid;
-    grid-template-columns: repeat(3, minmax(0, 1fr));
-    border-top: 1px solid var(--rule);
-    padding-top: 1.35cqw;
-    margin: 0;
-    pointer-events: none;
-  }
-  .reading + .reading { padding-left: 2.2cqw; border-left: 1px solid var(--rule); }
-  dt { color: var(--muted); font-size: max(8px, 1.36cqw); }
-  dd {
-    margin: .24cqw 0 0;
-    font-size: max(13px, 2.65cqw);
-    font-variant-numeric: tabular-nums;
-    font-weight: 630;
-    white-space: nowrap;
-  }
-  .horizontal { color: var(--cyan); }
-  .angular { color: var(--amber); }
-  .unit { font-size: .65em; font-weight: 450; margin-left: .2em; }
-  .controls {
+  .course { color: var(--muted); font-size: .82rem; margin: 0; }
+  .grid { margin-top: 24px; display: grid; grid-template-columns: minmax(0, 1fr) 318px; gap: 18px; align-items: start; }
+  .card { min-width: 0; border: 1px solid var(--rule); border-radius: 14px; background: var(--paper); }
+  .display { overflow: hidden; }
+  .scene-head {
+    color: #e9eff5;
+    background: var(--navy);
+    padding: 13px 17px 10px;
+    border-bottom: 1px solid #324455;
     display: flex;
-    flex-wrap: wrap;
     align-items: center;
-    gap: 8px;
-    margin-top: 11px;
-  }
-  button, select {
-    color: inherit;
-    background: #132536;
-    border: 1px solid var(--rule);
-    padding: 8px 11px;
-    border-radius: 7px;
-    min-height: 38px;
-    cursor: pointer;
-    font: inherit;
-    font-size: .85rem;
-  }
-  button:hover, select:hover { background: #203a50; }
-  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; }
-  #play {
-    min-width: 96px;
-    background: var(--cyan);
-    border-color: var(--cyan);
-    color: #0d2939;
-    font-weight: 700;
-  }
-  #play:hover { background: #b2e9f5; }
-  .chooser { display: flex; align-items: center; gap: 6px; color: var(--muted); font-size: .79rem; }
-  .chooser select { color: #e8f0f6; }
-  #fullscreen { margin-left: auto; }
-  .exit-video {
-    display: none;
-    position: absolute;
-    top: 10px;
-    right: 10px;
-    z-index: 1;
-  }
-  .stage:fullscreen { cursor: none; }
-  .stage.expanded .exit-video { display: block; }
-  .foot {
-    margin-top: 10px;
-    display: flex;
-    flex-wrap: wrap;
     justify-content: space-between;
-    gap: 6px 16px;
-    font-size: .76rem;
-    color: var(--muted);
+    gap: 8px 16px;
+    flex-wrap: wrap;
   }
-  .foot p { margin: 0; }
-  a { color: var(--cyan); text-underline-offset: 3px; }
-  @media (max-width: 600px) {
-    #fullscreen { margin-left: 0; }
-    .stage { border-radius: 8px; }
+  h2 { font-size: 1rem; margin: 0; font-weight: 650; }
+  .legend { display: flex; align-items: center; gap: 7px 14px; flex-wrap: wrap; font-size: .75rem; color: #c4d1df; }
+  .legend span { display: inline-flex; align-items: center; gap: 7px; }
+  .legend i { width: 14px; height: 2px; border-radius: 2px; background: #81d4ee; }
+  .legend .particle-mark i { width: 8px; height: 8px; background: #ffc078; border-radius: 50%; }
+  #scene { background: #0d1a29; height: clamp(300px, 31vw, 425px); outline-offset: -4px; }
+  #scene.orbit { cursor: grab; touch-action: pan-y; }
+  #scene.dragging { cursor: grabbing; }
+  #scene:fullscreen { width: 100vw; height: 100vh; }
+  canvas { display: block; width: 100%; }
+  .transport { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; padding: 12px 15px; border-bottom: 1px solid var(--rule); }
+  .button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 36px;
+    border: 1px solid #cad5de;
+    border-radius: 7px;
+    padding: 6px 12px;
+    color: var(--ink);
+    background: var(--paper);
+    font-size: .83rem;
+    font-weight: 630;
+  }
+  .button:hover { background: #edf3f7; }
+  .primary { background: var(--teal); border-color: var(--teal); color: white; }
+  .primary:hover { background: #104c64; border-color: #104c64; }
+  #play { min-width: 84px; }
+  .transport-options { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; margin-left: auto; font-size: .78rem; color: var(--muted); }
+  .speed { display: flex; align-items: center; gap: 6px; }
+  .trail-toggle { display: flex; align-items: center; gap: 5px; cursor: pointer; }
+  .trail-toggle input { accent-color: var(--teal); margin: 0; }
+  select, input[type="number"] {
+    border: 1px solid #cbd6df;
+    border-radius: 7px;
+    background: #f8fafb;
+    color: var(--ink);
+  }
+  .speed select { min-height: 32px; padding: 3px 5px; }
+  .error { margin: 0; padding: 9px 15px; font-size: .82rem; background: #fdf0e9; color: #8e3e18; }
+  .stats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); margin: 0; }
+  .stat { padding: 11px 14px 12px; min-width: 0; }
+  .stat + .stat { border-left: 1px solid var(--rule); }
+  .stat dt { font-size: .75rem; color: var(--muted); }
+  .stat dd { margin: 3px 0 0; font-size: clamp(.82rem, 1.3vw, 1.05rem); font-weight: 650; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+  .stat dd .unit { color: var(--muted); margin-left: 3px; font-size: .68em; font-weight: 450; }
+  .plot { margin-top: 16px; padding: 12px 14px 3px; }
+  .plot-head { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+  .plot-head p { margin: 0; font-size: .75rem; color: var(--muted); }
+  #history { height: 182px; }
+  aside { padding: 17px; }
+  form { margin: 0; }
+  fieldset { border: 0; border-top: 1px solid var(--rule); padding: 10px 0 0; margin: 17px 0 0; min-width: 0; }
+  fieldset legend { font-size: .8rem; font-weight: 620; padding-right: 7px; color: var(--muted); }
+  .form-label { display: block; font-size: .77rem; color: var(--muted); margin-top: 12px; margin-bottom: 5px; }
+  #preset { width: 100%; height: 36px; padding: 5px 8px; font-size: .82rem; }
+  .fields { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 10px; }
+  .fields label { display: block; min-width: 0; }
+  .symbol { display: block; font-size: .82rem; margin: 0 0 3px; }
+  .symbol small { margin-left: 3px; color: var(--muted); font-size: .69rem; }
+  input[type="number"] { width: 100%; min-width: 0; min-height: 33px; padding: 5px 7px; font-size: .86rem; font-variant-numeric: tabular-nums; }
+  #apply { width: 100%; margin-top: 15px; }
+  #apply:disabled { cursor: default; opacity: .62; background: #edf2f5; color: var(--muted); border-color: var(--rule); }
+  .form-note { font-size: .73rem; color: var(--muted); line-height: 1.45; margin: 9px 0 0; }
+  details { margin-top: 16px; padding: 0 15px; }
+  summary { cursor: pointer; font-size: .86rem; font-weight: 630; padding: 12px 0; }
+  .model { font-size: .88rem; color: var(--muted); line-height: 1.6; padding: 0 0 4px; }
+  .model p { margin: 0 0 10px; }
+  .equations {
+    padding: 9px 12px;
+    margin-bottom: 10px;
+    color: var(--ink);
+    background: #eef3f6;
+    border-left: 2px solid #83aaba;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 1.02rem;
+    line-height: 1.55;
+    overflow-wrap: anywhere;
+  }
+  footer { margin-top: 16px; color: var(--muted); font-size: .77rem; line-height: 1.55; }
+  @media (max-width: 970px) {
+    .grid { grid-template-columns: minmax(0, 1fr) 262px; gap: 12px; }
+    aside { padding: 14px; }
+  }
+  @media (max-width: 740px) {
+    .wrap { padding-top: 23px; }
+    .header { display: block; }
+    .course { margin-top: 6px; }
+    .grid { grid-template-columns: minmax(0, 1fr); }
+    .transport-options { margin-left: 0; }
+    .stat { padding: 10px 9px; }
+    #scene { height: clamp(250px, 57vw, 395px); }
+  }
+  @media (max-width: 405px) {
+    .stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .stat:nth-child(3) { border-left: 0; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--rule); }
   }
 </style>
 </head>
 <body>
 <main class="wrap">
-  <section id="stage" class="stage" tabindex="-1" aria-labelledby="scene-title">
-    <div class="frame">
-      <canvas id="drawing" role="img" aria-label="A horizontal spring-mounted ring with a bead sliding along its circumference."></canvas>
-      <header class="scene-header">
-        <h1 id="scene-title">A Bead on a Spring-Mounted Ring</h1>
-        <p>Frictionless sliding bead</p>
-      </header>
-      <dl class="readings" aria-label="Instantaneous values">
-        <div class="reading">
-          <dt>Time</dt>
-          <dd><span id="time">0.00</span><span class="unit">s</span></dd>
+  <header class="header">
+    <h1>A Bead on a Spring-Mounted Ring</h1>
+    <p class="course">Physics 110A · UC San Diego</p>
+  </header>
+
+  <section id="simulation" class="grid" aria-labelledby="scene-title">
+    <div>
+      <section class="card display" aria-labelledby="scene-title">
+        <div class="scene-head">
+          <h2 id="scene-title">Three-dimensional view</h2>
+          <div class="legend" aria-label="Legend">
+            <span><i aria-hidden="true"></i><span id="structure-label">Ring of mass M</span></span>
+            <span class="particle-mark"><i aria-hidden="true"></i>Bead of mass m</span>
+          </div>
         </div>
-        <div class="reading">
-          <dt>Ring centre · X</dt>
-          <dd class="horizontal"><span id="position">0.00</span><span class="unit">m</span></dd>
+        <canvas id="scene" role="img" aria-label="Bead on a translating ring">Three-dimensional view of the ring and bead.</canvas>
+        <div class="transport" aria-label="Playback controls">
+          <button id="play" class="button primary" type="button">Play</button>
+          <button id="reset" class="button" type="button">Reset</button>
+          <button id="step" class="button" type="button" title="Advance one second of physical time">Step 1 s</button>
+          <button id="fullscreen" class="button" type="button">Full screen</button>
+          <div class="transport-options">
+            <label class="speed">Speed
+              <select id="speed">
+                <option value=".25">0.25×</option>
+                <option value=".5">0.5×</option>
+                <option value="1" selected>1×</option>
+                <option value="2">2×</option>
+                <option value="4">4×</option>
+              </select>
+            </label>
+            <label class="trail-toggle"><input type="checkbox" id="trail" checked> Trail</label>
+          </div>
         </div>
-        <div class="reading">
-          <dt>Angle · θ</dt>
-          <dd class="angular"><span id="angle">60.0</span><span class="unit">°</span></dd>
+        <p id="error" class="error" role="alert" hidden></p>
+        <dl class="stats" id="stats" aria-label="Simulation state"></dl>
+      </section>
+
+      <section class="card plot" aria-labelledby="plot-title">
+        <div class="plot-head">
+          <h2 id="plot-title">Time series</h2>
+          <p>12 s window</p>
         </div>
-      </dl>
+        <canvas id="history" role="img" aria-label="Time series of X and θ">Time series of the coordinates.</canvas>
+      </section>
     </div>
-    <button id="exit-video" class="exit-video" type="button">Exit video mode</button>
+
+    <aside class="card" aria-labelledby="parameters-title">
+      <h2 id="parameters-title">Configuration</h2>
+      <form id="parameters">
+        <label class="form-label" for="preset">Presets</label>
+        <select id="preset"></select>
+        <fieldset>
+          <legend>Physical parameters</legend>
+          <div class="fields" id="physical-fields"></div>
+        </fieldset>
+        <fieldset>
+          <legend>Initial conditions</legend>
+          <div class="fields" id="initial-fields"></div>
+        </fieldset>
+        <button id="apply" class="button" type="submit" disabled>Apply and reset</button>
+        <p class="form-note" id="condition-note"></p>
+      </form>
+    </aside>
   </section>
 
-  <div class="controls" role="group" aria-label="Simulation controls">
-    <button id="play" type="button">Play</button>
-    <button id="reset" type="button">Reset</button>
-    <label class="chooser">Initial condition
-      <select id="start">
-        <option value="particle">Bead displaced</option>
-        <option value="ring">Ring displaced</option>
-      </select>
-    </label>
-    <label class="chooser">Speed
-      <select id="speed">
-        <option value="0.25">0.25×</option>
-        <option value="0.5">0.5×</option>
-        <option value="1" selected>1×</option>
-      </select>
-    </label>
-    <button id="fullscreen" type="button">Full screen</button>
-  </div>
-  <div class="foot">
-    <p>Space: play/pause · → next second · R reset · F full screen</p>
-    <p>UC San Diego, 2007 · <a href="https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf" target="_blank" rel="noopener noreferrer">Physics 110A, problem 1</a></p>
-  </div>
-  <noscript><p>Enable JavaScript to run the simulation.</p></noscript>
-</main>
+  <details class="card">
+    <summary>Equations and numerical method</summary>
+    <div id="ring-equations" class="model">
+      <p>The ring translates along the horizontal x axis; it cannot rotate or move vertically. The bead slides without friction in the vertical xy plane. The angle θ is measured from the downward vertical, positive towards the right. Both springs have stiffness k. The camera is three-dimensional; the dynamics remain planar.</p>
+      <div class="equations">
+        <div>x = X + a sin θ, &nbsp; y = −a cos θ, &nbsp; z = 0</div>
+        <div>(M + m) Ẍ + ma cos θ θ̈ − ma sin θ θ̇² = −2kX</div>
+        <div>aθ̈ + cos θ Ẍ = −g sin θ</div>
+        <div>T = ½(M + m)Ẋ² + ma cos θ Ẋθ̇ + ½ma²θ̇²</div>
+        <div>U = kX² − mga cos θ, &nbsp; E = T + U</div>
+      </div>
+      <p>The mixed kinetic term couples the two coordinates. In the bead-displaced preset the ring begins moving to the right even though both springs are initially relaxed. The absolute energy drift monitors the numerical integration.</p>
+    </div>
+    <p class="model">Integration uses fourth-order Runge–Kutta with a local error estimate from two half-steps. The maximum accepted substep is 1/480 s. Step 1 s advances one second in physical time. The indicators show absolute deviations of conserved quantities from their initial values.</p>
+  </details>
 
+  <footer>UC San Diego. <a href="https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf">Physics 110A, Midterm Exam #2</a>, 2007, problem 1.</footer>
+</main>
 <script>
 "use strict";
-
-const parameters = { M: 2.4, m: .9, a: .95, k: 14, g: 9.81 };
-const initialConditions = {
-  particle: [0, Math.PI / 3, 0, 0],
-  ring: [.45, 0, 0, 0]
+const G = 9.81;
+const TAU = 2 * Math.PI;
+const RECORD_INTERVAL = 1 / 60;
+const MAX_TRIAL_STEP = 1 / 240;
+const HISTORY_SECONDS = 12;
+const TRAIL_SECONDS = 5;
+const CAMERA = { yaw: -.32, elevation: .22 };
+const COLORS = {
+  background: "#0d1a29",
+  grid: "#1b2c3f",
+  axis: "#577188",
+  light: "#d4e3ef",
+  secondary: "#9bb0c4",
+  blue: "#91d9ed",
+  amber: "#ffc078",
+  plotBlue: "#1d7798",
+  plotAmber: "#a85d26"
 };
-const STEP = 1 / 480;
 
-function derivatives([X, theta, velocity, omega], { M, m, a, k, g }) {
+function ringDerivative([X, theta, velocity, omega], p) {
   const sine = Math.sin(theta);
   const cosine = Math.cos(theta);
-  const acceleration = (-2 * k * X + m * sine * (a * omega ** 2 + g * cosine)) /
-    (M + m * sine ** 2);
-  const angularAcceleration = -(g * sine + cosine * acceleration) / a;
+  const inertia = p.M + p.m * sine * sine;
+  const horizontalForce = -2 * p.k * X + p.m * sine * (p.a * omega * omega + G * cosine);
+  const acceleration = horizontalForce / inertia;
+  const angularAcceleration = -(G * sine + cosine * acceleration) / p.a;
   return [velocity, omega, acceleration, angularAcceleration];
 }
 
-function rk4(state, step, p) {
-  const k1 = derivatives(state, p);
-  const k2 = derivatives(state.map((value, i) => value + step * k1[i] / 2), p);
-  const k3 = derivatives(state.map((value, i) => value + step * k2[i] / 2), p);
-  const k4 = derivatives(state.map((value, i) => value + step * k3[i]), p);
+function ringEnergy([X, theta, velocity, omega], p) {
+  const relativeSpeed = p.a * omega;
+  const particleVx = velocity + Math.cos(theta) * relativeSpeed;
+  const particleVy = Math.sin(theta) * relativeSpeed;
+  const kinetic = (p.M * velocity ** 2 + p.m * (particleVx ** 2 + particleVy ** 2)) / 2;
+  return kinetic + p.k * X * X - p.m * G * p.a * Math.cos(theta);
+}
+
+function rk4(derivative, state, step, parameters) {
+  const k1 = derivative(state, parameters);
+  const k2 = derivative(state.map((value, i) => value + step * k1[i] / 2), parameters);
+  const k3 = derivative(state.map((value, i) => value + step * k2[i] / 2), parameters);
+  const k4 = derivative(state.map((value, i) => value + step * k3[i]), parameters);
   return state.map((value, i) => value + step * (k1[i] + 2 * k2[i] + 2 * k3[i] + k4[i]) / 6);
 }
 
-const WIDTH = 1280;
-const HEIGHT = 720;
-const ORIGIN_X = WIDTH / 2;
-const CENTER_Y = 352;
-const PIXELS_PER_METER = 188;
-const WALL_LEFT = 112;
-const WALL_RIGHT = WIDTH - WALL_LEFT;
-const RADIUS = parameters.a * PIXELS_PER_METER;
-const CYAN = "#91deef";
-const AMBER = "#ffc37c";
-const SILVER = "#a5bacb";
-const GUIDE = "#54728a";
+function advanceState(model, state, parameters, duration) {
+  let remaining = duration;
+  let trialStep = MAX_TRIAL_STEP;
+  let attempts = 0;
 
-function line(ctx, x1, y1, x2, y2, color, thickness = 2) {
+  while (remaining > 1e-14) {
+    if (++attempts > 480) {
+      throw new Error("The integrator reached its subdivision limit for these conditions.");
+    }
+    const h = Math.min(remaining, trialStep, MAX_TRIAL_STEP, model.stepLimit(state, parameters));
+    const fullStep = rk4(model.derivative, state, h, parameters);
+    const midpoint = rk4(model.derivative, state, h / 2, parameters);
+    const halfSteps = rk4(model.derivative, midpoint, h / 2, parameters);
+
+    // The difference between one full and two half steps estimates the fifth-order local error.
+    let error = 0;
+    for (let i = 0; i < state.length; i++) {
+      const tolerance = 1e-11 + 1e-10 * Math.max(Math.abs(state[i]), Math.abs(halfSteps[i]));
+      error = Math.max(error, Math.abs(halfSteps[i] - fullStep[i]) / (15 * tolerance));
+    }
+    if (!Number.isFinite(error)) {
+      throw new Error("The numerical state exceeded available precision.");
+    }
+    if (error <= 1) {
+      state = halfSteps;
+      remaining -= h;
+    }
+    trialStep = h * Math.max(.2, Math.min(2, .9 / error ** .2));
+  }
+  return state;
+}
+
+const ringBase = { M: 2.4, m: .9, a: .95, k: 14, X0: 0, theta0: 60, V0: 0, omega0: 0 };
+const MODEL = {
+    derivative: ringDerivative,
+    energy: ringEnergy,
+    stepLimit: () => Infinity,
+    initial: p => [p.X0, p.theta0 * Math.PI / 180, p.V0, p.omega0],
+    position: ([X, theta], p) => [X + p.a * Math.sin(theta), -p.a * Math.cos(theta), 0],
+    series: ([X, theta]) => [X, theta * 180 / Math.PI],
+    seriesLabels: ["X (m)", "θ (°)"],
+    minimumPlotSpan: [.1, 5],
+    controls: [
+      [
+        ["M", "M", "kg", "Ring mass", .05, 20],
+        ["m", "m", "kg", "Bead mass", .05, 20],
+        ["a", "a", "m", "Ring radius", .1, 4],
+        ["k", "k", "N/m", "Stiffness of each spring", .2, 150]
+      ],
+      [
+        ["X0", "X₀", "m", "Initial ring displacement", -3, 3],
+        ["theta0", "θ₀", "°", "Initial bead angle", -720, 720],
+        ["V0", "Ẋ₀", "m/s", "Initial ring velocity", -10, 10],
+        ["omega0", "θ̇₀", "rad/s", "Initial angular velocity", -25, 25]
+      ]
+    ],
+    presets: [
+      ["Bead displaced (60°)", ringBase],
+      ["Ring displaced (0.45 m)", { ...ringBase, X0: .45, theta0: 0 }],
+      ["Small oscillations (6°)", { ...ringBase, theta0: 6 }],
+      ["Rotating bead", { ...ringBase, M: 6, m: .35, X0: .11, theta0: 0, omega0: 9 }]
+    ],
+    structureLabel: "Ring of mass M",
+    sceneAria: "Three-dimensional view of a bead on a spring-mounted ring. Drag or use the arrow keys to orbit.",
+    note: "Gravity: g = 9.81 m/s². Drag the scene or use the arrow keys to rotate the camera.",
+    metrics: [["Time t", "s"], ["Displacement X", "m"], ["Angle θ", "°"], ["|ΔE|", "J"]]
+};
+
+function newRun(model, parameters, presetIndex, camera = { ...CAMERA }) {
+  const state = model.initial(parameters);
+  const energy = model.energy(state, parameters);
+  const travel = Math.sqrt(Math.max(0, (energy + parameters.m * G * parameters.a) / parameters.k));
+  return {
+    model, parameters, presetIndex, state, energy, travel, camera,
+    draft: null,
+    tick: 0,
+    trail: [model.position(state, parameters)],
+    history: [[0, ...model.series(state)]]
+  };
+}
+
+function tickRun(run) {
+  run.state = advanceState(run.model, run.state, run.parameters, RECORD_INTERVAL);
+  run.tick++;
+  if (run.tick % 2 === 0) {
+    run.trail.push(run.model.position(run.state, run.parameters));
+    if (run.trail.length > TRAIL_SECONDS * 30 + 1) run.trail.shift();
+  }
+  if (run.tick % 4 === 0) {
+    run.history.push([run.tick * RECORD_INTERVAL, ...run.model.series(run.state)]);
+    if (run.history.length > HISTORY_SECONDS * 15 + 2) run.history.shift();
+  }
+}
+
+function clamp(value, min, max) {
+  return Math.max(min, Math.min(max, value));
+}
+
+function number(value, digits) {
+  return (Math.abs(value) < .5 * 10 ** -digits ? 0 : value).toFixed(digits).replace("-", "−");
+}
+
+function deviation(value) {
+  return value === 0 ? "0" : value.toExponential(1).replace("e-", "e−");
+}
+
+function displayFrame(canvas, context) {
+  const width = canvas.clientWidth;
+  const height = canvas.clientHeight;
+  const density = Math.min(window.devicePixelRatio || 1, 3);
+  const deviceWidth = Math.round(width * density);
+  const deviceHeight = Math.round(height * density);
+  if (canvas.width !== deviceWidth || canvas.height !== deviceHeight) {
+    canvas.width = deviceWidth;
+    canvas.height = deviceHeight;
+  }
+  context.setTransform(density, 0, 0, density, 0, 0);
+  context.lineCap = "round";
+  context.lineJoin = "round";
+  return { width, height };
+}
+
+function line(ctx, x1, y1, x2, y2, color, thickness = 1) {
   ctx.strokeStyle = color;
   ctx.lineWidth = thickness;
   ctx.beginPath();
@@ -245,264 +418,461 @@ function line(ctx, x1, y1, x2, y2, color, thickness = 2) {
   ctx.stroke();
 }
 
-function disk(ctx, x, y, radius, color) {
+function label(ctx, message, x, y, options = {}) {
+  const { color = COLORS.light, size = 13, align = "left", font = "system-ui", weight = 500 } = options;
+  ctx.font = weight + " " + size + "px " + font;
   ctx.fillStyle = color;
+  ctx.textAlign = align;
+  ctx.textBaseline = "middle";
+  ctx.fillText(message, x, y);
+}
+
+function disk(ctx, x, y, radius, color) {
   ctx.beginPath();
-  ctx.arc(x, y, radius, 0, 2 * Math.PI);
+  ctx.arc(x, y, radius, 0, TAU);
+  ctx.fillStyle = color;
   ctx.fill();
 }
 
-function label(ctx, text, x, y, color, size = 27) {
-  ctx.font = "italic " + size + "px Georgia, serif";
-  ctx.fillStyle = color;
-  ctx.textAlign = "center";
-  ctx.textBaseline = "middle";
-  ctx.fillText(text, x, y);
-}
-
-function arrow(ctx, x1, y1, x2, y2, color) {
-  const angle = Math.atan2(y2 - y1, x2 - x1);
-  line(ctx, x1, y1, x2, y2, color, 2.4);
+function arrow(ctx, x1, y1, x2, y2, color, thickness = 1.3, head = 6) {
+  const direction = Math.atan2(y2 - y1, x2 - x1);
+  line(ctx, x1, y1, x2, y2, color, thickness);
   ctx.fillStyle = color;
   ctx.beginPath();
   ctx.moveTo(x2, y2);
-  ctx.lineTo(x2 - 12 * Math.cos(angle - .45), y2 - 12 * Math.sin(angle - .45));
-  ctx.lineTo(x2 - 12 * Math.cos(angle + .45), y2 - 12 * Math.sin(angle + .45));
+  ctx.lineTo(x2 - head * Math.cos(direction - .45), y2 - head * Math.sin(direction - .45));
+  ctx.lineTo(x2 - head * Math.cos(direction + .45), y2 - head * Math.sin(direction + .45));
   ctx.closePath();
   ctx.fill();
 }
 
-function wall(ctx, x, side) {
-  const top = CENTER_Y - 119;
-  const bottom = CENTER_Y + 119;
-  const outerX = x + side * 23;
-  ctx.fillStyle = "#22394c";
-  ctx.fillRect(Math.min(x, outerX), top, 23, bottom - top);
-  for (let y = top + 14; y < bottom; y += 15) {
-    line(ctx, outerX, y, x, y - 10, GUIDE, 1.5);
+function gridBackground(ctx, width, height) {
+  ctx.fillStyle = COLORS.background;
+  ctx.fillRect(0, 0, width, height);
+  ctx.beginPath();
+  for (let x = (width / 2) % 24; x < width; x += 24) {
+    ctx.moveTo(x, 0);
+    ctx.lineTo(x, height);
   }
-  line(ctx, x, top, x, bottom, SILVER, 3);
+  for (let y = (height / 2) % 24; y < height; y += 24) {
+    ctx.moveTo(0, y);
+    ctx.lineTo(width, y);
+  }
+  ctx.strokeStyle = COLORS.grid;
+  ctx.lineWidth = 1;
+  ctx.stroke();
 }
 
-function spring(ctx, startX, endX) {
-  const lead = 29;
-  const coils = 9;
-  const width = endX - startX - 2 * lead;
-  ctx.strokeStyle = "#c2d1dc";
-  ctx.lineWidth = 3.5;
-  ctx.beginPath();
-  ctx.moveTo(startX, CENTER_Y);
-  ctx.lineTo(startX + lead, CENTER_Y);
-  for (let i = 1; i <= coils * 14; i++) {
-    const u = i / (coils * 14);
-    ctx.lineTo(startX + lead + u * width, CENTER_Y + 15 * Math.sin(2 * Math.PI * coils * u));
-  }
-  ctx.lineTo(endX, CENTER_Y);
-  ctx.stroke();
-  label(ctx, "k", (startX + endX) / 2, CENTER_Y - 38, SILVER);
+function scaleBar(ctx, scale, height) {
+  const goal = 60 / scale;
+  const power = 10 ** Math.floor(Math.log10(goal));
+  const steps = [1, 2, 5];
+  const magnitude = (steps.findLast(step => step * power <= goal) ?? 1) * power;
+  const span = scale * magnitude;
+  const x = 15;
+  const y = height - 17;
+  line(ctx, x, y, x + span, y, COLORS.secondary, 1.2);
+  line(ctx, x, y - 3, x, y + 3, COLORS.secondary, 1.2);
+  line(ctx, x + span, y - 3, x + span, y + 3, COLORS.secondary, 1.2);
+  const digits = Math.max(0, -Math.floor(Math.log10(magnitude)));
+  label(ctx, number(magnitude, digits) + " m", x + span + 7, y, { color: COLORS.secondary, size: 11 });
 }
 
-function drawScene(ctx, [X, theta]) {
-  ctx.clearRect(0, 0, WIDTH, HEIGHT);
-  const center = ORIGIN_X + X * PIXELS_PER_METER;
-  const px = center + RADIUS * Math.sin(theta);
-  const py = CENTER_Y + RADIUS * Math.cos(theta);
-
-  ctx.setLineDash([7, 8]);
-  line(ctx, ORIGIN_X, 126, ORIGIN_X, 550, GUIDE, 1.6);
-  line(ctx, WALL_LEFT, CENTER_Y, WALL_RIGHT, CENTER_Y, "#2d4659", 1.5);
-  ctx.setLineDash([]);
-  label(ctx, "X = 0", ORIGIN_X, 564, SILVER, 20);
-  arrow(ctx, WALL_RIGHT, 139, WALL_RIGHT, 192, SILVER);
-  label(ctx, "g", WALL_RIGHT - 19, 165, SILVER, 25);
-
-  wall(ctx, WALL_LEFT, -1);
-  wall(ctx, WALL_RIGHT, 1);
-  spring(ctx, WALL_LEFT, center - RADIUS);
-  spring(ctx, center + RADIUS, WALL_RIGHT);
-
-  ctx.strokeStyle = CYAN;
-  ctx.lineWidth = 5;
-  ctx.beginPath();
-  ctx.arc(center, CENTER_Y, RADIUS, 0, 2 * Math.PI);
-  ctx.stroke();
-  label(ctx, "M", center - .78 * RADIUS, CENTER_Y - .82 * RADIUS, CYAN);
-
-  if (Math.abs(center - ORIGIN_X) >= 13) {
-    arrow(ctx, ORIGIN_X, 150, center, 150, CYAN);
-    label(ctx, "X", (ORIGIN_X + center) / 2, 131, CYAN, 25);
+function drawTrail(ctx, trail, endPosition, project) {
+  const points = [...trail, endPosition];
+  if (points.length < 2) return;
+  let previous = project(points[0]);
+  for (let i = 1; i < points.length; i++) {
+    const current = project(points[i]);
+    const opacity = .055 + .58 * i / points.length;
+    line(ctx, ...previous, ...current, "rgba(255, 192, 120, " + opacity + ")", 1.8);
+    previous = current;
   }
+}
 
-  ctx.setLineDash([6, 7]);
-  line(ctx, center, CENTER_Y, center, CENTER_Y + RADIUS - 9, GUIDE, 2);
+function particle(ctx, x, y) {
+  disk(ctx, x, y, 12, "rgba(255, 192, 120, .15)");
+  disk(ctx, x, y, 6.5, COLORS.amber);
+  disk(ctx, x - 2, y - 2, 1.5, "#fff4df");
+}
+
+function drawRing(ctx, width, height, run, showTrail) {
+  const [X, theta] = run.state;
+  const {a} = run.parameters;
+  const half = a + run.travel + Math.max(.9*a, .35);
+  const depth = .46*a;
+  const {yaw, elevation} = run.camera;
+  const cy = Math.cos(yaw), sy = Math.sin(yaw), ce = Math.cos(elevation), se = Math.sin(elevation);
+  const scale = Math.min((width-52)/(2*(Math.abs(cy)*half+Math.abs(sy)*depth+.08*a)),
+                         (height-76)/(2*(1.24*a*ce+Math.abs(sy)*half*se+Math.abs(cy)*depth*se)));
+  const project = ([x,y,z]) => [width/2+scale*(cy*x+sy*z), height*.49-scale*(ce*y-se*(-sy*x+cy*z))];
+  const segment = (p,q,color,w=1) => line(ctx,...project(p),...project(q),color,w);
+  function path(points, color, w=1) {
+    ctx.beginPath();ctx.moveTo(...project(points[0]));
+    for(const p of points.slice(1))ctx.lineTo(...project(p));
+    ctx.strokeStyle=color;ctx.lineWidth=w;ctx.stroke();
+  }
+  // Fixed guide: the ring's centre translates on x, and the bead stays in z=0.
+  const floor=-1.12*a;
+  for(let i=0;i<=12;i++){
+    const x=-half+2*half*i/12;
+    segment([x,floor,-depth],[x,floor,depth],"#31475b");
+  }
+  for(let i=0;i<=4;i++){
+    const z=-depth+2*depth*i/4;
+    segment([-half,floor,z],[half,floor,z],"#31475b");
+  }
+  ctx.setLineDash([4,5]);
+  segment([-half,0,0],[half,0,0],COLORS.axis);
+  segment([0,-a,0],[0,1.14*a,0],COLORS.axis);
   ctx.setLineDash([]);
-  line(ctx, center, CENTER_Y, px, py, "#7796ab", 1.8);
+  const refLabel=project([0,-1.20*a,0]);
+  label(ctx,"X = 0",refLabel[0],refLabel[1]+6,{color:COLORS.secondary,align:"center",size:11});
+  // Wall plates with physical depth. Springs are rendered as 3D coils.
+  for(const x of [-half,half]){
+    const corners=[[x,floor,-depth],[x,.72*a,-depth],[x,.72*a,depth],[x,floor,depth]];
+    ctx.beginPath();ctx.moveTo(...project(corners[0]));for(const p of corners.slice(1))ctx.lineTo(...project(p));ctx.closePath();
+    ctx.fillStyle="#25394c";ctx.fill();ctx.strokeStyle="#7691a8";ctx.lineWidth=1.3;ctx.stroke();
+    for(let i=0;i<7;i++){const y=floor+(1.84*a)*i/7;segment([x,y,-depth],[x,y,depth],"#526c83",.8);}
+  }
+  if(showTrail)drawTrail(ctx,run.trail,run.model.position(run.state,run.parameters),project);
+  function coil(start,end){
+    const points=[[start,0,0]], length=end-start, r=Math.min(.12*a,length*.25);
+    const tail=.1*length;
+    points.push([start+tail,0,0]);
+    for(let i=0;i<=180;i++){
+      const u=i/180,phase=TAU*10*u;
+      points.push([start+tail+(length-2*tail)*u,r*Math.sin(phase),r*Math.cos(phase)]);
+    }
+    points.push([end-tail,0,0],[end,0,0]);path(points,"#9eb9ce",1.7);
+    label(ctx,"k",...project([(start+end)/2,.24*a,0]),{color:COLORS.secondary,align:"center"});
+  }
+  coil(-half,X-a);coil(X+a,half);
+  const ring=Array.from({length:181},(_,i)=>[X+a*Math.sin(TAU*i/180),-a*Math.cos(TAU*i/180),0]);
+  path(ring,"#203b4c",7);path(ring,COLORS.blue,3);
+  const centre=[X,0,0], point=run.model.position(run.state,run.parameters);
+  disk(ctx,...project(centre),3,COLORS.blue);
+  ctx.setLineDash([4,4]);segment(centre,[X,-a,0],COLORS.axis);segment(centre,point,COLORS.secondary);ctx.setLineDash([]);
+  const signed=Math.atan2(Math.sin(theta),Math.cos(theta));
+  if(Math.abs(signed)>.09){
+    const arc=Array.from({length:51},(_,i)=>[X+.34*a*Math.sin(signed*i/50),-.34*a*Math.cos(signed*i/50),0]);
+    path(arc,COLORS.light,1.2);
+    label(ctx,"θ",...project([X+.51*a*Math.sin(signed/2),-.51*a*Math.cos(signed/2),0]),{align:"center"});
+  }
+  label(ctx,"M",...project([X-.64*a,.76*a,0]),{color:COLORS.blue,align:"right"});
+  if(Math.abs(X)*scale>9){
+    const p=project([0,1.18*a,0]),q=project([X,1.18*a,0]);arrow(ctx,...p,...q,COLORS.blue);
+    label(ctx,"X",(p[0]+q[0])/2,(p[1]+q[1])/2-10,{color:COLORS.blue,align:"center"});
+  }
+  const [px,py]=project(point);particle(ctx,px,py);label(ctx,"m",px+12,py-12,{color:COLORS.amber});
+  arrow(ctx,width-25,20,width-25,50,COLORS.secondary);label(ctx,"g",width-33,35,{align:"right",color:COLORS.secondary});
+  scaleBar(ctx,scale,height);
+}
 
-  if (Math.abs(theta) >= .2) {
-    const arcRadius = 65;
-    ctx.strokeStyle = AMBER;
-    ctx.lineWidth = 2.4;
+function plotDomain(points, index, minimumSpan) {
+  let min = Infinity;
+  let max = -Infinity;
+  for (const point of points) {
+    min = Math.min(min, point[index]);
+    max = Math.max(max, point[index]);
+  }
+  const middle = (min + max) / 2;
+  const spread = Math.max(max - min, minimumSpan) * 1.16;
+  const power = 10 ** Math.floor(Math.log10(spread / 2));
+  const step = ([1, 2, 5, 10].find(value => value * power >= spread / 2) ?? 10) * power;
+  const bottom = Math.floor((middle - spread / 2) / step) * step;
+  const top = Math.ceil((middle + spread / 2) / step) * step;
+  return { bottom, top, step };
+}
+
+function drawHistory(ctx, width, height, run) {
+  ctx.clearRect(0, 0, width, height);
+  const now = run.tick * RECORD_INTERVAL;
+  const recent = [now, ...run.model.series(run.state)];
+  const points = run.history[run.history.length - 1][0] === now ? run.history : [...run.history, recent];
+  const start = Math.max(0, now - HISTORY_SECONDS);
+  const left = 56;
+  const right = width - 14;
+  const plotHeight = (height - 48) / 2;
+  const toX = time => left + (time - start) / HISTORY_SECONDS * (right - left);
+  const palette = [COLORS.plotBlue, COLORS.plotAmber];
+
+  for (let j = 0; j < 2; j++) {
+    const index = j + 1;
+    const top = 14 + j * (plotHeight + 12);
+    const bottom = top + plotHeight;
+    const limits = plotDomain(points, index, run.model.minimumPlotSpan[j]);
+    const toY = value => bottom - (value - limits.bottom) / (limits.top - limits.bottom) * plotHeight;
+    const digits = Math.max(0, -Math.floor(Math.log10(limits.step) + 1e-9));
+    for (let level = limits.bottom; level <= limits.top + limits.step / 100; level += limits.step) {
+      const y = toY(level);
+      const isZero = Math.abs(level) < limits.step / 1e6;
+      line(ctx, left, y, right, y, isZero ? "#bbcad5" : "#e3e9ee");
+      label(ctx, number(level, digits), left - 6, y, { color: "#536779", size: 10, align: "right" });
+    }
+
+    for (let i = 0; i <= 4; i++) {
+      const x = toX(start + i * HISTORY_SECONDS / 4);
+      line(ctx, x, top, x, bottom, "#e3e9ee");
+    }
+    label(ctx, run.model.seriesLabels[j], left + 6, top - 7, { color: palette[j], size: 11, weight: 650 });
+    ctx.save();
     ctx.beginPath();
-    ctx.arc(center, CENTER_Y, arcRadius, Math.PI / 2, Math.PI / 2 - theta, theta > 0);
+    ctx.rect(left - 1, top - 1, right - left + 2, plotHeight + 2);
+    ctx.clip();
+    ctx.strokeStyle = palette[j];
+    ctx.lineWidth = 1.75;
+    ctx.beginPath();
+    for (const [i, point] of points.entries()) {
+      const x = toX(point[0]);
+      const y = toY(point[index]);
+      if (i === 0) ctx.moveTo(x, y);
+      else ctx.lineTo(x, y);
+    }
     ctx.stroke();
-    label(ctx, "θ", center + Math.sign(theta) * Math.max(15, (arcRadius + 21) * Math.abs(Math.sin(theta / 2))),
-      CENTER_Y + (arcRadius + 21) * Math.cos(theta / 2), AMBER);
+    disk(ctx, toX(recent[0]), toY(recent[index]), 3, palette[j]);
+    ctx.restore();
   }
 
-  disk(ctx, center, CENTER_Y, 4, CYAN);
-  disk(ctx, px, py, 13, AMBER);
-  disk(ctx, px - 3.5, py - 3.5, 2.6, "#fff1d7");
-  label(ctx, "m", px + 32 * Math.cos(theta) - 26 * Math.sin(theta), py - 32 * Math.sin(theta) - 26 * Math.cos(theta), AMBER);
+  for (let i = 0; i <= 4; i++) {
+    const time = start + i * HISTORY_SECONDS / 4;
+    label(ctx, number(time, start === 0 ? 0 : 1), toX(time), height - 13,
+      { color: "#536779", size: 10, align: "center" });
+  }
+  label(ctx, "t (s)", 2, height - 13, { color: "#536779", size: 10 });
 }
 
-const get = id => document.getElementById(id);
-const stage = get("stage");
-const canvas = get("drawing");
-const ctx = canvas.getContext("2d");
-const playButton = get("play");
-const fullscreenButton = get("fullscreen");
-const startingPoint = get("start");
-const speedControl = get("speed");
-const timeReading = get("time");
-const positionReading = get("position");
-const angleReading = get("angle");
-let state = initialConditions[startingPoint.value].slice();
-let steps = 0;
+const select = id => document.getElementById(id);
+const scene = select("scene");
+const historyCanvas = select("history");
+const sceneContext = scene.getContext("2d");
+const historyContext = historyCanvas.getContext("2d");
+const form = select("parameters");
+const preset = select("preset");
+const applyButton = select("apply");
+const playButton = select("play");
+const speed = select("speed");
+const trailCheckbox = select("trail");
+const stats = select("stats");
+const errorMessage = select("error");
+let run = newRun(MODEL, MODEL.presets[0][1], 0);
 let playing = false;
-let request = 0;
-let previousFrame = null;
-let owedTime = 0;
-
-function format(value, decimals) {
-  const rounded = Math.abs(value) < .5 * 10 ** -decimals ? 0 : value;
-  return rounded.toFixed(decimals).replace("-", "−");
-}
+let frameRequest = 0;
+let lastTime = null;
+let timeOwed = 0;
+let metricValues = [];
+let drag = null;
 
 function render() {
-  const density = Math.min(window.devicePixelRatio || 1, 3);
-  const deviceWidth = Math.max(1, Math.round(canvas.clientWidth * density));
-  const deviceHeight = Math.max(1, Math.round(canvas.clientHeight * density));
-  if (canvas.width !== deviceWidth || canvas.height !== deviceHeight) {
-    canvas.width = deviceWidth;
-    canvas.height = deviceHeight;
+  const { width, height } = displayFrame(scene, sceneContext);
+  gridBackground(sceneContext, width, height);
+  drawRing(sceneContext, width, height, run, trailCheckbox.checked);
+  const graph = displayFrame(historyCanvas, historyContext);
+  drawHistory(historyContext, graph.width, graph.height, run);
+
+  const energyError = deviation(Math.abs(run.model.energy(run.state, run.parameters) - run.energy));
+  const time = number(run.tick * RECORD_INTERVAL, 2);
+  const values = [time, number(run.state[0], 3), number(run.state[1]*180/Math.PI,2), energyError];
+  values.forEach((value, i) => { metricValues[i].textContent = value; });
+}
+
+function requestRender() {
+  if (!frameRequest) frameRequest = requestAnimationFrame(onFrame);
+}
+
+function updatePlaybackControls() {
+  playButton.textContent = playing ? "Pause" : run.tick ? "Resume" : "Play";
+}
+
+function pause() {
+  playing = false;
+  lastTime = null;
+  timeOwed = 0;
+  updatePlaybackControls();
+}
+
+function stepRun() {
+  try {
+    tickRun(run);
+    return true;
+  } catch (error) {
+    pause();
+    errorMessage.textContent = error.message + " Adjust parameters and reset.";
+    errorMessage.hidden = false;
+    return false;
   }
-  ctx.setTransform(deviceWidth / WIDTH, 0, 0, deviceHeight / HEIGHT, 0, 0);
-  ctx.lineJoin = "round";
-  ctx.lineCap = "round";
-  drawScene(ctx, state);
-  timeReading.textContent = format(steps * STEP, 2);
-  positionReading.textContent = format(state[0], 2);
-  angleReading.textContent = format(state[1] * 180 / Math.PI, 1);
 }
 
-function requestFrame() {
-  if (!request) request = requestAnimationFrame(frame);
-}
-
-function advanceOneStep() {
-  state = rk4(state, STEP, parameters);
-  steps++;
-}
-
-function advanceToSecond() {
-  owedTime = 0;
-  const ticksPerSecond = Math.round(1 / STEP);
-  const target = steps + ticksPerSecond - steps % ticksPerSecond;
-  while (steps < target) advanceOneStep();
-  setPlaying(false);
-  requestFrame();
-}
-
-function frame(timestamp) {
-  request = 0;
+function onFrame(timestamp) {
+  frameRequest = 0;
   if (playing) {
-    if (previousFrame !== null) {
-      owedTime += Math.min((timestamp - previousFrame) / 1000, .15) * Number(speedControl.value);
+    if (lastTime !== null) {
+      timeOwed += Math.min((timestamp - lastTime) / 1000, .08) * Number(speed.value);
     }
-    previousFrame = timestamp;
-    // Evita perder um passo por arredondamento nos limites de quadro.
-    const ticks = Math.floor((owedTime + 1e-10) / STEP);
-    for (let i = 0; i < ticks; i++) advanceOneStep();
-    owedTime = Math.max(0, owedTime - ticks * STEP);
-    requestFrame();
+    lastTime = timestamp;
+    while (timeOwed >= RECORD_INTERVAL && playing) {
+      if (!stepRun()) break;
+      timeOwed -= RECORD_INTERVAL;
+    }
   }
   render();
+  if (playing) requestRender();
 }
 
-function setPlaying(value) {
-  playing = value;
-  previousFrame = null;
-  playButton.textContent = playing ? "Pause" : steps > 0 ? "Resume" : "Play";
-  if (playing) requestFrame();
-}
-
-function reset() {
-  steps = 0;
-  owedTime = 0;
-  state = initialConditions[startingPoint.value].slice();
-  setPlaying(false);
-  requestFrame();
-}
-
-function leaveExpandedMode() {
-  stage.classList.remove("expanded");
-  fullscreenButton.focus();
-}
-
-async function toggleFullscreen() {
-  if (document.fullscreenElement === stage) {
-    await document.exitFullscreen();
-  } else if (stage.classList.contains("expanded")) {
-    leaveExpandedMode();
-  } else {
-    try {
-      await stage.requestFullscreen();
-    } catch {
-      stage.classList.add("expanded");
-    }
-    stage.focus({ preventScroll: true });
+function togglePlayback() {
+  if (playing) pause();
+  else {
+    playing = true;
+    updatePlaybackControls();
+    requestRender();
   }
 }
 
-playButton.addEventListener("click", () => setPlaying(!playing));
-canvas.addEventListener("click", () => {
-  stage.focus({ preventScroll: true });
-  setPlaying(!playing);
+function replaceRun(parameters, presetIndex, draft = null) {
+  run = newRun(run.model, parameters, presetIndex, run.camera);
+  run.draft = draft;
+  errorMessage.hidden = true;
+  pause();
+  requestRender();
+}
+
+function field([name, symbol, unit, description, min, max], value) {
+  const wrapper = document.createElement("label");
+  const caption = document.createElement("span");
+  caption.className = "symbol";
+  caption.textContent = symbol;
+  const unitText = document.createElement("small");
+  unitText.textContent = unit;
+  caption.append(unitText);
+  const input = document.createElement("input");
+  input.type = "number";
+  input.name = name;
+  input.step = "any";
+  input.min = min;
+  input.max = max;
+  input.value = value;
+  input.required = true;
+  input.title = description;
+  input.setAttribute("aria-label", description + " (" + unit + ")");
+  wrapper.append(caption, input);
+  return wrapper;
+}
+
+function renderForm() {
+  const options = run.model.presets.map(([name], i) => new Option(name, i));
+  const custom = new Option("Custom", "custom");
+  custom.disabled = true;
+  preset.replaceChildren(...options, custom);
+  preset.value = run.draft ? "custom" : run.presetIndex;
+  const fieldGroups = ["physical-fields", "initial-fields"];
+  fieldGroups.forEach((id, group) => {
+    const fields = run.model.controls[group].map(spec =>
+      field(spec, run.draft ? run.draft[spec[0]] : run.parameters[spec[0]]));
+    select(id).replaceChildren(...fields);
+  });
+  applyButton.disabled = !run.draft;
+  select("condition-note").textContent = run.model.note;
+}
+
+function renderMetricLabels(model) {
+  const elements = model.metrics.map(([title, unit]) => {
+    const metric = document.createElement("div");
+    metric.className = "stat";
+    const name = document.createElement("dt");
+    name.textContent = title;
+    const reading = document.createElement("dd");
+    const value = document.createElement("span");
+    const unitLabel = document.createElement("span");
+    unitLabel.className = "unit";
+    unitLabel.textContent = unit;
+    reading.append(value, unitLabel);
+    metric.append(name, reading);
+    return { metric, value };
+  });
+  metricValues = elements.map(element => element.value);
+  stats.replaceChildren(...elements.map(element => element.metric));
+}
+
+form.addEventListener("input", event => {
+  if (event.target.type !== "number") return;
+  run.draft = Object.fromEntries(new FormData(form));
+  preset.value = "custom";
+  applyButton.disabled = false;
 });
-get("reset").addEventListener("click", () => {
-  reset();
-  stage.focus({ preventScroll: true });
+preset.addEventListener("change", () => {
+  const presetIndex = Number(preset.value);
+  replaceRun(run.model.presets[presetIndex][1], presetIndex);
+  renderForm();
+  preset.focus();
 });
-startingPoint.addEventListener("change", () => {
-  reset();
-  stage.focus({ preventScroll: true });
+form.addEventListener("submit", event => {
+  event.preventDefault();
+  if (!run.draft) return;
+  const entries = Array.from(form.querySelectorAll('input[type="number"]'), input => [input.name, input.valueAsNumber]);
+  replaceRun(Object.fromEntries(entries), "custom");
+  renderForm();
 });
-speedControl.addEventListener("change", () => stage.focus({ preventScroll: true }));
-fullscreenButton.addEventListener("click", toggleFullscreen);
-get("exit-video").addEventListener("click", leaveExpandedMode);
-document.addEventListener("fullscreenchange", () => {
-  if (!document.fullscreenElement) fullscreenButton.focus();
+playButton.addEventListener("click", togglePlayback);
+select("reset").addEventListener("click", () => {
+  replaceRun(run.parameters, run.presetIndex, run.draft);
 });
-document.addEventListener("visibilitychange", () => { previousFrame = null; });
+select("step").addEventListener("click", () => {
+  pause();
+  for (let i=0; i<60; i++) if (!stepRun()) break;
+  updatePlaybackControls();
+  requestRender();
+});
+trailCheckbox.addEventListener("change", requestRender);
+
+function rotateCamera(dx, dy) {
+  const camera = run.camera;
+  camera.yaw += dx;
+  camera.elevation = clamp(camera.elevation + dy, -.85, .85);
+  requestRender();
+}
+
+scene.addEventListener("pointerdown", event => {
+  if (event.button !== 0 || drag) return;
+  drag = { id: event.pointerId, x: event.clientX, y: event.clientY };
+  scene.setPointerCapture(event.pointerId);
+  scene.classList.add("dragging");
+});
+scene.addEventListener("pointermove", event => {
+  if (!drag || event.pointerId !== drag.id) return;
+  rotateCamera((event.clientX - drag.x) * .01, (event.clientY - drag.y) * .007);
+  drag.x = event.clientX;
+  drag.y = event.clientY;
+});
+scene.addEventListener("lostpointercapture", () => {
+  drag = null;
+  scene.classList.remove("dragging");
+});
+scene.addEventListener("keydown", event => {
+  const directions = { ArrowLeft: [-.13, 0], ArrowRight: [.13, 0], ArrowUp: [0, .1], ArrowDown: [0, -.1] };
+  if (!directions[event.key]) return;
+  event.preventDefault();
+  rotateCamera(...directions[event.key]);
+});
+select("fullscreen").addEventListener("click", async () => {
+  try { if (document.fullscreenElement) await document.exitFullscreen(); else await scene.requestFullscreen(); }
+  catch (error) { errorMessage.textContent = "Full screen is unavailable."; errorMessage.hidden = false; }
+});
 document.addEventListener("keydown", event => {
-  if (event.repeat || event.ctrlKey || event.metaKey || event.altKey) return;
-  const key = event.key.toLowerCase();
-  if (key === " " && !event.target.closest?.("button, select, a")) {
-    event.preventDefault();
-    setPlaying(!playing);
-  } else if (key === "arrowright" && !event.target.closest?.("select")) {
-    event.preventDefault();
-    advanceToSecond();
-  } else if (key === "r") {
-    reset();
-  } else if (key === "f") {
-    toggleFullscreen();
-  } else if (key === "escape" && stage.classList.contains("expanded")) {
-    leaveExpandedMode();
-  }
+  if (event.target === scene && event.key.startsWith("Arrow")) return;
+  if (["INPUT","SELECT","BUTTON"].includes(event.target.tagName)) return;
+  if (event.key === " ") {event.preventDefault(); togglePlayback();}
+  if (event.key === "ArrowRight") {event.preventDefault();pause();for(let i=0;i<60;i++)if(!stepRun())break;requestRender();}
+  if (event.key.toLowerCase() === "r") {replaceRun(run.parameters,run.presetIndex,run.draft);}
 });
-new ResizeObserver(requestFrame).observe(canvas);
-render();
+document.addEventListener("visibilitychange", () => { lastTime = null; });
+new ResizeObserver(requestRender).observe(scene);
+new ResizeObserver(requestRender).observe(historyCanvas);
+scene.setAttribute("aria-label", MODEL.sceneAria);
+scene.className = "orbit";
+scene.tabIndex = 0;
+renderForm();
+renderMetricLabels(MODEL);
+requestRender();
 </script>
 </body>
 </html>

@@ -3,10 +3,114 @@
 \newcommand{\ShortTitle}{A bead on a moving ring}
 \newcommand{\LectureTitle}{A Bead on a Spring-Mounted Ring}
 \newcommand{\LectureTopic}{Coupled oscillations}
-\input{lecture_style}
+% Shared style for the General Mechanics lecture notes. Use pdfLaTeX and BibTeX.
+\usepackage[T1]{fontenc}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr,xcolor,caption}
+\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,
+            headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{086579}
+\definecolor{linkblue}{HTML}{105C97}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={en}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL MECHANICS}
+\fancyhead[R]{\small\sffamily\color{teal}Lecture \LectureNumber\enspace\textbar\enspace\ShortTitle}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=teal},labelsep=period,
+             justification=justified,singlelinecheck=false,skip=5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.075}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\fig}[4]{%
+  \par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}
+  \centering\includegraphics[width=#1\linewidth]{assets/#2.pdf}
+  \captionof{figure}{#4}\label{fig:#3}
+  \end{minipage}\par\addvspace{7pt}}
+\newcommand{\contactlines}{\par\noindent{\small\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par\noindent ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}\par}
+\newcommand{\authoridentity}{%
+\noindent{\color{ink}\bfseries\fontsize{19}{23}\selectfont Osvaldo L. Santos-Pereira, PhD\par}\vspace{4pt}
+\noindent{\small Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)}\par
+\contactlines\par\medskip}
+\newcommand{\opening}{%
+\noindent{\color{ink}\bfseries\fontsize{22}{25}\selectfont\LectureTitle\par}\vspace{5pt}}
+\newcommand{\coverpage}{\thispagestyle{empty}\begin{center}
+\vspace*{20mm}{\fontsize{29}{34}\selectfont\bfseries\LectureTitle\par}
+\vfill%
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\itshape}, line cap=round, line join=round]
+\draw[gray!35,step=.5] (-6,-3) grid (6,3);
+\draw[gray,dashed] (0,-2.8)--(0,2.8);
+\draw[thick] (0.65,0) circle (2);
+\foreach \x in {-5.5,5.5}{\draw[thick] (\x,-1.5)--(\x,1.5);\foreach \y in {-1.4,-1.1,...,1.5}{\draw[thin] (\x,\y)--++(-.22,-.22);}}
+\draw[thick,decorate,decoration={coil,aspect=.35,segment length=5pt,amplitude=5pt}] (-5.5,0)--(-1.35,0);
+\draw[thick,decorate,decoration={coil,aspect=.35,segment length=5pt,amplitude=5pt}] (2.65,0)--(5.5,0);
+\draw[dashed] (.65,0)--(.65,-2.4);\draw (.65,0)--(2.382,-1);\fill (2.382,-1) circle (.11);\node[right] at (2.5,-1) {$m$};\node at (.65,1.5) {$M$};\node at (1.6,-.35) {$a$};\draw[->] (.65,-.7) arc (-90:-30:.7);\node at (1.1,-.9) {$\theta$};\draw[<->] (0,2.5)--(.65,2.5) node[midway,above] {$X$};\node at (-3.5,.45) {$k$};\node at (4,.45) {$k$};
+\end{tikzpicture}%
+\vfill
+{\large Osvaldo L. Santos-Pereira, PhD\par}\vspace*{12mm}
+\end{center}\clearpage}
+\newcommand{\lecturepage}[1]{\clearpage\section{#1}}
+\newcommand{\readinglist}{%
+  \begingroup\small\renewcommand{\refname}{References}
+  \bibliographystyle{unsrt}\bibliography{references}
+  \endgroup}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -2pt}
+ {6pt plus 1pt}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -1pt minus -1pt}
+ {4pt plus 1pt}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}}
 \begin{document}
 \coverpage
-\begingroup\input{about_author}\endgroup
+\begingroup%
+\begingroup
+\linespread{1.11}\selectfont
+\setlength{\parskip}{3pt}
+\pdfbookmark[1]{About the Author}{author}
+\authoridentity
+\section*{About the Author}
+\noindent Osvaldo L. Santos-Pereira is a Brazilian physicist and data scientist. Born in Belém, Pará, he earned his bachelor's and master's degrees in physics at the University of Campinas (\mbox{UNICAMP}). In 2011, he left a doctoral programme in applied mathematics at UNICAMP to work in finance. He later returned to academic research and completed a PhD in physics at the Federal University of Rio de Janeiro (UFRJ), where he studied general relativity. He also holds an MBA in Big Data and Analytics from the University of São Paulo.
+
+Over some fifteen years in the private sector, he has worked as a data scientist, consultant and technical lead in finance, healthcare, education, technology and industry. His work has taken him from formulating statistical questions and building predictive models to leading teams responsible for deploying and monitoring those models in practice.
+
+His research at UFRJ spans gravitation, cosmology and computational physics. He also \mbox{studies} economic data using methods from statistical physics. As a guest lecturer at Faculdade Sírio-Libanês and Faculdade Israelita de Ciências da Saúde Albert Einstein, he has taught artificial intelligence, data science, biostatistics and quantitative methods in healthcare.
+
+The present lecture series is situated at the intersection of analytical mechanics and scientific computation. Its format connects mathematical derivations with numerical experiments: the governing equations are obtained from physical principles, and their consequences are then examined through explicit trajectories and conservation laws. The materials are intended for independent study and reproducible calculations.
+
+The research profiles listed below provide complementary routes to the author's academic work. The publication indexes organize manuscripts and preprints, whereas the academic website and code repository provide access to written and computational materials. The educational and research channels offer separate routes to lecture content, and the essay platforms collect longer discussions and reflections.
+
+\medskip\subsection*{Research and publications}
+\noindent\renewcommand{\arraystretch}{1.24}%
+\begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+Academic website & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
+Curriculum Lattes & \href{http://lattes.cnpq.br/6730251976463283}{6730251976463283}\\
+Publications & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad
+\href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{ResearchGate}\quad
+\href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{SSRN}\\
+Code & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
+\end{tabular*}
+\medskip\subsection*{Lectures, essays and social media}
+\noindent\begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+YouTube & \href{https://www.youtube.com/@ozlsp12}{Education (@ozlsp12)}\quad
+\href{https://www.youtube.com/@olsp1982}{Research (@olsp1982)}\\
+Essays & \href{https://olsp1982.substack.com/}{Substack}\quad
+\href{https://medium.com/@ozsp12}{Medium}\\
+Social media & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad\href{https://x.com/ozsp12}{X (@ozsp12)}\\
+\end{tabular*}
+\par\endgroup%
+\endgroup
 \clearpage\opening
 \section*{Preface}
 These notes accompany a short simulation of a bead sliding on a ring. Before starting the animation, try to predict the first motion of the ring. The calculation that settles this question also explains why the system has two natural frequencies. The derivation assumes familiarity with Newton's laws, differentiation and elementary matrix algebra.

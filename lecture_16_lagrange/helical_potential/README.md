@@ -9,11 +9,10 @@ The standalone interactive simulation restores the original rotatable three-dime
 ## Materials
 
 - [Lecture notes (PDF)](lecture_02_helix.pdf)
-- [LaTeX source](lecture_02_helix.tex), [shared style](lecture_style.tex), [author page](about_author.tex), [TikZ cover](cover_art.tex)
-- [BibTeX bibliography](references.bib) and [compiled bibliography](lecture_02_helix.bbl)
+- [Complete LaTeX source](lecture_02_helix.tex) — includes the preamble, TikZ cover, author page and lecture text
+- [BibTeX bibliography](references.bib)
 - [Interactive HTML simulation](aula_02_potencial_helicoidal.html) — download and open locally in a browser with JavaScript enabled.
-- [Figures](figures/) — vector illustrations used by the manuscript.
-- [Verification script](verify.py) and [numerical evidence](assets/) (JSON report, terminal output and sampled trajectories over the first 12 seconds).
+- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON report, terminal output and sampled trajectories over the first 12 seconds.
 
 ## Reproducibility
 
@@ -26,7 +25,7 @@ pdflatex lecture_02_helix.tex
 pdflatex lecture_02_helix.tex
 ```
 
-The included bibliography file also permits compilation without regenerating BibTeX. To reproduce the numerical evidence, install NumPy and run:
+To reproduce the numerical evidence, install NumPy and run:
 
 ```sh
 python -m pip install numpy

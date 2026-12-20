@@ -4,16 +4,17 @@ A bead of mass $m$ slides without friction along a vertical circular ring of mas
 
 For the parameters used in the note ($M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$ and $k=14\,\mathrm{N/m}$ per spring), the two natural frequencies are approximately $2.468$ and $4.447\,\mathrm{rad/s}$. The bead released at $60^\circ$ initially drives the ring to the right. The companion simulation reproduces the two release conditions, and the verification script independently solves the coupled mass-matrix equations.
 
+The interactive HTML uses a rotatable 3D representation of the translating ring, the two fixed spring mounts and the bead, with physical motion confined to the vertical plane. The bead-displaced and ring-displaced presets match the two lecture experiments; a small-angle and a rotating-bead preset permit further exploration. The time-series panels track the ring displacement and bead angle, and the energy indicator monitors absolute drift. Drag the canvas or use its arrow keys to rotate the camera; Step 1 s advances one second of physical time. All code is embedded in the HTML and runs offline.
+
 The included test checks the mode ordering, initial acceleration, energy conservation, and the maximum angular discrepancy between the nonlinear and linearized solutions. The largest sampled energy drift over 120 seconds is approximately $1.21\times10^{-9}\,\mathrm{J}$.
 
 ## Materials
 
 - [Lecture notes (PDF)](lecture_01_ring.pdf)
-- [LaTeX source](lecture_01_ring.tex), [shared style](lecture_style.tex), [author page](about_author.tex), [TikZ cover](cover_art.tex)
-- [BibTeX bibliography](references.bib) and [compiled bibliography](lecture_01_ring.bbl)
+- [Complete LaTeX source](lecture_01_ring.tex) — includes the preamble, TikZ cover, author page and lecture text
+- [BibTeX bibliography](references.bib)
 - [Interactive HTML simulation](aula_01_anel_com_molas.html) — download and open locally in a browser with JavaScript enabled.
-- [Figures](figures/) — vector illustrations used by the manuscript.
-- [Verification script](verify.py) and [numerical evidence](assets/) (JSON report, terminal output and sampled trajectories over the first 12 seconds).
+- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON report, terminal output and sampled trajectories over the first 12 seconds.
 
 ## Reproducibility
 
@@ -26,7 +27,7 @@ pdflatex lecture_01_ring.tex
 pdflatex lecture_01_ring.tex
 ```
 
-The included bibliography file also permits compilation without regenerating BibTeX. To reproduce the numerical evidence, install NumPy and run:
+To reproduce the numerical evidence, install NumPy and run:
 
 ```sh
 python -m pip install numpy
