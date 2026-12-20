@@ -12,7 +12,11 @@ With $h=0.1$, one hundred steps multiply the energy by about $2.70$. The exact f
 
 Compare forward Euler and velocity Verlet for a unit oscillator over one hundred periods. Derive both update determinants and plot energy error at two step sizes.
 
-Hairer, Lubich, Wanner (2006). *Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations*. [`Hairer2006`](../references/#hairer2006). Leimkuhler, Reich (2004). *Simulating Hamiltonian Dynamics*. [`Leimkuhler2004`](../references/#leimkuhler2004). Marsden, West (2001). *Discrete Mechanics and Variational Integrators*. [`Marsden2001`](../references/#marsden2001).
+Hairer, Lubich, Wanner (2006). *Geometric Numerical Integration: Structure-Preserving Algorithms for Ordinary Differential Equations*. [`Hairer2006`](../references/#hairer2006).
+
+Leimkuhler, Reich (2004). *Simulating Hamiltonian Dynamics*. [`Leimkuhler2004`](../references/#leimkuhler2004).
+
+Marsden, West (2001). *Discrete Mechanics and Variational Integrators*. [`Marsden2001`](../references/#marsden2001).
 
 ---
 

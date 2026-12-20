@@ -12,7 +12,9 @@ The parameter $p$ sets the slope of the trajectory, while $x_0$ sets its interce
 
 Separate the time-independent equation for a free particle in polar coordinates. Differentiate the characteristic function with respect to angular momentum and recover a straight line.
 
-Hamilton (1834). *On a General Method in Dynamics*. [`Hamilton1834`](../references/#hamilton1834). Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+Hamilton (1834). *On a General Method in Dynamics*. [`Hamilton1834`](../references/#hamilton1834).
+
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
 
 ---
 

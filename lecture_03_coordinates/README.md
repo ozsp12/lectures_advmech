@@ -12,7 +12,9 @@ The transverse contribution alone is $4\,\mathrm{m/s}$. At twice the radius the 
 
 Derive the plane polar line element from Cartesian coordinates. Differentiate the position vector twice, retaining the derivatives of the moving basis and identify the radial and transverse accelerations.
 
-Riley, Hobson, Bence (2006). *Mathematical Methods for Physics and Engineering*. [`Riley2006`](../references/#riley2006). Schutz (1980). *Geometrical Methods of Mathematical Physics*. [`Schutz1980`](../references/#schutz1980).
+Riley, Hobson, Bence (2006). *Mathematical Methods for Physics and Engineering*. [`Riley2006`](../references/#riley2006).
+
+Schutz (1980). *Geometrical Methods of Mathematical Physics*. [`Schutz1980`](../references/#schutz1980).
 
 ---
 

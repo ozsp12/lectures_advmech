@@ -12,7 +12,9 @@ The two final directions are perpendicular. For infinitesimal rotations the disc
 
 Compose quarter turns about two fixed perpendicular axes in both orders. Repeat with small angles and identify the first nonzero term in the difference using the matrix commutator.
 
-Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989). Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
+
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
 
 ---
 

@@ -12,7 +12,9 @@ No real velocity is compatible with this point. The contour $2U=C$ is the zero-v
 
 Write the rotating-frame equations for the planar circular restricted problem. Derive the Jacobi integral and plot the allowed region on either side of the first collinear critical value.
 
-Murray, Dermott (1999). *Solar System Dynamics*. [`Murray1999`](../references/#murray1999). Szebehely (1967). *Theory of Orbits: The Restricted Problem of Three Bodies*. [`Szebehely1967`](../references/#szebehely1967).
+Murray, Dermott (1999). *Solar System Dynamics*. [`Murray1999`](../references/#murray1999).
+
+Szebehely (1967). *Theory of Orbits: The Restricted Problem of Three Bodies*. [`Szebehely1967`](../references/#szebehely1967).
 
 ---
 

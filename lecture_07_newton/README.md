@@ -12,7 +12,9 @@ The ball returns to launch height at $t=2u/g$. The ground observer measures a ho
 
 Apply a constant boost to a projectile in a uniform gravitational field. Compare both trajectories, accelerations and changes in kinetic energy.
 
-Kleppner, Kolenkow (2014). *An Introduction to Mechanics*. [`Kleppner2014`](../references/#kleppner2014). Newton (1999). *The Principia: Mathematical Principles of Natural Philosophy*. [`Newton1999`](../references/#newton1999).
+Kleppner, Kolenkow (2014). *An Introduction to Mechanics*. [`Kleppner2014`](../references/#kleppner2014).
+
+Newton (1999). *The Principia: Mathematical Principles of Natural Philosophy*. [`Newton1999`](../references/#newton1999).
 
 ---
 

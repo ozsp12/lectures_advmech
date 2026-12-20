@@ -12,7 +12,9 @@ The width of a phase rectangle triples and its height falls by a factor of three
 
 In two degrees of freedom, double the first coordinate and halve the second while fixing both momenta. Test the Jacobian determinant and the fundamental brackets, then repair the map.
 
-Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002). Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+
+Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
 
 ---
 

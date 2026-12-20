@@ -12,7 +12,9 @@ The two forces cancel because the separation responds with opposite signs to the
 
 Apply an infinitesimal Galilean boost to the free-particle action. Retain the boundary term and derive the conserved boost charge. Compare with spatial translation invariance.
 
-Noether (1971). *Invariant Variation Problems*. [`Noether1971`](../references/#noether1971). José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998).
+Noether (1971). *Invariant Variation Problems*. [`Noether1971`](../references/#noether1971).
+
+José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998).
 
 ---
 

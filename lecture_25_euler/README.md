@@ -12,7 +12,9 @@ A growing solution has rate $\lvert\Omega\rvert/\sqrt{8}$. The positive coeffici
 
 Linearize the body-frame equations about each principal rotation for three distinct moments of inertia. Compute the growth rate for the unstable case.
 
-Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976). Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
+Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
+
+Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
 
 ---
 

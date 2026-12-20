@@ -12,7 +12,9 @@ Integration over $4\pi$ steradians gives $\sigma=\pi R^2$. The result equals the
 
 Relate impact parameter to deflection angle for a hard sphere. Derive the differential cross section and integrate it to recover the geometric area.
 
-Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976). Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004).
+Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
+
+Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004).
 
 ---
 

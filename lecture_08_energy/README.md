@@ -12,7 +12,9 @@ The integrand diverges at the endpoint, yet the integral is finite. A quadratic 
 
 Write the travel time as an integral for a particle in a smooth potential. Compare a simple turning point with approach to a nondegenerate maximum at the critical energy.
 
-Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005). Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
+Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005).
+
+Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
 
 ---
 

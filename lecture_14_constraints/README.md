@@ -12,7 +12,9 @@ At $30^\circ$ the acceleration is $g/2$. The normal equation still determines th
 
 For a bead on a fixed smooth hoop, identify the admissible virtual displacements. Project Newton’s law onto the tangent and recover the reaction from the normal equation.
 
-Lanczos (1970). *The Variational Principles of Mechanics*. [`Lanczos1970`](../references/#lanczos1970). Pars (1965). *A Treatise on Analytical Dynamics*. [`Pars1965`](../references/#pars1965).
+Lanczos (1970). *The Variational Principles of Mechanics*. [`Lanczos1970`](../references/#lanczos1970).
+
+Pars (1965). *A Treatise on Analytical Dynamics*. [`Pars1965`](../references/#pars1965).
 
 ---
 

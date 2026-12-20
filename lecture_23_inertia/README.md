@@ -12,7 +12,9 @@ An angular velocity equally inclined to the first two axes produces angular mome
 
 Compute the inertia tensor of a uniform rectangular lamina about a corner. Diagonalize its in-plane block and check the square limit using reflection symmetry.
 
-Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002). Kibble, Berkshire (2004). *Classical Mechanics*. [`Kibble2004`](../references/#kibble2004).
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+
+Kibble, Berkshire (2004). *Classical Mechanics*. [`Kibble2004`](../references/#kibble2004).
 
 ---
 

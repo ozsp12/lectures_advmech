@@ -12,7 +12,9 @@ Substitution into the second derivative yields $U_{\rm eff}''(r_0)=k/r_0^3>0$. A
 
 Reduce a two-body interaction to radial motion. For an attractive force proportional to $r^{-n}$, determine the stability threshold at fixed nonzero angular momentum and examine the marginal case.
 
-Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004). Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004).
+
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
 
 ---
 

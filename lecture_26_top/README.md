@@ -12,7 +12,9 @@ Here $I_3$ is the axial inertia and $\omega_3$ the positive spin rate. Doubling 
 
 Use the two cyclic momenta of a symmetric top with one fixed point to obtain the effective potential for tilt. Identify steady precession away from the poles and test its stability.
 
-Whittaker (1937). *A Treatise on the Analytical Dynamics of Particles and Rigid Bodies*. [`Whittaker1937`](../references/#whittaker1937). Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+Whittaker (1937). *A Treatise on the Analytical Dynamics of Particles and Rigid Bodies*. [`Whittaker1937`](../references/#whittaker1937).
+
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
 
 ---
 

@@ -12,7 +12,9 @@ A positive cubic coefficient increases the frequency. The third harmonic still c
 
 Add a weak cubic restoring force to an oscillator. Identify the secular term in a regular expansion and remove it by correcting the frequency at fixed amplitude.
 
-Nayfeh (1973). *Perturbation Methods*. [`Nayfeh1973`](../references/#nayfeh1973). Bender, Orszag (1978). *Advanced Mathematical Methods for Scientists and Engineers*. [`Bender1978`](../references/#bender1978).
+Nayfeh (1973). *Perturbation Methods*. [`Nayfeh1973`](../references/#nayfeh1973).
+
+Bender, Orszag (1978). *Advanced Mathematical Methods for Scientists and Engineers*. [`Bender1978`](../references/#bender1978).
 
 ---
 

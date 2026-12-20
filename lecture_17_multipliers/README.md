@@ -12,7 +12,9 @@ The multiplier equals the upward support force in this convention. Replacing the
 
 Release a particle from rest just off the top of a smooth sphere. Find the normal force with a multiplier and take the limiting release angle to zero to locate detachment.
 
-Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005). Fowles, Cassiday (2005). *Analytical Mechanics*. [`Fowles2005`](../references/#fowles2005).
+Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005).
+
+Fowles, Cassiday (2005). *Analytical Mechanics*. [`Fowles2005`](../references/#fowles2005).
 
 ---
 

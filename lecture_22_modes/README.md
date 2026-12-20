@@ -12,7 +12,9 @@ The antisymmetric mode oscillates $\sqrt{3}$ times faster. The vectors $(1,1)$ a
 
 Connect two unequal masses between fixed walls with three equal springs. Solve the generalized eigenvalue problem and check orthogonality using the mass matrix.
 
-Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004). Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
+Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004).
+
+Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
 
 ---
 

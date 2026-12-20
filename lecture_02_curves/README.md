@@ -12,7 +12,9 @@ At $6\,\mathrm{m/s}$ on a circle of radius $3\,\mathrm{m}$, the acceleration is 
 
 Parametrize a circular helix. Compute its unit tangent, curvature and torsion, then recover the acceleration at constant speed. Check the circular limit.
 
-do Carmo (1976). *Differential Geometry of Curves and Surfaces*. [`Carmo1976`](../references/#carmo1976). Boas (2006). *Mathematical Methods in the Physical Sciences*. [`Boas2006`](../references/#boas2006).
+do Carmo (1976). *Differential Geometry of Curves and Surfaces*. [`Carmo1976`](../references/#carmo1976).
+
+Boas (2006). *Mathematical Methods in the Physical Sciences*. [`Boas2006`](../references/#boas2006).
 
 ---
 

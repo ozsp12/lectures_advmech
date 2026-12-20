@@ -12,7 +12,9 @@ In the rotating equation the outward centrifugal acceleration is $\Omega^2\mathb
 
 Derive the acceleration transformation for a uniformly rotating frame. Express an inertial straight line through the rotation axis in rotating coordinates and check every term.
 
-Morin (2008). *Introduction to Classical Mechanics: With Problems and Solutions*. [`Morin2008`](../references/#morin2008). Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005).
+Morin (2008). *Introduction to Classical Mechanics: With Problems and Solutions*. [`Morin2008`](../references/#morin2008).
+
+Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005).
 
 ---
 

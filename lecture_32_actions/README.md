@@ -12,7 +12,9 @@ Solving for energy yields $H(J)=\omega J$. The angle advances at $\dot\theta=dH/
 
 Integrate momentum around a harmonic oscillator ellipse, dividing by $2\pi$. Express energy in terms of the action and recover the frequency by differentiation.
 
-Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989). Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
+Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
+
+Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
 
 ---
 

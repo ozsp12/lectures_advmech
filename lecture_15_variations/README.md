@@ -12,7 +12,9 @@ Arbitrary interior perturbations imply $y''=0$, so the endpoints select $y=2x$. 
 
 Vary the arc length of a planar graph with fixed endpoints. Recover a straight line, then let the final point slide on a vertical line and interpret the boundary term.
 
-Gelfand, Fomin (1963). *Calculus of Variations*. [`Gelfand1963`](../references/#gelfand1963). Lanczos (1970). *The Variational Principles of Mechanics*. [`Lanczos1970`](../references/#lanczos1970).
+Gelfand, Fomin (1963). *Calculus of Variations*. [`Gelfand1963`](../references/#gelfand1963).
+
+Lanczos (1970). *The Variational Principles of Mechanics*. [`Lanczos1970`](../references/#lanczos1970).
 
 ---
 

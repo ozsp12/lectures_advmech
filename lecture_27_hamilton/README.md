@@ -12,7 +12,9 @@ Hamilton’s equations give $\dot x=(p-a)/m$ and $\dot p=-U'(x)$. The accelerati
 
 Transform the Lagrangian of a charged particle in a prescribed electromagnetic field. Compare canonical and mechanical momentum and derive the velocity equation.
 
-Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002). Calkin (1996). *Lagrangian and Hamiltonian Mechanics*. [`Calkin1996`](../references/#calkin1996).
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+
+Calkin (1996). *Lagrangian and Hamiltonian Mechanics*. [`Calkin1996`](../references/#calkin1996).
 
 ---
 

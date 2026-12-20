@@ -12,7 +12,9 @@ At exactly this launch speed the ideal pendulum approaches the upright position 
 
 Draw the energy levels on the phase cylinder. Expand the potential about the upright equilibrium and extract the logarithmic divergence of the libration period.
 
-Strogatz (2015). *Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering*. [`Strogatz2015`](../references/#strogatz2015). Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
+Strogatz (2015). *Nonlinear Dynamics and Chaos: With Applications to Physics, Biology, Chemistry, and Engineering*. [`Strogatz2015`](../references/#strogatz2015).
+
+Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
 
 ---
 

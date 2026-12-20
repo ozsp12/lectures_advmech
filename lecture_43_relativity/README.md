@@ -12,7 +12,9 @@ The invariant combination $E^2-p^2c^2$ is $(25-9)m^2c^4/16=m^2c^4$. This check u
 
 Write the free relativistic action in coordinate time with signature $(-,+,+,+)$. Derive the momentum and Hamiltonian, then subtract the rest energy and recover the Newtonian limit.
 
-Landau, Lifshitz (1975). *The Classical Theory of Fields*. [`Landau1975`](../references/#landau1975). Rindler (2006). *Relativity: Special, General, and Cosmological*. [`Rindler2006`](../references/#rindler2006).
+Landau, Lifshitz (1975). *The Classical Theory of Fields*. [`Landau1975`](../references/#landau1975).
+
+Rindler (2006). *Relativity: Special, General, and Cosmological*. [`Rindler2006`](../references/#rindler2006).
 
 ---
 

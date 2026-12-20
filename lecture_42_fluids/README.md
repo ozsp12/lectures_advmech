@@ -12,7 +12,9 @@ The vorticity is $2\Omega\mathbf e_z$, whose flux through the disk gives the sam
 
 Derive the evolution of circulation for smooth inviscid barotropic flow with conservative body forces. Test the result on steady rigid rotation at constant density.
 
-Batchelor (1967). *An Introduction to Fluid Dynamics*. [`Batchelor1967`](../references/#batchelor1967). Acheson (1990). *Elementary Fluid Dynamics*. [`Acheson1990`](../references/#acheson1990).
+Batchelor (1967). *An Introduction to Fluid Dynamics*. [`Batchelor1967`](../references/#batchelor1967).
+
+Acheson (1990). *Elementary Fluid Dynamics*. [`Acheson1990`](../references/#acheson1990).
 
 ---
 

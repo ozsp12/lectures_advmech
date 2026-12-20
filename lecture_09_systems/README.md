@@ -12,7 +12,9 @@ Half the initial kinetic energy in this frame remains in translation. In the cen
 
 Separate the kinetic energy of two masses into center-of-mass and relative terms. Determine the loss in a perfectly inelastic collision and verify its invariance under boosts.
 
-Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004). Symon (1971). *Mechanics*. [`Symon1971`](../references/#symon1971).
+Thornton, Marion (2004). *Classical Dynamics of Particles and Systems*. [`Thornton2004`](../references/#thornton2004).
+
+Symon (1971). *Mechanics*. [`Symon1971`](../references/#symon1971).
 
 ---
 

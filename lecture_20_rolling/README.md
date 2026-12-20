@@ -12,7 +12,9 @@ Both sequences produce the same final heading and wheel spin. For a small turn t
 
 Write the no-slip constraints for an upright disk with variable heading. Compare a short roll followed by a turn with the reverse sequence and compute the leading displacement difference.
 
-Bloch (2003). *Nonholonomic Mechanics and Control*. [`Bloch2003`](../references/#bloch2003). Marsden, Ratiu (1999). *Introduction to Mechanics and Symmetry: A Basic Exposition of Classical Mechanical Systems*. [`Marsden1999`](../references/#marsden1999).
+Bloch (2003). *Nonholonomic Mechanics and Control*. [`Bloch2003`](../references/#bloch2003).
+
+Marsden, Ratiu (1999). *Introduction to Mechanics and Symmetry: A Basic Exposition of Classical Mechanical Systems*. [`Marsden1999`](../references/#marsden1999).
 
 ---
 

@@ -12,7 +12,11 @@ For release from rest at $x=A$, the solution is $x(t)=A\cos(\sqrt{k/m}\,t)$. Sta
 
 Derive the oscillator equation from the action. Test its second variation with a half-sine perturbation vanishing at both endpoints as the time interval crosses half a period.
 
-Hand, Finch (1998). *Analytical Mechanics*. [`Hand1998`](../references/#hand1998). José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998). Hamilton (1834). *On a General Method in Dynamics*. [`Hamilton1834`](../references/#hamilton1834).
+Hand, Finch (1998). *Analytical Mechanics*. [`Hand1998`](../references/#hand1998).
+
+José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998).
+
+Hamilton (1834). *On a General Method in Dynamics*. [`Hamilton1834`](../references/#hamilton1834).
 
 ---
 

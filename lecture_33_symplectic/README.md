@@ -12,7 +12,9 @@ The integral curves satisfy $\dot q=a$ and $\dot p=b$. Eliminating momentum reco
 
 Take the exterior derivative of the canonical one-form with a minus sign. Use contraction with this two-form to recover Hamilton’s equations and prove invariance using Cartan’s formula.
 
-Cannas da Silva (2001). *Lectures on Symplectic Geometry*. [`Silva2001`](../references/#silva2001). Abraham, Marsden (1978). *Foundations of Mechanics*. [`Abraham1978`](../references/#abraham1978).
+Cannas da Silva (2001). *Lectures on Symplectic Geometry*. [`Silva2001`](../references/#silva2001).
+
+Abraham, Marsden (1978). *Foundations of Mechanics*. [`Abraham1978`](../references/#abraham1978).
 
 ---
 

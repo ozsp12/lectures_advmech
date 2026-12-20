@@ -12,7 +12,9 @@ At $(1,0)$ the displacement is $(0,\epsilon)$, as expected for a positive rotati
 
 Compute the brackets of the third angular momentum component with Cartesian positions and momenta. Recover the infinitesimal rotation and check closure of the angular momentum algebra.
 
-José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998). Dirac (1964). *Lectures on Quantum Mechanics*. [`Dirac1964`](../references/#dirac1964).
+José, Saletan (1998). *Classical Dynamics: A Contemporary Approach*. [`Jose1998`](../references/#jose1998).
+
+Dirac (1964). *Lectures on Quantum Mechanics*. [`Dirac1964`](../references/#dirac1964).
 
 ---
 

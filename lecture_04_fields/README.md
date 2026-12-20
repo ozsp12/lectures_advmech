@@ -12,7 +12,9 @@ With the mechanical convention $\mathbf{F}=-\nabla U$, the potential energy is $
 
 Integrate the planar field $(-y,x)/(x^2+y^2)$ around a unit circle. Compare the circulation with the curl away from the origin and identify the missing hypothesis in a potential argument.
 
-Schey (2005). *Div, Grad, Curl, and All That: An Informal Text on Vector Calculus*. [`Schey2005`](../references/#schey2005). Spivak (1965). *Calculus on Manifolds: A Modern Approach to Classical Theorems of Advanced Calculus*. [`Spivak1965`](../references/#spivak1965).
+Schey (2005). *Div, Grad, Curl, and All That: An Informal Text on Vector Calculus*. [`Schey2005`](../references/#schey2005).
+
+Spivak (1965). *Calculus on Manifolds: A Modern Approach to Classical Theorems of Advanced Calculus*. [`Spivak1965`](../references/#spivak1965).
 
 ---
 

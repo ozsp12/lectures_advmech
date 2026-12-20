@@ -12,7 +12,9 @@ The centered difference approaches the spatial second derivative for a smooth di
 
 Derive the dispersion relation for a periodic chain. Keep linear density and tension fixed as spacing decreases and compare phase and group velocities at long wavelengths.
 
-Crawford (1968). *Waves*. [`Crawford1968`](../references/#crawford1968). French (1971). *Vibrations and Waves*. [`French1971W`](../references/#french1971w).
+Crawford (1968). *Waves*. [`Crawford1968`](../references/#crawford1968).
+
+French (1971). *Vibrations and Waves*. [`French1971W`](../references/#french1971w).
 
 ---
 

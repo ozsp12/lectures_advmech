@@ -12,7 +12,9 @@ Here the two distances are measured in the same units. Their mean gives the semi
 
 Differentiate the Laplace–Runge–Lenz vector for an inverse-square attraction. Use its scalar product with the position vector to recover the orbit and interpret the circular limit.
 
-Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002). Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
+Goldstein, Poole, Safko (2002). *Classical Mechanics*. [`Goldstein2002`](../references/#goldstein2002).
+
+Landau, Lifshitz (1976). *Mechanics*. [`Landau1976`](../references/#landau1976).
 
 ---
 

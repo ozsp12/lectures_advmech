@@ -12,7 +12,9 @@ An initially rectangular cloud of widths $a$ and $b$ becomes a parallelogram of 
 
 Calculate the divergence of a smooth Hamiltonian vector field. Evolve a small rectangle under free motion and compare its area and position marginal with their initial values.
 
-Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989). Gibbs (1902). *Elementary Principles in Statistical Mechanics: Developed with Especial Reference to the Rational Foundation of Thermodynamics*. [`Gibbs1902`](../references/#gibbs1902).
+Arnold (1989). *Mathematical Methods of Classical Mechanics*. [`Arnold1989`](../references/#arnold1989).
+
+Gibbs (1902). *Elementary Principles in Statistical Mechanics: Developed with Especial Reference to the Rational Foundation of Thermodynamics*. [`Gibbs1902`](../references/#gibbs1902).
 
 ---
 
