@@ -1,15 +1,18 @@
 # Lecture 17 · Lagrange multipliers and reactions
 
-**When does a particle lose contact with a surface?**
+When does a particle lose contact with a surface? A Lagrange multiplier retains information about a constraint force that would disappear if we eliminated the constrained coordinate. Its numerical value depends on the normalization of the constraint. For a surface that can push but cannot pull, the sign of the physical reaction determines whether the constrained solution remains admissible.
 
-## Proposed problem
+Take the upward coordinate $z$ of a mass on a horizontal table and use $L=m\dot z^2/2-mgz+\lambda z$. Variation with respect to $\lambda$ imposes $z=0$. The vertical equation then gives
+
+$$
+m\ddot z=-mg+\lambda,\qquad \ddot z=0\quad\Longrightarrow\quad\lambda=mg.
+$$
+
+The multiplier equals the upward support force in this convention. Replacing the constraint term by $2\lambda z$ halves the multiplier while leaving the force unchanged.
 
 Release a particle from rest just off the top of a smooth sphere. Find the normal force with a multiplier and take the limiting release angle to zero to locate detachment.
 
-## Selected readings
-
-- Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005)
-- Fowles, Cassiday (2005). *Analytical Mechanics*. [`Fowles2005`](../references/#fowles2005)
+Taylor (2005). *Classical Mechanics*. [`Taylor2005`](../references/#taylor2005). Fowles, Cassiday (2005). *Analytical Mechanics*. [`Fowles2005`](../references/#fowles2005).
 
 ---
 
