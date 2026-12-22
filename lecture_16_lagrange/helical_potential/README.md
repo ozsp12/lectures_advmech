@@ -16,11 +16,13 @@ The standalone interactive simulation restores the original rotatable three-dime
 
 ## Beamer presentation for the video lecture
 
-- [Animated slides (PDF)](Helix_Beamer.pdf) — ten English-language slides, with a side-by-side animation of the exact and perturbed orbits on slide 8.
-- [Beamer source (TeX)](Helix_Beamer.tex) and [complete source archive (ZIP)](Helix_Beamer_sources.zip) — extract the archive and run `pdflatex Helix_Beamer.tex` twice; the archive includes the animation frames.
-- [Simulation video (MP4)](helix_simulation.mp4) — 12 seconds, 1280×720, 30 FPS, suitable for OBS or editing.
+The revised presentation contains 22 logical frames with progressive overlays, in American English. It introduces the static force field and Hamilton's principle, derives the conserved quantity from screw symmetry, compares exact and perturbed helical trajectories, and includes a multiple-choice practice question for the Brazilian physics graduate entrance examination (EUF).
 
-Use a compatible desktop PDF reader (such as Adobe Acrobat Reader) for the embedded animation, or play the MP4 separately.
+- [Beamer slides, version 2 (PDF)](Helix_Beamer_v2.pdf)
+- [Beamer source (TeX)](Helix_Beamer_v2.tex) and [complete source archive (ZIP)](Helix_Beamer_v2_sources.zip) — extract the archive and run `pdflatex Helix_Beamer_v2.tex` twice. The archive includes the required figure, simulation code, numerical verification and supplementary linear stability analysis.
+- [Simulation video (MP4)](helix_simulation_v2.mp4) — 1920 × 1080, 30 fps, 14 seconds including a two-second pause at physical time 6 s. Play the separate silent video in full screen at frame 17.
+
+The [previous presentation](Helix_Beamer.pdf) remains available for reference.
 
 ## Reproducibility
 

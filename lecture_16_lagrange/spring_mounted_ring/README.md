@@ -18,11 +18,13 @@ The included test checks the mode ordering, initial acceleration, energy conserv
 
 ## Beamer presentation for the video lecture
 
-- [Animated slides (PDF)](Ring_Beamer.pdf) — ten English-language slides, with an embedded animation on slide 8.
-- [Beamer source (TeX)](Ring_Beamer.tex) and [complete source archive (ZIP)](Ring_Beamer_sources.zip) — extract the archive and run `pdflatex Ring_Beamer.tex` twice; the archive includes the animation frames.
-- [Simulation video (MP4)](ring_simulation.mp4) — 12 seconds, 1280×720, 30 FPS, suitable for OBS or editing.
+The revised presentation contains 20 logical frames with progressive overlays, in British English. It develops the coupled Euler–Lagrange equations, predicts the initial motion, and illustrates both normal modes. The PDF uses full-screen stills at the simulation frames; play the separate silent Full HD videos during recording.
 
-Use a compatible desktop PDF reader (such as Adobe Acrobat Reader) for the embedded animation, or play the MP4 separately.
+- [Beamer slides, version 2 (PDF)](Ring_Beamer_v2.pdf)
+- [Beamer source (TeX)](Ring_Beamer_v2.tex) and [complete source archive (ZIP)](Ring_Beamer_v2_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v2.tex` twice. All required figures and verification scripts are included.
+- [Nonlinear release experiment (MP4)](ring_release_v2.mp4), [slow normal mode (MP4)](ring_slow_v2.mp4), and [fast normal mode (MP4)](ring_fast_v2.mp4) — 1920 × 1080, 30 fps, suitable for OBS and video editing.
+
+The [previous presentation](Ring_Beamer.pdf) remains available for reference.
 
 ## Reproducibility
 

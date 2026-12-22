@@ -1,0 +1,353 @@
+\documentclass[aspectratio=169,14pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,tikz}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
+% siunitx is the preferred unit formatter. The fallback keeps this
+% file compilable on minimal TeX installations lacking siunitx.
+\newif\ifhasunits
+\IfFileExists{siunitx.sty}{\hasunitstrue}{\hasunitsfalse}
+\ifhasunits
+  \usepackage{siunitx}
+  \sisetup{mode=text,reset-text-family=false,reset-text-series=false}
+\else
+  \newcommand{\qty}[2]{\ensuremath{#1}\,\text{#2}}
+  \newcommand{\metre}{m}
+  \newcommand{\second}{s}
+  \newcommand{\kilogram}{kg}
+  \newcommand{\newton}{N}
+  \newcommand{\joule}{J}
+  \newcommand{\radian}{rad}
+  \newcommand{\per}{/}
+  \newcommand{\squared}{\textsuperscript{2}}
+\newcommand{\unit}[1]{\text{#1}}
+\fi
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{086579}
+\definecolor{amber}{HTML}{AC5B27}
+\definecolor{xblue}{HTML}{185B9D}
+\definecolor{coupling}{HTML}{71518E}
+\definecolor{muted}{HTML}{536A78}
+\definecolor{rule}{HTML}{BACAD0}
+\definecolor{pale}{HTML}{F1F6F7}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercovered{invisible}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{size=\fontsize{18}{21}\selectfont,series=\bfseries}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{footline}{fg=muted,bg=white}
+\setbeamersize{text margin left=7.5mm,text margin right=7.5mm}
+\setbeamertemplate{frametitle}{%
+  \vspace{2.5mm}\insertframetitle\par\vspace{1mm}
+  {\color{rule}\hrule height .45pt}\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \vspace{.7mm}\hbox{\hspace{7.5mm}\color{rule}\rule{\dimexpr\paperwidth-15mm\relax}{.4pt}}%
+  \vspace{.6mm}\hbox to \paperwidth{\hspace{7.5mm}%
+  \fontsize{11.2}{13}\selectfont\hbox to .40\paperwidth{Osvaldo L. Santos-Pereira, PhD\hfil}%
+  \hfil\insertframenumber\,/\,\inserttotalframenumber\hfil%
+  \hbox to .40\paperwidth{\hfil}\hspace{7.5mm}}\vspace{1.4mm}}
+\setlength{\parskip}{1pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\cx}[1]{\textcolor{xblue}{#1}}
+\newcommand{\ct}[1]{\textcolor{amber}{#1}}
+\newcommand{\cc}[1]{\textcolor{coupling}{#1}}
+\newcommand{\captiontext}[1]{{\fontsize{11.2}{13}\selectfont\color{muted}#1\par}}
+\newcommand{\eq}[2]{\par\vspace{2pt}\noindent\makebox[\linewidth][c]{\uncover<#1->{$\displaystyle #2$}}\par\vspace{2pt}}
+\newcommand{\reveal}[2]{\uncover<#1->{#2\par}}
+\newcommand{\phase}{\psi=\varphi-\kappa z}
+\newcommand{\Lag}{\tfrac12m(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2)-U_0\rho\cos\psi}
+\newcommand{\charge}{p_\varphi+\frac{p_z}{\kappa}}
+\newcommand{\Repo}{https://github.com/ozsp12/lectures_advmech/tree/main/lecture_16_lagrange/helical_potential}
+\newcommand{\SimURL}{https://ozsp12.github.io/lectures_advmech/lecture_16_lagrange/helical_potential/aula_02_potencial_helicoidal.html}
+\newcommand{\helixdiagram}{%
+\begin{tikzpicture}[>=Latex,every node/.style={font=\fontsize{13}{15}\selectfont}]
+\draw[rule,thin,step=.5](-2.35,-2.15) grid (2.35,2.15);
+\draw[->,muted] (0,-2.2)--(0,2.5) node[above] {$z$};
+\draw[muted,dashed] (-1.08,-2.1)--(-1.08,2.1);
+\draw[muted,dashed] (1.08,-2.1)--(1.08,2.1);
+% Orthographic projection, x toward the observer and y to the right.
+\draw[teal,very thick,domain=-360:360,samples=181,smooth,variable=\t]
+  plot ({sin(\t)-.38*cos(\t)},{2.1*\t/360-.32*cos(\t)});
+\coordinate (P) at (1,.525);
+\draw[muted,->,thick] (0,.68)--(1,.68) node[midway,above] {$\rho$};
+\draw[amber,very thick,->] (P)--(.17,.525) node[midway,below] {$\mathbf F$};
+\fill[amber] (P) circle (.09) node[right=3pt] {$m$};
+\draw[<->,ink] (1.72,-2.1)--(1.72,0) node[midway,right] {$b$};
+\node[teal,above left] at (-.78,1.50) {$\psi=0$};
+\end{tikzpicture}}
+\newcommand{\coords}{%
+\begin{tikzpicture}[>=Latex,every node/.style={font=\fontsize{13}{15}\selectfont}]
+% x projects down-left, y right, z up. Positive x is nearer the viewer.
+\coordinate (O) at (0,0);
+\draw[rule,domain=0:360,samples=100,variable=\t] plot ({1.4*sin(\t)-.58*cos(\t)},{-.60*cos(\t)});
+\draw[muted,->,thick] (0,0)--(-1.22,-.92) node[below left] {$x$};
+\draw[muted,->,thick] (0,0)--(2.32,0) node[right] {$y$};
+\draw[muted,->,thick] (0,0)--(0,2.9) node[above] {$z$};
+\coordinate (P) at ({1.4*sin(55)-.58*cos(55)},{-.60*cos(55)});
+\draw[teal,thick] (O)--(P) node[midway,above] {$\rho$};
+\draw[dashed,muted] (P)--++(0,1.92) coordinate(Q);
+\draw[dashed,muted] (0,1.92)--(Q);
+\fill[amber] (Q) circle (.085) node[above right] {$m$};
+\draw[amber,->,thick,domain=0:55,samples=30,variable=\t]
+ plot ({.66*sin(\t)-.28*cos(\t)},{-.29*cos(\t)});
+\node[amber] at (.04,-.62) {$\varphi$};
+\draw[<->,muted] (1.92,-.34)--(1.92,1.58) node[midway,right] {$z$};
+\end{tikzpicture}}
+\hypersetup{pdftitle={Motion in a Helical Potential},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,linkcolor=teal,urlcolor=teal}
+\begin{document}
+% 1
+\begin{frame}[plain]
+\begin{columns}[c,onlytextwidth]
+\column{.57\textwidth}
+{\fontsize{25}{28}\selectfont\bfseries Motion in a\par Helical Potential\par}
+\vspace{7mm}
+Osvaldo L. Santos-Pereira, PhD\par
+\vspace{2mm}
+{\fontsize{11.8}{14}\selectfont Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)\par}
+\column{.40\textwidth}
+\centering\resizebox{!}{63mm}{\helixdiagram}
+\end{columns}
+\end{frame}
+% 2
+\begin{frame}[t]{The physical problem}
+\begin{columns}[T,onlytextwidth]
+\column{.38\textwidth}
+\centering\resizebox{!}{56mm}{\helixdiagram}\par
+\captiontext{Reference curve, not a constraint.}
+\column{.59\textwidth}
+A particle of mass $m$ moves without constraints in a static force field whose direction rotates with height.\par
+\eq{1}{U=U_0\rho\cos\psi}
+\eq{2}{\phase}
+\reveal{2}{$\kappa=2\pi/b$, with $b$ the pitch \captiontext{(passo)}}
+\uncover<3->{\textcolor{teal}{\bfseries Can the force sustain a helix? Which momentum is conserved?}}
+\end{columns}
+\end{frame}
+% 3
+\begin{frame}[t]{The force in Cartesian coordinates}
+\eq{1}{U=U_0[x\cos(\kappa z)+y\sin(\kappa z)]}
+\reveal{2}{Take the negative gradient, $\mathbf F=-\nabla U$.}
+\eq{2}{\mathbf F_\perp=-U_0(\cos\kappa z,\ \sin\kappa z)}
+\eq{3}{F_z=\kappa U_0[x\sin(\kappa z)-y\cos(\kappa z)]}
+\reveal{4}{For $U_0>0$, $|\mathbf F_\perp|=U_0$ is constant. Its direction depends on $z$, not on time.}
+\end{frame}
+% 4
+\begin{frame}[t]{Which phase can sustain a helix?}
+\begin{columns}[T,onlytextwidth]
+\column{.57\textwidth}
+\centering
+\begin{tikzpicture}[x=.80cm,y=1.55cm,>=Latex,every node/.style={font=\fontsize{11.5}{13}\selectfont}]
+\draw[->,muted] (-.35,0)--(6.7,0) node[right] {$\psi$};
+\draw[->,muted] (0,-1.35)--(0,1.47) node[above] {$U/(U_0\rho)$};
+\draw[rule,dashed] (0,1)--(6.28,1);
+\draw[rule,dashed] (0,-1)--(6.28,-1);
+\node[left] at (0,1) {$1$};
+\node[left] at (0,-1) {$-1$};
+\draw[teal,very thick,domain=0:6.283,samples=100] plot (\x,{cos(\x r)});
+\fill[amber] (0,1) circle (2.8pt);
+\fill[xblue] (3.1416,-1) circle (2.8pt);
+\node[above right,amber] at (.15,1.02) {Maximum};
+\node[below,xblue] at (3.1416,-1.06) {Minimum};
+\foreach \x/\l in {0/0,3.1416/\pi,6.283/2\pi}{\draw[muted] (\x,.055)--(\x,-.055) node[below=2pt] {$\l$};}
+\end{tikzpicture}\par
+\captiontext{Fixed radius $\rho>0$ and $U_0>0$.}
+\column{.40\textwidth}
+\reveal{1}{$\psi=0$: $F_\rho=-U_0$ (inward). A helix is possible.}
+\vspace{4mm}
+\reveal{2}{$\psi=\pi$: $F_\rho=+U_0$ (outward). No constant-radius helix.}
+\vspace{3mm}
+\reveal{3}{The maximum in $\varphi$ supplies the centripetal force.}
+\end{columns}
+\end{frame}
+% 5
+\begin{frame}[t]{Hamilton's principle}
+\reveal{1}{Choose independent generalized coordinates $q_i$.}
+\eq{1}{S[q]=\int_{t_1}^{t_2}L(q_i,\dot q_i,t)\,\dd t}
+\reveal{2}{Vary the path and hold both endpoints fixed.}
+\eq{2}{\delta q_i(t_1)=\delta q_i(t_2)=0,\qquad \delta S=0}
+\eq{3}{\delta S=\int_{t_1}^{t_2}\sum_i
+\left(\frac{\partial L}{\partial q_i}\delta q_i+
+\frac{\partial L}{\partial\dot q_i}\delta\dot q_i\right)\dd t}
+\end{frame}
+% 6
+\begin{frame}[t]{Integration by parts}
+\captiontext{$\delta\dot q_i=\dd(\delta q_i)/\dd t$}
+\eq{1}{\begin{aligned}\delta S={}&
+\left[\sum_i\frac{\partial L}{\partial\dot q_i}\delta q_i\right]_{t_1}^{t_2}\\
+&+\int_{t_1}^{t_2}\sum_i\left(\frac{\partial L}{\partial q_i}
+-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_i}\right)\delta q_i\,\dd t
+\end{aligned}}
+\reveal{2}{The boundary term vanishes at fixed endpoints.}
+\reveal{3}{Independent interior variations give Euler--Lagrange:}
+\eq{3}{\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_i}
+-\frac{\partial L}{\partial q_i}=0}
+\end{frame}
+% 7
+\begin{frame}[t]{Cylindrical coordinates}
+\begin{columns}[T,onlytextwidth]
+\column{.43\textwidth}
+\centering\resizebox{!}{47mm}{\coords}\par
+\captiontext{Right-handed axes: $x$ toward us, $y$ right, $z$ up.}
+\column{.54\textwidth}
+\reveal{1}{$q=(\rho,\varphi,z)$, with $\varphi$ from $x$ toward $y$.}
+\eq{2}{x=\rho\cos\varphi}
+\eq{2}{y=\rho\sin\varphi,\qquad z=z}
+\reveal{3}{Differentiate the coordinates:}
+\eq{3}{\dot x^2+\dot y^2=\dot\rho^2+\rho^2\dot\varphi^2}
+\eq{4}{v^2=\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2}
+\end{columns}
+\end{frame}
+% 8
+\begin{frame}[t]{Construct the Lagrangian}
+\eq{1}{T=\tfrac12m(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2)}
+\eq{2}{U=U_0\rho\cos(\varphi-\kappa z)}
+\reveal{3}{Subtract the potential from the kinetic energy:}
+\eq{3}{L=\tfrac12m(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2)-U_0\rho\cos\psi}
+\reveal{4}{A cyclic coordinate does not appear explicitly in $L$. Its conjugate momentum is conserved.}
+\uncover<4->{\captiontext{Linear momentum: momento linear.}}
+\end{frame}
+% 9
+\begin{frame}[t]{Conjugate momenta}
+\captiontext{$L=\Lag$}
+\reveal{1}{Differentiate $L$ with respect to the generalized velocities.}
+\eq{2}{p_\rho=\frac{\partial L}{\partial\dot\rho}=m\dot\rho}
+\eq{3}{p_\varphi=\frac{\partial L}{\partial\dot\varphi}=m\rho^2\dot\varphi}
+\eq{4}{p_z=\frac{\partial L}{\partial\dot z}=m\dot z}
+\end{frame}
+% 10
+\begin{frame}[t]{Radial and angular equations}
+\captiontext{$L=\Lag$}
+\reveal{1}{\textcolor{teal}{\bfseries Radial motion}}
+\eq{1}{m\ddot\rho=m\rho\dot\varphi^2-U_0\cos\psi}
+\reveal{2}{The radial force competes with the kinematic term $m\rho\dot\varphi^2$.}
+\medskip
+\reveal{3}{\textcolor{teal}{\bfseries Angular motion}}
+\eq{3}{\frac{\dd}{\dd t}(m\rho^2\dot\varphi)=U_0\rho\sin\psi}
+\reveal{4}{The right side is the torque about $z$ \captiontext{(torque)}}
+\end{frame}
+% 11
+\begin{frame}[t]{Axial equation and momentum exchange}
+\captiontext{$\dot p_\varphi=U_0\rho\sin\psi$}
+\reveal{1}{\textcolor{teal}{\bfseries Axial motion}}
+\eq{1}{m\ddot z=-\kappa U_0\rho\sin\psi}
+\reveal{2}{The axial linear momentum changes with the angular momentum.}
+\eq{2}{\dot p_z=-\kappa\dot p_\varphi}
+\reveal{3}{The two changes cancel in a specific combination.}
+\eq{3}{\frac{\dd}{\dd t}\left(p_\varphi+\frac{p_z}{\kappa}\right)=0}
+\end{frame}
+% 12
+\begin{frame}[t]{Screw symmetry and Noether's theorem}
+\reveal{1}{If $\delta q_i=\varepsilon K_i$ leaves $L$ invariant, then}
+\eq{1}{\sum_i p_i K_i=\text{constant}.}
+\reveal{2}{Screw symmetry \captiontext{(simetria helicoidal)}}
+\eq{2}{\rho'=\rho,\quad\varphi'=\varphi+\varepsilon,\quad z'=z+\varepsilon/\kappa}
+\eq{3}{\varphi'-\kappa z'=\varphi-\kappa z,\quad K=(0,1,1/\kappa)}
+\eq{4}{\Lambda=\charge=m\rho^2\dot\varphi+\frac{m\dot z}{\kappa}}
+\end{frame}
+% 13
+\begin{frame}[t]{Find the cyclic coordinate}
+\reveal{1}{Set $s=z$ and $\varphi=\psi+\kappa s$.}
+\eq{1}{\dot\varphi=\dot\psi+\kappa\dot s}
+\eq{2}{L=\tfrac12m[\dot\rho^2+\rho^2(\dot\psi+\kappa\dot s)^2+\dot s^2]-U_0\rho\cos\psi}
+\reveal{3}{The coordinate $s$ is absent from $L$.}
+\eq{3}{p_s=m\kappa\rho^2(\dot\psi+\kappa\dot s)+m\dot s}
+\eq{4}{p_s=\kappa p_\varphi+p_z=\kappa\Lambda}
+\end{frame}
+% 14
+\begin{frame}[t]{Hamiltonian and energy}
+\reveal{1}{The Legendre transform gives}
+\eq{1}{H=\sum_i p_i\dot q_i-L}
+\eq{2}{H=\frac{p_\rho^2}{2m}+\frac{p_\varphi^2}{2m\rho^2}+\frac{p_z^2}{2m}+U_0\rho\cos\psi}
+\reveal{3}{Hamilton's equations:}
+\eq{3}{\dot q_i=\frac{\partial H}{\partial p_i},\qquad
+\dot p_i=-\frac{\partial H}{\partial q_i}}
+\reveal{4}{There is no explicit time dependence, so $H=E=T+U$ is conserved.}
+\end{frame}
+% 15
+\begin{frame}[t]{An exact helical orbit}
+\reveal{1}{Seek $\rho=R$, $\psi=0$, $\dot\varphi=\Omega$ and $\dot z=v$.}
+\eq{2}{\dot\psi=\Omega-\kappa v=0\quad\Rightarrow\quad v=\frac{\Omega}{\kappa}}
+\reveal{3}{The radial equation with $\ddot\rho=0$ gives}
+\eq{3}{0=mR\Omega^2-U_0\quad\Rightarrow\quad mR\Omega^2=U_0}
+\reveal{4}{Since $\sin\psi=0$, both the angular and axial equations hold with constant velocities.}
+\eq{5}{\mathbf r(t)=(R\cos\Omega t,\ R\sin\Omega t,\ \Omega t/\kappa)}
+\end{frame}
+% 16
+\begin{frame}[t]{Initial conditions for the simulation}
+\reveal{1}{$m=1\,\mathrm{kg}$, $U_0=0.6\,\mathrm{N}$, $R=0.6\,\mathrm{m}$, $b=7.5\,\mathrm{m}$.}
+\eq{2}{\Omega=\sqrt{\frac{U_0}{mR}}=1.000\,\mathrm{rad/s}}
+\eq{3}{v=\frac{\Omega b}{2\pi}=1.194\,\mathrm{m/s}}
+\reveal{4}{At $t=0$: $(x,y,z)=(0.60,0,0)\,\mathrm{m}$.}
+\eq{4}{\dot x_0=0,\qquad\dot y_0=R\Omega=0.60\,\mathrm{m/s}}
+\reveal{5}{Perturbed orbit: increase only $\dot y_0$ to $0.64\,\mathrm{m/s}$.}
+\end{frame}
+% 17
+\begin{frame}[plain]
+\begin{tikzpicture}[remember picture,overlay]
+\node[inner sep=0] at (current page.center)
+{\includegraphics[width=\paperwidth,height=\paperheight]{helix_poster.jpg}};
+\end{tikzpicture}
+\end{frame}
+% 18
+\begin{frame}[t]{Compare the trajectories at 6 s}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\reveal{1}{\textcolor{teal}{\bfseries Exact helix}}
+\eq{1}{\rho=0.600\,\mathrm{m}}
+\eq{1}{z=7.162\,\mathrm{m}}
+\column{.49\textwidth}
+\reveal{2}{\textcolor{amber}{\bfseries Perturbed orbit}}
+\eq{2}{\rho=0.433\,\mathrm{m}}
+\eq{2}{z=7.458\,\mathrm{m}}
+\end{columns}
+\vspace{5mm}
+\reveal{3}{The perturbed orbit does not keep a constant radius. Energy and screw momentum remain constant along each trajectory, with different initial values.}
+\end{frame}
+% 19
+\begin{frame}[t]{Exam route}
+\reveal{1}{1. Identify the combination in the potential:}
+\eq{1}{\phase}
+\reveal{2}{2. Find a shift that preserves it:}
+\eq{2}{\delta\varphi=\varepsilon,\qquad\delta z=\varepsilon/\kappa}
+\reveal{3}{3. Read off the Noether invariant:}
+\eq{3}{\Lambda=\charge}
+\reveal{4}{$p_z/\kappa$ has the same units as $p_\varphi$.}
+\end{frame}
+% 20
+\begin{frame}[t]{Practice question}
+Which quantity is conserved for arbitrary initial conditions?\par
+\vspace{2mm}
+\begin{columns}[T,onlytextwidth]
+\column{.45\textwidth}
+\par A. $p_\varphi$\par\medskip
+B. $p_z$\par\medskip
+\alt<2->{\textcolor{teal}{\bfseries C. $p_\varphi+p_z/\kappa$}}{C. $p_\varphi+p_z/\kappa$}\par\medskip
+D. $p_\varphi-p_z/\kappa$\par\medskip
+E. $p_\varphi+\kappa p_z$
+\column{.52\textwidth}
+\reveal{2}{\textcolor{teal}{\bfseries Answer: C.}}
+\eq{2}{\dot p_z=-\kappa\dot p_\varphi}
+\reveal{3}{A and B vary in general. D has the wrong sign. E adds terms with different dimensions.}
+\end{columns}
+\end{frame}
+% 21
+\begin{frame}[t]{The answer}
+\reveal{1}{Yes. A helix is possible for specific initial conditions.}
+\eq{2}{mR\Omega^2=U_0,\qquad v=\Omega/\kappa}
+\reveal{3}{Two conserved quantities govern the motion:}
+\eq{3}{E=T+U,\qquad\Lambda=\charge}
+\reveal{4}{In general, $p_\varphi$ and $p_z$ are not conserved individually. Their changes compensate each other.}
+\end{frame}
+% 22
+\begin{frame}[t]{Recommended reading}
+J. B. Marion and S. T. Thornton (1995). \textit{Classical Dynamics of Particles and Systems}, 4th ed., Saunders.\par\smallskip
+H. Goldstein, C. P. Poole and J. L. Safko (2002). \textit{Classical Mechanics}, 3rd ed., Addison-Wesley.\par\smallskip
+D. Tong. \href{https://davidtong.org/teaching/classical-dynamics/}{\textit{Classical Dynamics}}, University of Cambridge.\par\smallskip
+E. Noether (1971). \href{https://doi.org/10.1080/00411457108231446}{Invariant variation problems}, English translation of 1918 paper.\par\smallskip
+UC San Diego (2007). \href{https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf}{Physics 110A, Midterm Exam \#2}, Problem 2.\par\smallskip
+\href{\Repo}{Lecture notes and code.} \quad \href{\SimURL}{Interactive simulation.}
+\end{frame}
+\end{document}

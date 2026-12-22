@@ -9,7 +9,7 @@ The central-force problem provides a recurring example. In [Lecture 11](lecture_
 
 ## How to use these lectures
 
-The intended audience is advanced undergraduates and beginning graduate students familiar with calculus, linear algebra and ordinary differential equations. Each directory contains a lecture outline with a guiding question, a worked example and selected readings. [Lecture 16](lecture_16_lagrange/) also contains complete lecture notes with source files, interactive simulations and reproducible numerical checks. The [reading guide](references/) groups the sources by subject. The [BibTeX database](references/mechanics.bib) collects the citation keys used throughout the course.
+The intended audience is advanced undergraduates and beginning graduate students familiar with calculus, linear algebra and ordinary differential equations. Each directory contains a lecture outline with a guiding question, a worked example and selected readings. [Lecture 16](lecture_16_lagrange/) also contains complete lecture notes with source files, interactive simulations, reproducible numerical checks, and revised Beamer presentations with separate simulation videos. The [reading guide](references/) groups the sources by subject. The [BibTeX database](references/mechanics.bib) collects the citation keys used throughout the course.
 
 ## Lecture sequence
 
