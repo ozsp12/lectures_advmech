@@ -18,13 +18,13 @@ The included test checks the mode ordering, initial acceleration, energy conserv
 
 ## Beamer presentation for the video lecture
 
-The revised presentation contains 20 logical frames with progressive overlays, in British English. It develops the coupled Euler–Lagrange equations, predicts the initial motion, and illustrates both normal modes. The PDF uses full-screen stills at the simulation frames; play the separate silent Full HD videos during recording.
+Version 3 contains 23 logical frames (72 PDF pages with progressive overlays), in British English. It develops the coupled Euler–Lagrange equations, predicts the initial motion, explains the contact forces and horizontal momentum balance, compares the coupled and uncoupled frequencies and illustrates both normal modes. The PDF uses full-screen stills at the simulation frames; play the separate silent Full HD videos during recording. The source archive includes the frame-by-frame revision notes and independent numerical verification.
 
-- [Beamer slides, version 2 (PDF)](Ring_Beamer_v2.pdf)
-- [Beamer source (TeX)](Ring_Beamer_v2.tex) and [complete source archive (ZIP)](Ring_Beamer_v2_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v2.tex` twice. All required figures and verification scripts are included.
-- [Nonlinear release experiment (MP4)](ring_release_v2.mp4), [slow normal mode (MP4)](ring_slow_v2.mp4), and [fast normal mode (MP4)](ring_fast_v2.mp4) — 1920 × 1080, 30 fps, suitable for OBS and video editing.
+- [Beamer slides, version 3 (PDF)](Ring_Beamer_v3.pdf)
+- [Beamer source (TeX)](Ring_Beamer_v3.tex) and [complete source archive (ZIP)](Ring_Beamer_v3_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v3.tex` twice. All required figures and verification scripts are included.
+- [Nonlinear release experiment (MP4)](ring_release_v3.mp4), [slow normal mode (MP4)](ring_slow_v3.mp4), and [fast normal mode (MP4)](ring_fast_v3.mp4) — 1920 × 1080, 30 fps, suitable for OBS and video editing.
 
-The [previous presentation](Ring_Beamer.pdf) remains available for reference.
+[Version 2](Ring_Beamer_v2.pdf) and the [original presentation](Ring_Beamer.pdf) remain available for reference.
 
 ## Reproducibility
 
