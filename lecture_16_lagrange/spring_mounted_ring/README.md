@@ -14,17 +14,15 @@ The included test checks the mode ordering, initial acceleration, energy conserv
 - [Complete LaTeX source](lecture_01_ring.tex) — includes the preamble, TikZ cover, author page and lecture text
 - [BibTeX bibliography](references.bib)
 - [Interactive HTML simulation](aula_01_anel_com_molas.html) — download and open locally in a browser with JavaScript enabled.
-- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON report, terminal output and sampled trajectories over the first 12 seconds.
+- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON verification report and sampled trajectories over the first 12 seconds.
 
 ## Beamer presentation for the video lecture
 
-Version 3 contains 23 logical frames (72 PDF pages with progressive overlays), in British English. It develops the coupled Euler–Lagrange equations, predicts the initial motion, explains the contact forces and horizontal momentum balance, compares the coupled and uncoupled frequencies and illustrates both normal modes. The PDF uses full-screen stills at the simulation frames; play the separate silent Full HD videos during recording. The source archive includes the frame-by-frame revision notes and independent numerical verification.
+The final presentation (version 3) contains 23 logical frames (72 PDF pages with progressive overlays), in British English. It develops the coupled Euler–Lagrange equations, predicts the initial motion, explains the contact forces and horizontal momentum balance, compares the coupled and uncoupled frequencies and illustrates both normal modes. The PDF uses full-screen stills at the simulation frames; play the separate silent Full HD videos during recording. The source archive includes the frame-by-frame revision notes and independent numerical verification.
 
 - [Beamer slides, version 3 (PDF)](Ring_Beamer_v3.pdf)
 - [Beamer source (TeX)](Ring_Beamer_v3.tex) and [complete source archive (ZIP)](Ring_Beamer_v3_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v3.tex` twice. All required figures and verification scripts are included.
 - [Nonlinear release experiment (MP4)](ring_release_v3.mp4), [slow normal mode (MP4)](ring_slow_v3.mp4), and [fast normal mode (MP4)](ring_fast_v3.mp4) — 1920 × 1080, 30 fps, suitable for OBS and video editing.
-
-[Version 2](Ring_Beamer_v2.pdf) and the [original presentation](Ring_Beamer.pdf) remain available for reference.
 
 ## Reproducibility
 
@@ -44,7 +42,7 @@ python -m pip install numpy
 python verify.py
 ```
 
-The verification uses independent Python implementations of classical fourth-order Runge–Kutta integration with a time step of 1/480 s. The CSV files sample the first 12 seconds at 60 Hz; the JSON and text reports include the checks over 120 seconds. Floating-point roundoff may vary slightly across platforms.
+The verification uses independent Python implementations of classical fourth-order Runge–Kutta integration with a time step of 1/480 s. The CSV files sample the first 12 seconds at 60 Hz; the [JSON report](assets/verification.json) includes the checks over 120 seconds. Floating-point roundoff may vary slightly across platforms.
 
 The editorial layout reserves white space on the illustrated cover and limits the unused body height at the end of interior pages to 5%.
 
