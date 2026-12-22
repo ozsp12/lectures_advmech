@@ -18,7 +18,7 @@ For release from rest at $x=A$, the solution is $x(t)=A\cos(\sqrt{k/m}\,t)$. Sta
 
 ## Complete lecture notes and simulations
 
-The following two extended studies complement the introductory example above. Each directory contains a compiled lecture note, one complete LaTeX source (including its cover and author page), a BibTeX bibliography, a standalone interactive 3D HTML simulation and a Python verification script. A single assets directory per study holds the vector figures and numerical evidence.
+The following two extended studies complement the introductory example above. Each directory contains a compiled lecture note, one complete LaTeX source (including its cover and author page), a BibTeX bibliography, a standalone interactive 3D HTML simulation and a Python verification script. A single assets directory per study holds the vector figures and numerical evidence. Each study also includes a ten-slide English Beamer presentation, a complete Beamer source archive, and a 12-second MP4 of the simulation for video lectures.
 
 | Study | Content |
 |---|---|

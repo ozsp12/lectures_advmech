@@ -16,6 +16,14 @@ The included test checks the mode ordering, initial acceleration, energy conserv
 - [Interactive HTML simulation](aula_01_anel_com_molas.html) — download and open locally in a browser with JavaScript enabled.
 - [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON report, terminal output and sampled trajectories over the first 12 seconds.
 
+## Beamer presentation for the video lecture
+
+- [Animated slides (PDF)](Ring_Beamer.pdf) — ten English-language slides, with an embedded animation on slide 8.
+- [Beamer source (TeX)](Ring_Beamer.tex) and [complete source archive (ZIP)](Ring_Beamer_sources.zip) — extract the archive and run `pdflatex Ring_Beamer.tex` twice; the archive includes the animation frames.
+- [Simulation video (MP4)](ring_simulation.mp4) — 12 seconds, 1280×720, 30 FPS, suitable for OBS or editing.
+
+Use a compatible desktop PDF reader (such as Adobe Acrobat Reader) for the embedded animation, or play the MP4 separately.
+
 ## Reproducibility
 
 From this directory, compile the lecture with a standard TeX Live or MiKTeX installation:

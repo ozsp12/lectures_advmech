@@ -14,6 +14,14 @@ The standalone interactive simulation restores the original rotatable three-dime
 - [Interactive HTML simulation](aula_02_potencial_helicoidal.html) — download and open locally in a browser with JavaScript enabled.
 - [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON report, terminal output and sampled trajectories over the first 12 seconds.
 
+## Beamer presentation for the video lecture
+
+- [Animated slides (PDF)](Helix_Beamer.pdf) — ten English-language slides, with a side-by-side animation of the exact and perturbed orbits on slide 8.
+- [Beamer source (TeX)](Helix_Beamer.tex) and [complete source archive (ZIP)](Helix_Beamer_sources.zip) — extract the archive and run `pdflatex Helix_Beamer.tex` twice; the archive includes the animation frames.
+- [Simulation video (MP4)](helix_simulation.mp4) — 12 seconds, 1280×720, 30 FPS, suitable for OBS or editing.
+
+Use a compatible desktop PDF reader (such as Adobe Acrobat Reader) for the embedded animation, or play the MP4 separately.
+
 ## Reproducibility
 
 From this directory, compile the lecture with a standard TeX Live or MiKTeX installation:

@@ -1,0 +1,299 @@
+\documentclass[aspectratio=169,11pt]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,booktabs,tikz,animate}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,angles,quotes,calc}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{086579}
+\definecolor{amber}{HTML}{AC5B27}
+\definecolor{muted}{HTML}{536A78}
+\definecolor{rule}{HTML}{BACAD0}
+\definecolor{pale}{HTML}{F1F6F7}
+\setbeamertemplate{navigation symbols}{}
+\setbeamercolor{normal text}{fg=ink,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{size=\Large,series=\bfseries}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{alerted text}{fg=amber}
+\setbeamercolor{footline}{fg=muted,bg=white}
+\setbeamersize{text margin left=7.5mm,text margin right=7.5mm}
+\setbeamertemplate{frametitle}{\vspace{2.8mm}\insertframetitle\par\vspace{1.1mm}{\color{rule}\hrule height .45pt}\vspace{1mm}}
+\setbeamertemplate{footline}{\vspace{0.8mm}\hbox{\hspace{7.5mm}\color{rule}\rule{\dimexpr\paperwidth-15mm\relax}{.4pt}}\vspace{.7mm}\hbox to \paperwidth{\hspace{7.5mm}\usebeamerfont{footline}\scriptsize General Mechanics\hfill\insertframenumber\,/\,\inserttotalframenumber\hfill Lecture 01\hspace{7.5mm}}\vspace{1.8mm}}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\lead}[1]{{\color{teal}\bfseries #1}\par\vspace{1mm}}
+\newcommand{\source}[1]{{\scriptsize\color{muted}#1}}
+\newcommand{\link}[2]{\href{#1}{\textcolor{teal}{#2}}}
+\newcommand{\Repo}{https://github.com/ozsp12/lectures_advmech/tree/main/lecture_16_lagrange/spring_mounted_ring}
+\newcommand{\SimURL}{https://ozsp12.github.io/lectures_advmech/lecture_16_lagrange/spring_mounted_ring/aula_01_anel_com_molas.html}
+\newcommand{\ringdiagram}{%
+\begin{tikzpicture}[scale=.65,line cap=round,line join=round,>=Latex,every node/.style={font=\small}]
+  \draw[rule,thin,step=.5](-5,-2.5) grid (5,2.5);
+  \draw[muted,thin,dashed] (0,-2.3)--(0,2.6);
+  \draw[muted,thin,dashed] (.6,-2.3)--(.6,2);
+  \draw[teal,very thick] (.6,0) circle (1.8);
+  \foreach \x in {-4.8,4.8}{\draw[ink,thick] (\x,-1.3)--(\x,1.3);\foreach \y in {-1.2,-.9,...,1.2}{\draw[muted] (\x,\y)--++(-.18,-.18);}}
+  \draw[ink,thick,decorate,decoration={coil,aspect=.45,segment length=3.8pt,amplitude=3.5pt}] (-4.8,0)--(-1.2,0);
+  \draw[ink,thick,decorate,decoration={coil,aspect=.45,segment length=3.8pt,amplitude=3.5pt}] (2.4,0)--(4.8,0);
+  \draw[muted,dashed] (.6,0)--(.6,-1.8);
+  \draw[ink] (.6,0)--({.6+1.8*sin(60)},{-1.8*cos(60)});
+  \fill[amber] ({.6+1.8*sin(60)},{-1.8*cos(60)}) circle (.12);
+  \fill[teal] (.6,0) circle (.055);
+  \node[above right] at (.6,0) {$C$};\node[below right,amber] at ({.6+1.8*sin(60)},{-1.8*cos(60)}) {$m$};
+  \node[teal] at (.6,1.22) {$M$};\node at (1.52,-.37) {$a$};
+  \draw[->,amber] (.6,-.68) arc(-90:-30:.68);
+  \node[amber] at (1.03,-.85) {$\theta$};
+  \draw[<->,ink] (0,2.18)--(.6,2.18) node[midway,above] {$X$};
+  \node[above] at (-3.0,.35) {$k$};\node[above] at (3.65,.35) {$k$};
+  \draw[->,ink] (4.25,-.4)--(4.25,-1.2) node[below] {$g$};
+  \node[below,muted] at (0,-2.5) {$X=0$};
+\end{tikzpicture}}
+\hypersetup{pdftitle={A Bead on a Spring-Mounted Ring},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,linkcolor=teal,urlcolor=teal}
+\begin{document}
+% 1
+\begin{frame}[plain]
+\begin{columns}[T,onlytextwidth]
+\column{.55\textwidth}
+{\small\color{teal}\bfseries GENERAL MECHANICS\par}
+\vspace{2mm}
+{\LARGE\bfseries A Bead on a\par Spring-Mounted Ring\par}
+\vspace{3mm}
+{\large\color{teal}About the Author\par}
+\vspace{1mm}
+{\large\bfseries Osvaldo L. Santos-Pereira, PhD\par}
+\small Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)\par
+Physicist, researcher and data scientist. Lecturer in postgraduate courses.\par
+\vspace{1mm}
+\scriptsize \link{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\quad
+\link{https://orcid.org/0000-0003-2231-517X}{ORCID: 0000-0003-2231-517X}
+\column{.42\textwidth}
+\vspace{1mm}
+\centering\resizebox{\linewidth}{!}{\ringdiagram}\par
+\vspace{2mm}
+\raggedright\small\bfseries\color{teal}Research and teaching\par
+\scriptsize\normalfont\color{ink}
+\link{https://ozsp12.github.io/}{Academic website}\quad
+\link{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\par
+\link{https://github.com/ozsp12}{GitHub}\quad
+\link{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad
+\link{https://olsp1982.substack.com/}{Substack}\par
+\link{https://www.youtube.com/@ozlsp12}{YouTube (Education)}\par
+\link{https://www.youtube.com/@olsp1982}{YouTube (Research)}
+\end{columns}
+\end{frame}
+% 2
+\begin{frame}{The physical problem}
+\begin{columns}[T,onlytextwidth]
+\column{.60\textwidth}
+\centering\resizebox{\linewidth}{!}{\ringdiagram}\par
+\small\color{muted}Illustration at $X>0$. The ring translates without rotating.
+\column{.37\textwidth}
+\lead{Idealised system}
+\small
+Rigid ring: mass $M$, radius $a$; no rotation.\par
+Bead: mass $m$; frictionless constraint.\par
+Two identical springs: stiffness $k$ each.\par
+Gravity acts downward. The springs are relaxed at $X=0$.\par
+\vspace{2mm}
+\lead{Opening question}
+\small Release the bead from rest at $60^\circ$ with $X=0$. Which way does the ring start moving?
+\end{columns}
+\vfill
+\source{Adapted from UC San Diego, Physics 110A, Midterm Exam \#2 (2007), Problem 1.}
+\end{frame}
+% 3
+\begin{frame}{Preliminaries: Hamilton's principle}
+\lead{Generalised coordinates}
+Choose independent variables $q_i$ that automatically respect the constraints. The action of a trajectory is
+\be S[q]=\int_{t_1}^{t_2}L(q_i,\dot q_i,t)\,\dd t,
+\qquad L=T-U .\label{eq:action}\ee
+For fixed endpoints, require $\delta S=0$.
+\be
+\delta S=\int_{t_1}^{t_2}\sum_i
+\left(\frac{\partial L}{\partial q_i}-\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_i}\right)\delta q_i\,\dd t=0 .
+\label{eq:variation}
+\ee
+Independent variations in Eq.~\eqref{eq:variation} give
+\be
+\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_i}
+-\frac{\partial L}{\partial q_i}=0 .
+\label{eq:EL}
+\ee
+\source{Goldstein, Poole and Safko (2002), Chs. 1--2.}
+\end{frame}
+% 4
+\begin{frame}{Preliminaries: a familiar example}
+\begin{columns}[T,onlytextwidth]
+\column{.42\textwidth}
+\centering
+\begin{tikzpicture}[scale=.82,>=Latex]
+\draw[rule] (-.6,-.75)--(4.65,-.75);
+\draw[ink,thick] (0,-.75)--(0,.75);
+\foreach \y in {-.6,-.4,...,.6}{\draw[muted](0,\y)--++(-.2,-.2);}
+\draw[ink,thick,decorate,decoration={coil,aspect=.5,segment length=5pt,amplitude=4pt}](0,0)--(2.85,0);
+\draw[fill=pale,draw=teal,thick] (2.85,-.55) rectangle (3.9,.55);
+\node at (3.375,0) {$m$};
+\node[above] at (1.4,.35) {$k$};
+\draw[muted,dashed] (2.4,-.85)--(2.4,.9);
+\draw[<->] (2.4,1.0)--(3.375,1.0) node[midway,above] {$x$};
+\node[below,muted] at (2.4,-.85) {$x=0$};
+\end{tikzpicture}\par
+\vspace{2mm}
+\raggedright\small The restoring force emerges from the coordinate dependence of the potential.
+\column{.55\textwidth}
+\lead{One degree of freedom}
+\begin{align}
+T&=\tfrac12m\dot x^2, & U&=\tfrac12kx^2,\label{eq:osc_energy}\\
+L&=\tfrac12m\dot x^2-\tfrac12kx^2.\label{eq:osc_l}
+\end{align}
+Apply Eq.~\eqref{eq:EL} to $q=x$:
+\be
+\frac{\partial L}{\partial\dot x}=m\dot x,\quad
+\frac{\partial L}{\partial x}=-kx.\label{eq:osc_p}
+\ee
+\be m\ddot x+kx=0.\label{eq:osc_eom}\ee
+\end{columns}
+\vfill
+The ring problem follows the same procedure, now with two coordinates.
+\end{frame}
+% 5
+\begin{frame}{Step 1: position and velocity}
+\begin{columns}[T,onlytextwidth]
+\column{.36\textwidth}
+\centering
+\begin{tikzpicture}[scale=1.00,>=Latex,every node/.style={font=\small}]
+\draw[->,muted] (-.7,0)--(2.6,0) node[right] {$x$};
+\draw[->,muted] (0,-2.25)--(0,1.8) node[above] {$y$};
+\draw[teal,thick] (.45,0) circle (1.5);
+\fill[teal] (.45,0) circle (.05) node[above] {$C$};
+\draw[dashed,muted] (.45,0)--(.45,-1.8);
+\coordinate (B) at ({.45+1.5*sin(50)},{-1.5*cos(50)});
+\draw[ink] (.45,0)--(B) node[midway,above] {$a$};
+\fill[amber] (B) circle (.09);
+\draw[->,amber,thick] (B)--++({.72*cos(50)},{.72*sin(50)}) node[above] {$\mathbf e_\theta$};
+\draw[->,amber] (.45,-.56) arc(-90:-40:.56);
+\node[amber] at (.85,-.67) {$\theta$};
+\draw[<->] (0,1.65)--(.45,1.65) node[midway,above] {$X$};
+\end{tikzpicture}
+\column{.61\textwidth}
+\small Choose $q_1=X$, the displacement of the ring, and $q_2=\theta$, measured from the downward vertical.
+\be x=X+a\sin\theta,\qquad y=-a\cos\theta .\label{eq:position}\ee
+Differentiate Eq.~\eqref{eq:position} with respect to time:
+\begin{align}
+\dot x&=\dot X+a\dot\theta\cos\theta,\label{eq:xvel}\\
+\dot y&=a\dot\theta\sin\theta.\label{eq:yvel}
+\end{align}
+Squaring and adding Eqs.~\eqref{eq:xvel}--\eqref{eq:yvel} gives
+\be v_m^2=\dot X^2+2a\cos\theta\,\dot X\dot\theta+a^2\dot\theta^2.\label{eq:v2}\ee
+\end{columns}
+\vfill
+\small The term proportional to $\dot X\dot\theta$ couples the two motions.
+\end{frame}
+% 6
+\begin{frame}{Step 2: construct the Lagrangian}
+The ring translates, while the bead has the laboratory speed in Eq.~\eqref{eq:v2}.
+\be
+T=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
++\tfrac12ma^2\dot\theta^2 .\label{eq:T}
+\ee
+The two spring energies add. Choose the gravitational zero at the centre of the ring.
+\be
+U=\tfrac12 kX^2+\tfrac12 k(-X)^2+mgy
+=kX^2-mga\cos\theta.\label{eq:U}
+\ee
+Subtract Eq.~\eqref{eq:U} from Eq.~\eqref{eq:T}:
+\be
+\begin{aligned}
+L={}&\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
++\tfrac12ma^2\dot\theta^2\\[-1pt]
+&-kX^2+mga\cos\theta .
+\end{aligned}\label{eq:L}
+\ee
+\small The effective horizontal stiffness is $2k$. The coupling comes from the mixed kinetic-energy term.
+\end{frame}
+% 7
+\begin{frame}{Step 3: the coupled equations of motion}
+\small\setlength{\jot}{1pt}\setlength{\abovedisplayskip}{2pt}\setlength{\belowdisplayskip}{2pt}
+\lead{Horizontal motion, $q_1=X$}
+From Eq.~\eqref{eq:L}, compute the total horizontal momentum:
+\begin{align}
+p_X&=(M+m)\dot X+ma\cos\theta\,\dot\theta,&
+\frac{\partial L}{\partial X}&=-2kX.\label{eq:px}
+\end{align}
+Use the product rule in $\dot p_X=\partial L/\partial X$:
+\be (M+m)\ddot X+ma\cos\theta\,\ddot\theta-ma\sin\theta\,\dot\theta^2=-2kX.\label{eq:horizontal}\ee
+\lead{Angular motion, $q_2=\theta$}
+\begin{align}
+p_\theta&=ma^2\dot\theta+ma\cos\theta\,\dot X,\label{eq:ptheta}\\
+\frac{\partial L}{\partial\theta}&=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta.\label{eq:dtheta}
+\end{align}
+The mixed velocity terms cancel in $\dot p_\theta=\partial L/\partial\theta$. Divide by $ma$:
+\be a\ddot\theta+\ddot X\cos\theta=-g\sin\theta.\label{eq:angular}\ee
+\end{frame}
+% 8
+\begin{frame}{Simulation: release from rest}
+\begin{columns}[T,onlytextwidth]
+\column{.65\textwidth}
+\centering
+\ifdefined\STATIC\includegraphics[width=\linewidth]{frames/ring-0.jpg}\else\animategraphics[width=\linewidth,controls,loop,poster=first]{15}{frames/ring-}{0}{179}\fi\par
+\vspace{0.5mm}
+\source{12 s, rendered from the published 3D simulator.}
+\column{.32\textwidth}
+\small\lead{Parameters}
+$M=2.4$ kg, $m=0.9$ kg\par
+$a=0.95$ m, $k=14$ N/m\par
+$g=9.81$ m/s$^2$\par
+\smallskip
+\lead{Initial state}
+$X_0=0$, $\theta_0=60^\circ$\par
+$\dot X_0=\dot\theta_0=0$\par
+\smallskip
+\lead{Prediction}
+$\ddot X_0=+1.243$ m/s$^2$\par
+$\ddot\theta_0=-9.597$ rad/s$^2$\par
+The ring initially moves right.
+\end{columns}
+\vfill
+\small\link{\SimURL}{Open the interactive 3D simulation in your browser}\quad\source{(Source: \link{\Repo}{lecture repository})}
+\end{frame}
+% 9
+\begin{frame}{What the coupled motion teaches us}
+\small
+Eliminate $a\ddot\theta$ between Eqs.~\eqref{eq:horizontal} and \eqref{eq:angular}:
+\be \ddot X=\frac{-2kX+m\sin\theta\,(a\dot\theta^2+g\cos\theta)}{M+m\sin^2\theta},\qquad
+\ddot\theta=-\frac{g\sin\theta+\ddot X\cos\theta}{a}.\label{eq:explicit}\ee
+\begin{columns}[T,onlytextwidth]
+\column{.48\textwidth}
+\lead{Energy conservation}
+Since $L$ has no explicit time dependence, $E=T+U$ is constant.
+\par The independent RK4 check finds $|\Delta E|<1.3\times10^{-9}$ J over 120 s for both release experiments.
+\column{.48\textwidth}
+\lead{Small oscillations}
+Near $X=\theta=0$, the linearised system has two normal frequencies:
+\[\omega_-=2.468\ \mathrm{rad/s},\quad
+\omega_+=4.447\ \mathrm{rad/s}.\]
+The slow mode is in phase; the fast mode is out of phase. A $60^\circ$ release requires the nonlinear model.
+\end{columns}
+\vfill
+\source{Numerical values from the reproducible \link{\Repo}{lecture notes and verification script}.}
+\end{frame}
+% 10
+\begin{frame}{Recommended reading}
+\small
+\lead{Analytical mechanics}
+H. Goldstein, C. P. Poole and J. L. Safko (2002). \textit{Classical Mechanics}, 3rd ed., Addison-Wesley.\par
+\smallskip
+D. Tong (2004). \link{https://davidtong.org/teaching/classical-dynamics/}{\textit{Classical Dynamics}}, University of Cambridge, Ch. 2: The Lagrangian Formulation.\par
+\smallskip
+D. Tong (2025). \textit{Classical Mechanics}, Cambridge University Press, pp. 210--228: \link{https://doi.org/10.1017/9781009594530.009}{Small Oscillations}.\par
+\smallskip
+\lead{Problem and reproducibility}
+UC San Diego (2007). \link{https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf}{Physics 110A, Midterm Exam \#2}, Problem 1.\par
+E. Hairer, S. P. N\o rsett and G. Wanner (1993). \textit{Solving Ordinary Differential Equations I}, 2nd ed., Springer.\par
+\smallskip
+\link{\Repo}{Full lecture notes, derivation, Python verification and interactive simulation.}
+\end{frame}
+\end{document}
