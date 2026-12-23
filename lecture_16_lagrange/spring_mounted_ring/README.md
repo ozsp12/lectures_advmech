@@ -18,10 +18,10 @@ The included test checks the mode ordering, initial acceleration, energy conserv
 
 ## Beamer presentation for the video lecture
 
-The final presentation (version 3) contains 23 logical frames (72 PDF pages with progressive overlays), in British English. It develops the coupled Euler–Lagrange equations, predicts the initial motion, explains the contact forces and horizontal momentum balance, compares the coupled and uncoupled frequencies and illustrates both normal modes. The PDF uses full-screen stills at the simulation frames; play the separate silent Full HD videos during recording. The source archive includes the frame-by-frame revision notes and independent numerical verification.
+The final presentation (version 4) contains 15 static slides in British English, with one PDF page per slide and no progressive overlays. It derives the conjugate momenta and applies the product rule explicitly, explains the cancellation in the angular equation, predicts the initial motion, interprets the contact forces and compares coupled and uncoupled normal modes. Play the separate release video at slide 9 and the mode videos at slide 13. The source archive includes the poster figures, video-rendering code and independent numerical verification; the MP4s are supplied separately.
 
-- [Beamer slides, version 3 (PDF)](Ring_Beamer_v3.pdf)
-- [Beamer source (TeX)](Ring_Beamer_v3.tex) and [complete source archive (ZIP)](Ring_Beamer_v3_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v3.tex` twice. All required figures and verification scripts are included.
+- [Beamer slides, version 4 (PDF)](Ring_Beamer_v4.pdf)
+- [Beamer source (TeX)](Ring_Beamer_v4.tex) and [complete source archive (ZIP)](Ring_Beamer_v4_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v4.tex` twice. All required figures and verification scripts are included.
 - [Nonlinear release experiment (MP4)](ring_release_v3.mp4), [slow normal mode (MP4)](ring_slow_v3.mp4), and [fast normal mode (MP4)](ring_fast_v3.mp4) — 1920 × 1080, 30 fps, suitable for OBS and video editing.
 
 ## Reproducibility

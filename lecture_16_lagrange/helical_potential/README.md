@@ -12,17 +12,15 @@ The standalone interactive simulation restores the original rotatable three-dime
 - [Complete LaTeX source](lecture_02_helix.tex) — includes the preamble, TikZ cover, author page and lecture text
 - [BibTeX bibliography](references.bib)
 - [Interactive HTML simulation](aula_02_potencial_helicoidal.html) — download and open locally in a browser with JavaScript enabled.
-- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON report, terminal output and sampled trajectories over the first 12 seconds.
+- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON verification report and sampled trajectories over the first 12 seconds.
 
 ## Beamer presentation for the video lecture
 
-The revised presentation contains 22 logical frames with progressive overlays, in American English. It introduces the static force field and Hamilton's principle, derives the conserved quantity from screw symmetry, compares exact and perturbed helical trajectories, and includes a multiple-choice practice question for the Brazilian physics graduate entrance examination (EUF).
+The final presentation (version 3) contains 13 static slides in American English, with one PDF page per slide and no progressive overlays. It derives the Cartesian force, explains Hamilton’s principle and integration by parts, develops the cylindrical conjugate momenta and equations with intermediate steps, derives the conserved Noether charge by two routes, and compares exact and perturbed trajectories. An original multiple-choice practice question connects the symmetry argument to the Brazilian physics graduate entrance examination (EUF). The source archive includes the required figures, rendering code and verification; the MP4 is supplied separately.
 
-- [Beamer slides, version 2 (PDF)](Helix_Beamer_v2.pdf)
-- [Beamer source (TeX)](Helix_Beamer_v2.tex) and [complete source archive (ZIP)](Helix_Beamer_v2_sources.zip) — extract the archive and run `pdflatex Helix_Beamer_v2.tex` twice. The archive includes the required figure, simulation code, numerical verification and supplementary linear stability analysis.
-- [Simulation video (MP4)](helix_simulation_v2.mp4) — 1920 × 1080, 30 fps, 14 seconds including a two-second pause at physical time 6 s. Play the separate silent video in full screen at frame 17.
-
-The [previous presentation](Helix_Beamer.pdf) remains available for reference.
+- [Beamer slides, version 3 (PDF)](Helix_Beamer_v3.pdf)
+- [Beamer source (TeX)](Helix_Beamer_v3.tex) and [complete source archive (ZIP)](Helix_Beamer_v3_sources.zip) — extract the archive and run `pdflatex Helix_Beamer_v3.tex` twice. The archive includes the required figure, simulation code, numerical verification and supplementary linear stability analysis.
+- [Simulation video (MP4)](helix_simulation_v2.mp4) — 1920 × 1080, 30 fps, 14 seconds including a two-second pause at physical time 6 s. Play the separate silent video in full screen at slide 11.
 
 ## Reproducibility
 
@@ -42,7 +40,7 @@ python -m pip install numpy
 python verify.py
 ```
 
-The verification uses independent Python implementations of classical fourth-order Runge–Kutta integration with a time step of 1/480 s. The CSV files sample the first 12 seconds at 60 Hz; the JSON and text reports include the checks over 120 seconds. Floating-point roundoff may vary slightly across platforms.
+The verification uses independent Python implementations of classical fourth-order Runge–Kutta integration with a time step of 1/480 s. The CSV files sample the first 12 seconds at 60 Hz; the [JSON report](assets/verification.json) includes the checks over 120 seconds. Floating-point roundoff may vary slightly across platforms.
 
 The editorial layout reserves white space on the illustrated cover and limits the unused body height at the end of interior pages to 5%.
 
