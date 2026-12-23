@@ -1,0 +1,398 @@
+\documentclass[aspectratio=169,11pt,handout]{beamer}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
+\usepackage{lmodern,amsmath,amssymb,tikz,cancel}
+\usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
+% siunitx is the preferred unit formatter. The fallback keeps this
+% file compilable on minimal TeX installations lacking siunitx.
+\newif\ifhasunits
+\IfFileExists{siunitx.sty}{\hasunitstrue}{\hasunitsfalse}
+\ifhasunits
+  \usepackage{siunitx}
+  \sisetup{mode=text,reset-text-family=false,reset-text-series=false}
+\else
+  \newcommand{\qty}[2]{\ensuremath{#1}\,\text{#2}}
+  \newcommand{\metre}{m}
+  \newcommand{\second}{s}
+  \newcommand{\kilogram}{kg}
+  \newcommand{\newton}{N}
+  \newcommand{\joule}{J}
+  \newcommand{\radian}{rad}
+  \newcommand{\per}{/}
+  \newcommand{\squared}{\textsuperscript{2}}
+\newcommand{\unit}[1]{\text{#1}}
+\fi
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{086579}
+\definecolor{amber}{HTML}{AC5B27}
+\definecolor{xblue}{HTML}{185B9D}
+\definecolor{coupling}{HTML}{71518E}
+\definecolor{muted}{HTML}{536A78}
+\definecolor{rule}{HTML}{BACAD0}
+\definecolor{pale}{HTML}{F1F6F7}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{equation}[numbered]
+\usefonttheme{serif}
+\usefonttheme{professionalfonts}
+\setbeamercolor{normal text}{fg=black,bg=white}
+\setbeamercolor{frametitle}{fg=ink,bg=white}
+\setbeamerfont{frametitle}{size=\fontsize{17}{20}\selectfont,series=\bfseries}
+\setbeamercolor{structure}{fg=teal}
+\setbeamercolor{footline}{fg=muted,bg=white}
+\setbeamersize{text margin left=7.5mm,text margin right=7.5mm}
+\setbeamertemplate{frametitle}{%
+  \vspace{2.5mm}\strut\insertframetitle\par\vspace{1mm}
+  {\color{rule}\hrule height .45pt}\vspace{1mm}}
+\setbeamertemplate{footline}{%
+  \vspace{.7mm}\hbox{\hspace{7.5mm}\color{rule}\rule{\dimexpr\paperwidth-15mm\relax}{.4pt}}%
+  \vspace{.6mm}\hbox to \paperwidth{\hspace{7.5mm}%
+  \fontsize{9}{11}\selectfont\hbox to .40\paperwidth{Osvaldo L. Santos-Pereira, PhD\hfil}%
+  \hfil\insertframenumber\,/\,\inserttotalframenumber\hfil%
+  \hbox to .40\paperwidth{\hfil}\hspace{7.5mm}}\vspace{1.4mm}}
+\setlength{\parskip}{2pt}
+\setlength{\abovedisplayskip}{4pt}
+\setlength{\belowdisplayskip}{4pt}
+\setlength{\abovedisplayshortskip}{4pt}
+\setlength{\belowdisplayshortskip}{4pt}
+\newcommand{\dd}{\mathrm{d}}
+
+\newcommand{\smallnote}[1]{{\small\color{muted}#1\par}}
+\newcommand{\heading}[1]{\par\smallskip\textcolor{teal}{\bfseries #1}\par}
+\newcommand{\tight}{\setlength{\abovedisplayskip}{3pt}\setlength{\belowdisplayskip}{3pt}\setlength{\abovedisplayshortskip}{3pt}\setlength{\belowdisplayshortskip}{3pt}}
+\newcommand{\focus}[1]{\textcolor{coupling}{#1}}
+\newcommand{\phase}{\psi=\varphi-\kappa z}
+\newcommand{\charge}{p_\varphi+\frac{p_z}{\kappa}}
+\newcommand{\systemdiagram}{%
+\begin{tikzpicture}[>=Latex,line cap=round,line join=round,
+  every node/.style={font=\fontsize{16}{18}\selectfont}]
+  \draw[rule,thin,step=.5](-4.8,-2.2) grid (4.8,2.15);
+  \draw[rule,dashed] (0,-2)--(0,2.1);
+  \draw[xblue,very thick] (0,0) circle (1.7);
+  \foreach \x in {-4.65,4.65}{%
+    \draw[ink,thick] (\x,-1.4)--(\x,1.4);
+    \foreach \y in {-1.2,-.9,...,1.2}{\draw[muted](\x,\y)--++(-.18,-.18);}}
+  \draw[ink,thick,decorate,decoration={coil,aspect=.45,segment length=6pt,amplitude=4pt}]
+    (-4.65,0)--(-1.7,0);
+  \draw[ink,thick,decorate,decoration={coil,aspect=.45,segment length=6pt,amplitude=4pt}]
+    (1.7,0)--(4.65,0);
+  \node[above] at (-3.2,.25) {$k$};
+  \node[above] at (3.2,.25) {$k$};
+  \coordinate (B) at ({1.7*sin(60)},{-1.7*cos(60)});
+  \draw[ink] (0,0)--(B) node[midway,above,sloped] {$a$};
+  \fill[xblue] (0,0) circle (.055);
+  \fill[amber] (B) circle (.12) node[below right=2pt] {$m$};
+  \node[xblue] at (-.9,1.02) {$M$};
+  \draw[->,amber,thick] (0,-.67) arc(-90:-30:.67);
+  \node[amber] at (.47,-.88) {$\theta$};
+  \draw[->,ink,thick] (3.15,-.65)--(3.15,-1.55)
+    node[below] {$g$};
+  \node[xblue,below] at (0,-2.05) {$X=0$};
+\end{tikzpicture}}
+\newcommand{\coordinates}{%
+\begin{tikzpicture}[>=Latex,scale=.84,every node/.style={font=\fontsize{12}{14}\selectfont}]
+  \draw[->,muted] (-1.65,0)--(3.6,0) node[right] {$x$};
+  \draw[->,muted] (0,-2.0)--(0,2.7) node[above] {$y$};
+  \draw[xblue,very thick] (.8,0) circle (1.5);
+  \draw[dashed,muted] (.8,0)--(.8,-1.65);
+  \draw[<->,xblue,thick] (0,2.0)--(.8,2.0) node[midway,above=3pt] {$X$};
+  \coordinate (B) at ({.8+1.5*sin(48)},{-1.5*cos(48)});
+  \draw[ink] (.8,0)--(B) node[midway,above,sloped] {$a$};
+  \fill[amber] (B) circle (.09) node[below right] {$m$};
+  \fill[xblue] (.8,0) circle (.055) node[above right] {$C$};
+  \draw[->,amber,thick] (.8,-.65) arc(-90:-42:.65);
+  \node[amber] at (1.16,-.89) {$\theta$};
+
+
+\end{tikzpicture}}
+
+\newcommand{\Repo}{https://github.com/ozsp12/lectures_advmech/tree/main/cap_04_lagrangiana/aula_01_anel}
+\hypersetup{pdftitle={Uma Partícula em um Anel Preso a Molas},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,urlcolor=teal}
+\begin{document}
+\begin{frame}[plain]
+\centering
+{\fontsize{23}{26}\selectfont\bfseries
+ Uma Partícula em um Anel Preso a Molas\par}
+\vspace{4mm}
+\resizebox{.76\linewidth}{!}{\systemdiagram}\par
+\vspace{3mm}
+Osvaldo L. Santos-Pereira, PhD
+\end{frame}
+
+\begin{frame}{O problema físico}
+\begin{columns}[c,onlytextwidth]
+\column{.60\textwidth}
+\centering\resizebox{\linewidth}{!}{\systemdiagram}
+\column{.37\textwidth}
+O anel de massa $M$ e raio $a$ translada horizontalmente sem girar. A partícula de massa $m$ desliza sem atrito.
+
+Cada mola tem constante elástica $k$ e está relaxada em $X=0$.
+\end{columns}
+\vfill
+\heading{Na soltura}
+A partícula parte do repouso em $\theta_0=60^\circ$. Em que sentido o anel acelera?
+\end{frame}
+
+\begin{frame}{Coordenadas e velocidades}
+\begin{columns}[c,onlytextwidth]
+\column{.38\textwidth}
+\centering\resizebox{.94\linewidth}{!}{\coordinates}
+\column{.59\textwidth}
+$X$ é o deslocamento horizontal do centro, e $\theta$ é o ângulo medido a partir da vertical descendente.
+\begin{equation}\label{eq:1}
+x=X+a\sin\theta,\qquad y=-a\cos\theta .
+\end{equation}
+Derivando em relação ao tempo:
+\begin{equation}\label{eq:2}
+\dot x=\dot X+a\dot\theta\cos\theta,\quad
+\dot y=a\dot\theta\sin\theta .
+\end{equation}
+\end{columns}
+\vfill
+Elevando ao quadrado e somando as duas componentes da velocidade,
+\begin{equation}\label{eq:3}
+v^2=\dot X^2+\focus{2a\cos\theta\,\dot X\dot\theta}+a^2\dot\theta^2.
+\end{equation}
+O termo misto expressa o acoplamento cinemático.
+\end{frame}
+
+\begin{frame}{A lagrangiana}
+\tight
+A energia cinética é $T=\frac12 M\dot X^2+\frac12 mv^2$. Substituindo o quadrado da velocidade,
+\begin{equation}\label{eq:4}
+T=\frac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta+\frac12ma^2\dot\theta^2 .
+\end{equation}
+Com o zero gravitacional no centro do anel, a energia potencial é
+\begin{equation}\label{eq:5}
+U=\tfrac12 kX^2+\tfrac12 k(-X)^2-mga\cos\theta
+=kX^2-mga\cos\theta.
+\end{equation}
+\begin{equation}\label{eq:6}
+\begin{aligned}
+L=T-U={}&\frac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta\\
+&+\frac12ma^2\dot\theta^2-kX^2+mga\cos\theta .
+\end{aligned}
+\end{equation}
+Para cada coordenada generalizada $q\in\{X,\theta\}$, defina o momento conjugado $p_q=\partial L/\partial\dot q$ (\textit{conjugate momentum}). Euler--Lagrange fornece
+\begin{equation}\label{eq:7}
+\frac{\dd p_q}{\dd t}=\frac{\partial L}{\partial q}.
+\end{equation}
+\end{frame}
+
+\begin{frame}{Equação de Euler--Lagrange para $X$}
+\tight
+Derive $L$ em relação a $\dot X$ e a $X$ independentemente:
+\begin{equation}\label{eq:8}
+p_X\equiv\frac{\partial L}{\partial\dot X}
+=(M+m)\dot X+ma\cos\theta\,\dot\theta,
+\qquad
+\frac{\partial L}{\partial X}=-2kX.
+\end{equation}
+A derivada temporal atua sobre $\cos\theta$ e $\dot\theta$. Como $\frac{\dd}{\dd t}\cos\theta=-\sin\theta\,\dot\theta$, a regra do produto fornece
+\begin{equation}\label{eq:9}
+\frac{\dd p_X}{\dd t}=(M+m)\ddot X
++ma\cos\theta\,\ddot\theta-ma\sin\theta\,\dot\theta^2.
+\end{equation}
+Iguale a expressão a $\partial L/\partial X$ e passe o termo elástico para a esquerda:
+\begin{equation}\label{eq:10}
+(M+m)\ddot X+ma\cos\theta\,\ddot\theta
+-ma\sin\theta\,\dot\theta^2+2kX=0 .
+\end{equation}
+\smallnote{$p_X$ é o momento linear horizontal total. As molas exercem a força horizontal externa $-2kX$.}
+\end{frame}
+
+\begin{frame}{Equação de Euler--Lagrange para $\theta$}
+\tight
+O momento conjugado angular e a derivada em relação à coordenada são
+\begin{equation}\label{eq:11}
+\begin{aligned}
+p_\theta\equiv\frac{\partial L}{\partial\dot\theta}
+&=ma^2\dot\theta+ma\cos\theta\,\dot X,\\
+\frac{\partial L}{\partial\theta}
+&=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta.
+\end{aligned}
+\end{equation}
+Pelas regras do produto e da cadeia,
+\begin{equation}\label{eq:12}
+\frac{\dd p_\theta}{\dd t}=ma^2\ddot\theta+ma\cos\theta\,\ddot X
+-ma\sin\theta\,\dot X\dot\theta.
+\end{equation}
+Forme $\dd p_\theta/\dd t-\partial L/\partial\theta=0$. Subtrair a derivada em relação à coordenada inverte os sinais de seus dois termos:
+\begin{equation}\label{eq:13}
+ma^2\ddot\theta+ma\cos\theta\,\ddot X
+-\focus{\cancel{ma\sin\theta\,\dot X\dot\theta}}
++\focus{\cancel{ma\sin\theta\,\dot X\dot\theta}}+mga\sin\theta=0.
+\end{equation}
+Os termos opostos cancelam-se exatamente. Divida por $ma$:
+\begin{equation}\label{eq:14}
+a\ddot\theta+\ddot X\cos\theta=-g\sin\theta.
+\end{equation}
+\end{frame}
+
+\begin{frame}{Acelerações explícitas e previsão inicial}
+\tight
+Isole $\ddot\theta$ na equação angular e substitua na horizontal. O coeficiente de $\ddot X$ torna-se $M+m-m\cos^2\theta=M+m\sin^2\theta$.
+\begin{equation}\label{eq:15}
+\ddot X=\frac{-2kX+m\sin\theta(a\dot\theta^2+g\cos\theta)}
+{M+m\sin^2\theta},\qquad
+\ddot\theta=-\frac{g\sin\theta+\ddot X\cos\theta}{a}.
+\end{equation}
+Para $X_0=0$, $\theta_0=60^\circ$, $\dot X_0=\dot\theta_0=0$, adote $M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$, $k=14\,\mathrm{N/m}$ e $g=9.81\,\mathrm{m/s^2}$.
+\begin{equation}\label{eq:16}
+\begin{aligned}
+\ddot X_0&=\frac{0.9(9.81)\sin60^\circ\cos60^\circ}{2.4+0.9\sin^2 60^\circ}
+=+1.243\,\mathrm{m/s^2},\\
+\ddot\theta_0&=-\frac{9.81\sin60^\circ+1.243\cos60^\circ}{0.95}
+=-9.597\,\mathrm{rad/s^2}.
+\end{aligned}
+\end{equation}
+\end{frame}
+
+\begin{frame}{Por que o anel acelera para a direita?}
+\begin{columns}[c,onlytextwidth]
+\column{.40\textwidth}
+\centering
+\resizebox{.85\linewidth}{!}{\begin{tikzpicture}[scale=.85,>=Latex,every node/.style={font=\fontsize{12}{14}\selectfont}]
+\coordinate (C) at (0,0);
+\coordinate (B) at ({1.6*sin(60)},{-1.6*cos(60)});
+\draw[xblue,very thick] (C) circle (1.6);
+\draw[muted,dashed] (C)--(0,-1.6);
+\draw[muted,dashed] (C)--(B);
+\fill[amber] (B) circle (.10);
+\node[amber,right] at ($(B)+(.13,.16)$) {$m$};
+\draw[amber,thick,->] (0,-.55) arc(-90:-30:.55);
+\node[amber] at (.55,-.76) {$60^\circ$};
+
+ \draw[coupling,very thick,->] (B)--++(-1.01,.583) node[above left=-1pt] {$\mathbf F_{r\to b}$};
+ \draw[amber,thick,->] (B)--++(0,-1.05) node[below] {$m\mathbf g$};
+
+ \draw[teal,very thick,->] (B)--++(1.01,-.583) node[right] {$\mathbf F_{b\to r}$};
+ \draw[teal,thick,->] (-.95,-.63)--++(0,1.0) node[above] {$\mathbf R$};
+ \draw[xblue,thick,->] (-.95,-.63)--++(0,-.9) node[below] {$M\mathbf g$};
+\node[xblue] at (.42,1.12) {$M$};
+\end{tikzpicture}}
+
+\column{.57\textwidth}
+Em $60^\circ$, o anel empurra a partícula para o centro, para cima e para a esquerda. Pela terceira lei de Newton, a partícula empurra o anel para baixo e para a direita. A guia equilibra as forças verticais no anel.
+\begin{equation}\label{eq:17}
+P_x=(M+m)\dot X+ma\cos\theta\,\dot\theta .
+\end{equation}
+Na soltura, as molas não exercem força, logo $\dot P_x(0)=0$:
+\begin{equation}\label{eq:18}
+(M+m)\ddot X_0+ma\cos\theta_0\,\ddot\theta_0=0.
+\end{equation}
+Os momentos horizontais variam inicialmente a taxas iguais e opostas.
+\end{columns}
+\end{frame}
+
+\begin{frame}{Simulação da soltura}
+\centering
+\includegraphics[width=.72\linewidth]{recursos/ring_release_poster.jpg}\par
+\smallnote{O anel inverte o movimento em $t\simeq0.644\,\mathrm{s}$, $X\simeq0.248\,\mathrm{m}$.}
+\end{frame}
+
+\begin{frame}{Conservação da energia}
+Como $L$ não depende explicitamente do tempo, a energia $E=\dot Xp_X+\dot\theta p_\theta-L$ se conserva. Aqui, $E=T+U$:
+\begin{equation}\label{eq:19}
+\begin{aligned}
+E={}&\frac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
++\frac12ma^2\dot\theta^2\\
+&+kX^2-mga\cos\theta .
+\end{aligned}
+\end{equation}
+\vfill
+A integração de Runge--Kutta de quarta ordem verifica a lei de conservação durante $120\,\mathrm{s}$:
+\begin{equation}\label{eq:20}
+|\Delta E|<1.3\times10^{-9}\,\mathrm{J},
+\qquad
+|E_0|=4.19\,\mathrm{J}.
+\end{equation}
+O erro relativo é inferior a $3.2\times10^{-10}$.
+\end{frame}
+
+\begin{frame}{Pequenas oscilações e modos normais}
+\tight
+Perto de $X=\theta=0$, conserve os termos de primeira ordem: $\sin\theta\simeq\theta$, $\cos\theta\simeq1$. As equações tornam-se
+\begin{equation}\label{eq:21}
+(M+m)\ddot X+ma\ddot\theta+2kX=0,
+\qquad \ddot X+a\ddot\theta+g\theta=0.
+\end{equation}
+Sejam $X=A\cos\omega t$, $\theta=B\cos\omega t$. Cada derivada segunda multiplica a respectiva amplitude por $-\omega^2$:
+\begin{equation}\label{eq:22}
+\begin{pmatrix}2k-(M+m)\omega^2&-ma\omega^2\\
+-\omega^2&g-a\omega^2\end{pmatrix}
+\begin{pmatrix}A\\B\end{pmatrix}=0 .
+\end{equation}
+Uma solução de amplitude não nula exige determinante nulo. Expandindo-o,
+\begin{equation}\label{eq:23}
+Ma\omega^4-[(M+m)g+2ka]\omega^2+2kg=0.
+\end{equation}
+\end{frame}
+
+\begin{frame}{Frequências e amplitudes relativas}
+Resolva a equação quadrática em $\omega^2$ com os parâmetros da soltura. A segunda linha do sistema de autovalores fornece
+\begin{equation}\label{eq:24}
+(g-a\omega^2)B=\omega^2 A,
+\qquad \frac{aB}{A}=\frac{a\omega^2}{g-a\omega^2}.
+\end{equation}
+\begin{equation}\label{eq:25}
+\begin{array}{c|cc}
+ & \text{Lento} & \text{Rápido}\\ \hline
+\text{Sem acoplamento }\omega & 2.913 & 3.213\\
+\text{Com acoplamento }\omega & 2.468 & 4.447\\
+aB/A & +1.44 & -2.09
+\end{array}
+\qquad [\omega]=\mathrm{rad/s}.
+\end{equation}
+Sem o termo misto, $\omega_X=\sqrt{2k/(M+m)}$ e $\omega_\theta=\sqrt{g/a}$.
+
+O acoplamento cinético separa as frequências e combina as duas coordenadas em cada modo normal.
+\end{frame}
+
+\begin{frame}{Dois modos normais}
+\begin{columns}[T,onlytextwidth]
+\column{.49\textwidth}
+\heading{Modo lento: em fase}
+\includegraphics[width=\linewidth]{recursos/slow_mode_poster.jpg}
+\smallnote{Os deslocamentos $X$ e $a\theta$ têm o mesmo sinal.}
+\column{.49\textwidth}
+\heading{Modo rápido: em oposição de fase}
+\includegraphics[width=\linewidth]{recursos/fast_mode_poster.jpg}
+\smallnote{Os deslocamentos $X$ e $a\theta$ têm sinais opostos.}
+\end{columns}
+\vfill
+Ambas as animações utilizam as equações linearizadas e uma amplitude do anel de $0.08\,\mathrm{m}$.
+\end{frame}
+
+\begin{frame}{Casos-limite e conclusão}
+\heading{Massa infinita do anel, $M\to\infty$}
+Se o anel parte do repouso, $\ddot X\to0$ e a partícula comporta-se como um pêndulo simples:
+\begin{equation}\label{eq:26}
+\ddot\theta+\frac ga\sin\theta=0 .
+\end{equation}
+\heading{Massa desprezível da partícula, $m\to0$}
+O anel deixa de responder à partícula, mas ela continua a responder ao movimento do anel:
+\begin{equation}\label{eq:27}
+M\ddot X+2kX=0,\qquad a\ddot\theta+\ddot X\cos\theta=-g\sin\theta .
+\end{equation}
+\vfill
+\heading{Resposta à pergunta inicial}
+O anel acelera inicialmente para a direita. O mesmo acoplamento cinético que transmite movimento modifica as duas frequências normais.
+\end{frame}
+\begin{frame}[t]{Leituras recomendadas}
+
+H. Goldstein, C. P. Poole and J. L. Safko (2002).
+\textit{Classical Mechanics}, 3ª ed., Addison-Wesley.\par
+\medskip
+D. Tong (2004). \href{https://davidtong.org/teaching/classical-dynamics/}
+{\textit{Classical Dynamics}}, Universidade de Cambridge, Cap. 2.\par
+\medskip
+D. Tong (2025). \textit{Classical Mechanics}, Cambridge UP,
+\href{https://doi.org/10.1017/9781009594530.009}{Small Oscillations}.\par
+\medskip
+UC San Diego (2007). \href{https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf}
+{Physics 110A, Midterm Exam \#2}, Problema 1.\par
+\medskip
+\href{\Repo}{Notas de aula, verificações em Python e simulador.}
+\end{frame}
+\end{document}

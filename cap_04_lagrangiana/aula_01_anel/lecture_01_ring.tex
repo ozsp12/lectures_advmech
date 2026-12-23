@@ -1,0 +1,309 @@
+\documentclass[11pt,a4paper]{article}
+\newcommand{\LectureNumber}{01}
+\newcommand{\ShortTitle}{Partícula em um anel móvel}
+\newcommand{\LectureTitle}{Uma Partícula em um Anel Preso a Molas}
+\newcommand{\LectureTopic}{Oscilações acopladas}
+% Shared style for the General Mechanics lecture notes. Use pdfLaTeX and BibTeX.
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
+\usepackage{tikz}
+\usetikzlibrary{decorations.pathmorphing,arrows.meta}
+\usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr,xcolor,caption}
+\usepackage[a4paper,left=22mm,right=22mm,top=21mm,bottom=21mm,
+            headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
+\definecolor{ink}{HTML}{162F43}
+\definecolor{teal}{HTML}{086579}
+\definecolor{linkblue}{HTML}{105C97}
+\usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
+\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={pt-BR}}
+\pagestyle{fancy}
+\fancyhf{}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}MECÂNICA GERAL}
+\fancyhead[R]{\small\sffamily\color{teal}Aula \LectureNumber\enspace\textbar\enspace\ShortTitle}
+\fancyfoot[C]{\sffamily\small\color{ink}\thepage}
+\renewcommand{\headrulewidth}{0.4pt}
+\renewcommand{\footrulewidth}{0.35pt}
+\captionsetup{hypcap=false,font=small,labelfont={sf,bf,color=teal},labelsep=period,
+             justification=justified,singlelinecheck=false,skip=5pt}
+\setlength{\emergencystretch}{1.8em}
+\setlength{\parindent}{1.25em}
+\setlength{\parskip}{2pt}
+\linespread{1.045}
+\raggedbottom
+\newcommand{\dd}{\mathrm{d}}
+\newcommand{\be}{\begin{equation}}
+\newcommand{\ee}{\end{equation}}
+\newcommand{\fig}[4]{%
+  \par\addvspace{7pt}\noindent\begin{minipage}{\linewidth}
+  \centering\includegraphics[width=#1\linewidth]{recursos/#2.pdf}
+  \captionof{figure}{#4}\label{fig:#3}
+  \end{minipage}\par\addvspace{7pt}}
+\newcommand{\contactlines}{\par\noindent{\small\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par\noindent ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}\par}
+\newcommand{\authoridentity}{%
+\noindent{\color{ink}\bfseries\fontsize{19}{23}\selectfont Osvaldo L. Santos-Pereira, PhD\par}\vspace{4pt}
+\noindent{\small Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)}\par
+\contactlines\par\medskip}
+\newcommand{\opening}{%
+\noindent{\color{ink}\bfseries\fontsize{22}{25}\selectfont\LectureTitle\par}\vspace{5pt}}
+\newcommand{\coverpage}{\thispagestyle{empty}\begin{center}
+\vspace*{20mm}{\fontsize{29}{34}\selectfont\bfseries\LectureTitle\par}
+\vfill%
+\begin{tikzpicture}[scale=1.05, every node/.style={font=\itshape}, line cap=round, line join=round]
+\draw[gray!35,step=.5] (-6,-3) grid (6,3);
+\draw[gray,dashed] (0,-2.8)--(0,2.8);
+\draw[thick] (0.65,0) circle (2);
+\foreach \x in {-5.5,5.5}{\draw[thick] (\x,-1.5)--(\x,1.5);\foreach \y in {-1.4,-1.1,...,1.5}{\draw[thin] (\x,\y)--++(-.22,-.22);}}
+\draw[thick,decorate,decoration={coil,aspect=.35,segment length=5pt,amplitude=5pt}] (-5.5,0)--(-1.35,0);
+\draw[thick,decorate,decoration={coil,aspect=.35,segment length=5pt,amplitude=5pt}] (2.65,0)--(5.5,0);
+\draw[dashed] (.65,0)--(.65,-2.4);\draw (.65,0)--(2.382,-1);\fill (2.382,-1) circle (.11);\node[right] at (2.5,-1) {$m$};\node at (.65,1.5) {$M$};\node at (1.6,-.35) {$a$};\draw[->] (.65,-.7) arc (-90:-30:.7);\node at (1.1,-.9) {$\theta$};\draw[<->] (0,2.5)--(.65,2.5) node[midway,above] {$X$};\node at (-3.5,.45) {$k$};\node at (4,.45) {$k$};
+\end{tikzpicture}%
+\vfill
+{\large Osvaldo L. Santos-Pereira, PhD\par}\vspace*{12mm}
+\end{center}\clearpage}
+\newcommand{\lecturepage}[1]{\clearpage\section{#1}}
+\newcommand{\readinglist}{%
+  \begingroup\small\renewcommand{\refname}{Referências}
+  \bibliographystyle{unsrt}\bibliography{references}
+  \endgroup}
+\makeatletter
+\renewcommand\section{\@startsection{section}{1}{\z@}{-13pt plus -2pt minus -2pt}
+ {6pt plus 1pt}{\normalfont\Large\bfseries\color{ink}}}
+\renewcommand\subsection{\@startsection{subsection}{2}{\z@}{-10pt plus -1pt minus -1pt}
+ {4pt plus 1pt}{\normalfont\large\bfseries\color{ink}}}
+\makeatother
+\AtBeginDocument{\setlength{\abovedisplayskip}{8pt}\setlength{\belowdisplayskip}{8pt}
+\setlength{\abovedisplayshortskip}{5pt}\setlength{\belowdisplayshortskip}{5pt}}
+\begin{document}
+\coverpage
+\begingroup%
+\begingroup
+\linespread{1.035}\selectfont
+\setlength{\parskip}{2pt}
+\pdfbookmark[1]{Sobre o autor}{author}
+\authoridentity
+\section*{Sobre o autor}
+\noindent Osvaldo L. Santos-Pereira é físico e cientista de dados brasileiro. Nascido em Belém, Pará, obteve o bacharelado e o mestrado em física na Universidade Estadual de Campinas (\mbox{UNICAMP}). Em 2011, deixou o doutorado em matemática aplicada na UNICAMP para atuar no mercado financeiro. Posteriormente, retornou à pesquisa acadêmica e concluiu o doutorado em física na Universidade Federal do Rio de Janeiro (UFRJ), onde estudou relatividade geral. Possui também MBA em Big Data e Analytics pela Universidade de São Paulo.
+
+Ao longo de cerca de quinze anos no setor privado, atuou como cientista de dados, consultor e líder técnico nos setores financeiro, de saúde, educação, tecnologia e indústria. Sua atuação abrange a formulação de questões estatísticas, a construção de modelos preditivos e a liderança de equipes responsáveis por sua implementação e monitoramento.
+
+Sua pesquisa na UFRJ abrange gravitação, cosmologia e física computacional. Também estuda dados econômicos utilizando métodos da física estatística. Como professor convidado da Faculdade Sírio-Libanês e da Faculdade Israelita de Ciências da Saúde Albert Einstein, ministrou disciplinas de inteligência artificial, ciência de dados, bioestatística e métodos quantitativos em saúde.
+
+Esta série de aulas situa-se na interseção entre a mecânica analítica e a computação científica. Seu formato conecta as deduções matemáticas aos experimentos numéricos: as equações de movimento são obtidas a partir de princípios físicos e suas consequências são examinadas por meio de trajetórias explícitas e leis de conservação. Os materiais destinam-se ao estudo independente e a cálculos reprodutíveis.
+
+Os perfis de pesquisa listados a seguir oferecem caminhos complementares para a produção acadêmica do autor. Os índices de publicações organizam artigos e preprints, enquanto o site acadêmico e o repositório de código dão acesso a materiais escritos e computacionais. Os canais de ensino e pesquisa apresentam conteúdos de aula, e as plataformas de ensaios reúnem discussões e reflexões mais extensas.
+
+\medskip\subsection*{Pesquisa e publicações}
+\noindent\renewcommand{\arraystretch}{1.24}%
+\begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+Site acadêmico & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
+Curriculum Lattes & \href{http://lattes.cnpq.br/6730251976463283}{6730251976463283}\\
+Publicações & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad
+\href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{ResearchGate}\quad
+\href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{SSRN}\\
+Código & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
+\end{tabular*}
+\medskip\subsection*{Aulas, ensaios e redes sociais}
+\noindent\begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
+YouTube & \href{https://www.youtube.com/@ozlsp12}{Ensino (@ozlsp12)}\quad
+\href{https://www.youtube.com/@olsp1982}{Pesquisa (@olsp1982)}\\
+Ensaios & \href{https://olsp1982.substack.com/}{Substack}\quad
+\href{https://medium.com/@ozsp12}{Medium}\\
+Redes sociais & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad\href{https://x.com/ozsp12}{X (@ozsp12)}\\
+\end{tabular*}
+\par\endgroup%
+\endgroup
+\clearpage\opening
+\section*{Prefácio}
+Estas notas acompanham uma breve simulação de uma partícula que desliza sobre um anel. Antes de iniciar a animação, tente prever o movimento inicial do anel. O cálculo que responde a essa questão também explica por que o sistema possui duas frequências naturais. A dedução pressupõe familiaridade com as leis de Newton, diferenciação e álgebra matricial elementar.
+
+\section{Introdução}
+Imagine manter uma partícula sobre o arco inferior direito de um anel vertical, a sessenta graus do ponto mais baixo. O anel pode deslizar horizontalmente e está ligado às paredes por duas molas idênticas. Posicione o anel de modo que ambas as molas estejam relaxadas. Solte então a partícula e o anel simultaneamente. A partícula começa a descer. Em qual direção o anel se move?
+
+\fig{.88}{ring}{geometry}{O centro $C$ está à direita de sua posição de equilíbrio. A linha tracejada fixa indica $X=0$. A segunda linha vertical passa por $C$ e acompanha o anel.}
+
+A Figura~\ref{fig:geometry} apresenta a geometria do primeiro problema da prova de mecânica da Universidade da Califórnia em San Diego~\cite{ucsd2007}. O anel rígido tem massa $M$ e raio $a$. Sua orientação e a altura de seu centro são fixas. Uma partícula de massa $m$ desliza sem atrito ao longo da circunferência. Cada mola tem constante elástica $k$.
+
+A partícula pode exercer uma força horizontal sobre o anel mesmo quando as molas não exercem força. No instante da soltura, a derivada temporal do momento linear horizontal total é nula. Ainda assim, a partícula e o anel podem adquirir acelerações horizontais opostas. Para determinar o sentido de cada aceleração, precisamos distinguir o movimento da partícula em relação ao anel daquele observado no laboratório.
+
+Uma simplificação importante é impedir a rotação e a translação vertical do anel. Seu movimento é descrito por um único deslocamento horizontal, enquanto a partícula requer uma coordenada angular. Portanto, duas posições iniciais e duas velocidades iniciais independentes especificam o estado do sistema. O vínculo geométrico deixa de constituir uma equação dinâmica adicional quando o ângulo é adotado como coordenada.
+
+As molas atuam sobre o anel, não diretamente sobre a partícula. Entretanto, seu efeito alcança a partícula por meio do vínculo móvel. Convém comparar duas situações-limite: quando o anel permanece fixo, a partícula comporta-se como um pêndulo simples; quando o anel pode transladar, responde à partícula por meio da troca de momento linear horizontal.
+
+\lecturepage{Revisão da literatura e escolha de coordenadas}
+Goldstein, Poole e Safko~\cite[Caps.~1--2]{goldstein2002} desenvolvem o uso de coordenadas generalizadas para eliminar as forças de vínculos ideais. O anel ilustra a vantagem desse procedimento. Uma descrição cartesiana da partícula exige um vínculo circular móvel. Medir seu ângulo a partir do centro móvel incorpora o vínculo às próprias coordenadas.
+
+O tratamento do formalismo lagrangiano de Tong~\cite[Cap.~2]{tongnotes} explica como a escolha das coordenadas pode acoplar velocidades na energia cinética. Sua discussão das pequenas oscilações~\cite{tong2025} relaciona as partes quadráticas das energias cinética e potencial a um problema generalizado de autovalores. Neste caso, as duas molas contribuem apenas para a força restauradora horizontal. O acoplamento entre os movimentos horizontal e angular decorre da energia cinética.
+
+\subsection*{Posição e velocidade no laboratório}
+Adote $x$ positivo para a direita e $y$ positivo para cima, com a origem na posição de equilíbrio de $C$. Seja $X$ a coordenada horizontal de $C$. Meça $\theta$ a partir da vertical descendente, crescendo para a direita a partir do ponto inferior. As coordenadas da partícula são
+\be
+ x=X+a\sin\theta,\qquad y=-a\cos\theta .
+ \label{eq:position}
+\ee
+A equação~\eqref{eq:position} satisfaz identicamente $(x-X)^2+y^2=a^2$. A diferenciação fornece as duas componentes da velocidade no laboratório,
+\be
+ \dot x=\dot X+a\dot\theta\cos\theta,\qquad
+ \dot y=a\dot\theta\sin\theta .
+ \label{eq:velocity}
+\ee
+A Figura~\ref{fig:vectors} mostra a soma vetorial da Eq.~\eqref{eq:velocity}. O termo cruzado no quadrado do módulo da velocidade é duas vezes o produto escalar das duas contribuições.
+\fig{.78}{ring_vectors}{vectors}{À esquerda, a direção radial para fora e a tangente no sentido crescente de $\theta$. À direita, a soma da velocidade do centro com a velocidade tangencial relativa fornece a velocidade da partícula $\mathbf v_m$.}
+
+\noindent Elevando ao quadrado e somando as componentes da Eq.~\eqref{eq:velocity}, obtemos
+\be
+ v_m^2=\dot X^2+2a\cos\theta\,\dot X\dot\theta+a^2\dot\theta^2 .
+ \label{eq:speed}
+\ee
+Para velocidades de módulos fixos, o termo cruzado da Eq.~\eqref{eq:speed} tem módulo máximo no ponto inferior. Ele se anula quando a partícula está à altura do centro, pois a tangente é então vertical.
+
+Essa distinção também é essencial para interpretar a animação. O deslocamento ao longo da circunferência é relativo ao centro, enquanto o deslocamento horizontal visto por um observador em repouso inclui a translação do anel inteiro. No ponto inferior, por exemplo, ambas as contribuições à velocidade são horizontais. Quando têm sinais opostos e módulos iguais, a partícula pode estar momentaneamente em repouso no laboratório mesmo deslizando em relação ao anel.
+
+O coeficiente do termo misto da Eq.~\eqref{eq:speed} depende da configuração, não de uma propriedade material das molas. Isso antecipa a presença de uma inércia dependente da configuração nas equações de movimento. Omitir esse termo desacoplaria incorretamente os movimentos.
+
+\lecturepage{Dedução das equações de movimento}
+O anel translada com velocidade de módulo $|\dot X|$. Somando sua energia cinética à da partícula, dada pela Eq.~\eqref{eq:speed}, resulta
+\be
+ T=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
+                   +\tfrac12ma^2\dot\theta^2 .
+ \label{eq:kinetic}
+\ee
+Na Eq.~\eqref{eq:kinetic}, o primeiro e o último termos descrevem a translação e o movimento relativo; o termo intermediário representa seu acoplamento.
+
+As deformações das molas são $X$ e $-X$. Escolhendo o zero da energia gravitacional na altura de $C$, a energia potencial é
+\be
+ U=\tfrac12 kX^2+\tfrac12 k(-X)^2+mgy=kX^2-mga\cos\theta .
+ \label{eq:potential}
+\ee
+As energias armazenadas se somam, embora uma mola esteja comprimida e a outra distendida. A constante elástica equivalente é $2k$.
+
+Subtraindo a Eq.~\eqref{eq:potential} da Eq.~\eqref{eq:kinetic}, obtemos a lagrangiana
+\be
+ L=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta+
+       \tfrac12ma^2\dot\theta^2-kX^2+mga\cos\theta .
+ \label{eq:lagrangian}
+\ee
+Para cada coordenada $q$, a equação de Euler--Lagrange é $\dot p_q=\partial L/\partial q$, com o momento conjugado $p_q=\partial L/\partial\dot q$. As derivadas da Eq.~\eqref{eq:lagrangian} em relação a $\dot X$ e $X$ fornecem
+\be
+ p_X=(M+m)\dot X+ma\cos\theta\,\dot\theta,\qquad
+ \frac{\partial L}{\partial X}=-2kX .
+ \label{eq:px}
+\ee
+Na Eq.~\eqref{eq:px}, $p_X=M\dot X+m\dot x$ é o momento linear horizontal total. Aplicando a regra do produto a $\cos\theta\,\dot\theta$, obtemos sua equação de balanço,
+\be
+ (M+m)\ddot X+ma\cos\theta\,\ddot\theta-ma\sin\theta\,\dot\theta^2=-2kX .
+ \label{eq:horizontal}
+\ee
+A Eq.~\eqref{eq:horizontal} explicita o balanço da força externa. O termo proporcional a $\dot\theta^2$ decorre da mudança da direção da velocidade da partícula e está presente mesmo se sua velocidade angular for momentaneamente constante.
+
+As derivadas angulares da Eq.~\eqref{eq:lagrangian} são
+\begin{align}
+ p_\theta&=ma^2\dot\theta+ma\cos\theta\,\dot X,\label{eq:ptheta}\\
+ \frac{\partial L}{\partial\theta}
+ &=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta .\label{eq:angleforce}
+\end{align}
+A diferenciação da Eq.~\eqref{eq:ptheta} produz o termo misto presente no membro direito da Eq.~\eqref{eq:angleforce}. Ele se cancela na equação angular, restando, após a divisão por $ma$,
+\be
+ a\ddot\theta+\ddot X\cos\theta=-g\sin\theta .
+ \label{eq:angular}
+\ee
+\subsection*{Verificação pela segunda lei de Newton}
+O vetor tangente unitário da Figura~\ref{fig:vectors} é $\mathbf e_\theta=(\cos\theta,\sin\theta)$. Escrevendo $\mathbf e_r=(\sin\theta,-\cos\theta)$, obtemos, por diferenciação da Eq.~\eqref{eq:velocity},
+\be
+ \ddot{\mathbf r}=\ddot X\,\mathbf e_x+a\ddot\theta\,\mathbf e_\theta
+                 -a\dot\theta^2\mathbf e_r .
+ \label{eq:vectoracc}
+\ee
+A projeção da Eq.~\eqref{eq:vectoracc} sobre $\mathbf e_\theta$ elimina a aceleração radial e a reação normal. A gravidade contribui com $-g\sin\theta$ por unidade de massa, reproduzindo a Eq.~\eqref{eq:angular}. Em conjunto com a Eq.~\eqref{eq:horizontal}, isso determina ambas as acelerações.
+
+A reação normal não realiza trabalho virtual líquido sobre o sistema ideal, embora possa transferir energia entre a partícula e o anel.
+
+\lecturepage{Pequenas oscilações e modos normais}
+Nas proximidades do equilíbrio inferior, expandimos as Eqs.~\eqref{eq:horizontal} e \eqref{eq:angular} até primeira ordem nos deslocamentos e velocidades. O fator $\sin\theta\,\dot\theta^2$ é de terceira ordem. Substituindo $\cos\theta$ pela unidade nos termos de aceleração, obtemos
+\begin{align}
+ (M+m)\ddot X+ma\ddot\theta+2kX&=0,\label{eq:linearX}\\
+ \ddot X+a\ddot\theta+g\theta&=0.\label{eq:linearTheta}
+\end{align}
+Um modo normal tem dependência temporal comum a ambas as coordenadas. Substitua $(X,\theta)=(A,B)\cos(\omega t)$ nas Eqs.~\eqref{eq:linearX} e \eqref{eq:linearTheta}. As amplitudes satisfazem então
+\be
+ \begin{pmatrix} 2k-(M+m)\omega^2 & -ma\omega^2\\
+                 -\omega^2 & g-a\omega^2\end{pmatrix}
+ \begin{pmatrix}A\\B\end{pmatrix}=0 .
+ \label{eq:matrix}
+\ee
+As duas linhas da Eq.~\eqref{eq:matrix} devem ser satisfeitas para a mesma frequência. Resolver apenas uma delas não determinaria corretamente a frequência e a amplitude relativa. O determinante impõe a compatibilidade entre os dois mecanismos restauradores.
+
+Uma solução não nula da Eq.~\eqref{eq:matrix} exige que o determinante seja nulo. Definindo $s=\omega^2$ e $D=(M+m)g+2ka$, sua expansão fornece
+\be
+ P(s)=Ma s^2-Ds+2kg=0 .
+ \label{eq:polynomial}
+\ee
+As raízes da Eq.~\eqref{eq:polynomial} e a segunda linha da Eq.~\eqref{eq:matrix} fornecem
+\be
+ \omega_\pm^2=\frac{D\pm\sqrt{D^2-8Makg}}{2Ma},\qquad
+ \frac{B_\pm}{A_\pm}=\frac{\omega_\pm^2}{g-a\omega_\pm^2}.
+ \label{eq:modes}
+\ee
+Para parâmetros positivos, $P(0)>0$, $P(g/a)=-mg^2/a<0$ e $P(s)$ tende a infinito positivo à medida que $s$ cresce. Assim, os quadrados das frequências situam-se em lados opostos de $g/a$. A Eq.~\eqref{eq:modes} prevê sinais opostos para as duas razões de amplitudes.
+
+\fig{.94}{ring_modes}{modes}{Os dois modos lineares para os parâmetros da Seção~\ref{sec:experiment}. A curva contínua representa $X$ e a tracejada representa $a\theta$. Cada painel abrange um período do respectivo modo.}
+
+\noindent A Figura~\ref{fig:modes} compara grandezas com dimensões de comprimento. No modo lento, o deslocamento do anel e o da partícula em relação ao centro atingem máximos positivos simultaneamente. No modo rápido, seus extremos têm sinais opostos. Uma soltura genérica excita ambos os modos.
+
+Um modo normal puro exige que os vetores de deslocamento e velocidade iniciais estejam na respectiva direção própria. Uma soltura que desloca apenas uma coordenada geralmente excita ambos os modos.
+
+\lecturepage{Dois experimentos de soltura}\label{sec:experiment}
+Para calcular o movimento completo, elimine $a\ddot\theta$ da Eq.~\eqref{eq:horizontal} utilizando a Eq.~\eqref{eq:angular}. O coeficiente de $\ddot X$ torna-se $M+m-m\cos^2\theta=M+m\sin^2\theta$, positivo para $M>0$. As equações de evolução resultantes são
+\begin{align}
+ \ddot X&=\frac{-2kX+m\sin\theta\,(a\dot\theta^2+g\cos\theta)}
+                       {M+m\sin^2\theta},\label{eq:ax}\\
+ \ddot\theta&=-\frac{g\sin\theta+\ddot X\cos\theta}{a}.\label{eq:alpha}
+\end{align}
+As Eqs.~\eqref{eq:ax} e \eqref{eq:alpha} têm uma ordem computacional conveniente: calcula-se a aceleração horizontal a partir do estado instantâneo e substitui-se seu valor na aceleração angular. Não é necessário iterar entre as duas equações. A positividade do denominador impede uma singularidade para qualquer ângulo da partícula.
+
+Nos dois experimentos, adote $M=2.40\,\mathrm{kg}$, $m=0.90\,\mathrm{kg}$, $a=0.95\,\mathrm m$, $k=14\,\mathrm{N/m}$ por mola e $g=9.81\,\mathrm{m/s^2}$. Ambas as velocidades são inicialmente nulas. A Tabela~\ref{tab:release} avalia as Eqs.~\eqref{eq:ax} e \eqref{eq:alpha} no instante da soltura.
+
+\begin{center}
+\begin{minipage}{.94\linewidth}
+\captionof{table}{Condições iniciais e acelerações previstas.}\label{tab:release}
+\smallskip\small\centering
+\begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
+\toprule
+Soltura & $X_0$ (m) & $\theta_0$ & $\ddot X_0$ (m/s$^2$) & $\ddot\theta_0$ (rad/s$^2$)\\
+\midrule
+Partícula deslocada & $0$ & $60^\circ$ & $+1.243$ & $-9.597$\\
+Anel deslocado & $0.45$ & $0^\circ$ & $-5.250$ & $+5.526$\\
+\bottomrule
+\end{tabular*}
+\end{minipage}
+\end{center}
+A primeira linha responde à questão inicial. O anel acelera para a direita enquanto a partícula desliza para baixo e para a esquerda. Na segunda soltura, $\ddot x_0=\ddot X_0+a\ddot\theta_0=0$. O anel começa a mover-se sob uma partícula cuja aceleração horizontal é inicialmente nula.
+
+\fig{.92}{ring_runs}{runs}{Soluções numéricas das equações não lineares. O estilo da linha identifica o experimento da Tabela~\ref{tab:release}. O ângulo é integrado em radianos e representado em graus.}
+
+\noindent Para reproduzir a Figura~\ref{fig:runs}, abra \texttt{aula\_01\_anel\_com\_molas.html} e selecione um dos experimentos na ordem indicada. Pressione a seta direita uma vez a partir do repouso. Em $t=1\,\mathrm s$, a primeira execução fornece $\theta\simeq-41.7^\circ$, enquanto a segunda fornece $\theta\simeq-9.9^\circ$.
+
+Na Figura~\ref{fig:runs}, um ponto de inversão é um extremo local, não necessariamente uma passagem por zero. Compare os instantes dos extremos das duas coordenadas para observar o acoplamento.
+
+\lecturepage{Discussão técnica}
+\subsection*{Energia e precisão numérica}
+A lagrangiana da Eq.~\eqref{eq:lagrangian} não depende explicitamente do tempo. Pela regra da cadeia e pelas equações de movimento, a energia satisfaz
+\be
+ \frac{\dd}{\dd t}\left(\sum_{q=X,\theta}p_q\dot q-L\right)
+ =\sum_{q=X,\theta}\left(\dot p_q-\frac{\partial L}{\partial q}\right)\dot q
+       -\frac{\partial L}{\partial t}=0 .
+ \label{eq:energy}
+\ee
+As Eqs.~\eqref{eq:px} e \eqref{eq:ptheta} fornecem $p_X\dot X+p_\theta\dot\theta=2T$. O invariante da Eq.~\eqref{eq:energy} é, portanto, $E=T+U$, com $T$ e $U$ dados pelas Eqs.~\eqref{eq:kinetic} e \eqref{eq:potential}. A simulação utiliza a integração clássica de Runge--Kutta de quarta ordem~\cite[Cap.~II]{hairer1993}, com passo temporal de $1/480\,\mathrm s$. Nos dois experimentos, o valor máximo amostrado de $|E(t)-E(0)|$ durante $120\,\mathrm s$ ficou abaixo de $1.3\times10^{-9}\,\mathrm J$, com frequência de amostragem de $60\,\mathrm{Hz}$.
+
+\subsection*{Quando a aproximação linear perde fase?}
+Para uma partícula solta a partir do ângulo $\theta_0$, com $X_0=0$, defina $r_\pm=B_\pm/A_\pm$ na Eq.~\eqref{eq:modes}. As condições iniciais exigem $A_++A_-=0$ e $r_+A_++r_-A_-=\theta_0$. Resolvendo, obtemos
+\be
+ \theta_{\rm lin}(t)=\theta_0
+ \frac{r_-\cos(\omega_-t)-r_+\cos(\omega_+t)}{r_--r_+}.
+ \label{eq:linearSolution}
+\ee
+A Figura~\ref{fig:error} compara a Eq.~\eqref{eq:linearSolution} com a solução completa. Ao longo de doze segundos, a discrepância angular máxima amostrada aumenta de $0.165^\circ$ para $83.69^\circ$ quando o ângulo de soltura aumenta dez vezes. A grande discrepância inclui o erro de fase acumulado.
+\fig{.80}{ring_error}{error}{Discrepância angular dividida pelo ângulo de soltura. A execução de $6^\circ$ é um cálculo adicional com o mesmo anel e as mesmas molas.}
+\readinglist
+\end{document}
