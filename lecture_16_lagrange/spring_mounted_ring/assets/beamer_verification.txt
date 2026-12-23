@@ -1,0 +1,10 @@
+Release: Xddot=1.243274519 m/s², thetaddot=-9.597206811 rad/s²
+Frequencies: [2.4684114 4.446605 ]
+Without mixed term: [2.91287633 3.21345854]
+Bead horizontal acceleration: -3.315398717 m/s²
+Inward contact magnitude: 3.445463415 N; reaction horizontal component: 2.983858845 N
+Ratios: [ 1.43932891 -2.09319684]
+First turning point: 0.643930177770623 0.24814665357467153
+E0=-4.193775000 J
+Independent RK4, dt=0.0005: max |ΔE|=1.51256784875e-12 J
+Relative energy error: 3.60669766201e-13

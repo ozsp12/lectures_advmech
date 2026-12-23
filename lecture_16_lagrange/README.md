@@ -16,14 +16,14 @@ For release from rest at $x=A$, the solution is $x(t)=A\cos(\sqrt{k/m}\,t)$. Sta
 
 *Further exercise.* Derive the oscillator equation from the action. Test its second variation with a half-sine perturbation vanishing at both endpoints as the time interval crosses half a period.
 
-## Complete lecture notes and simulations
+## Notas de aula e simulações
 
-The following two extended studies complement the introductory example above. Each directory contains a compiled lecture note, one complete LaTeX source (including its cover and author page), a BibTeX bibliography, a standalone interactive 3D HTML simulation and a Python verification script. A single assets directory per study holds the vector figures and numerical evidence. Each study also includes a revised English Beamer presentation without progressive overlays (15 static slides for the ring and 13 for the helical potential), a complete source archive, and separate Full HD MP4 simulations for narrated video lectures.
+Os dois estudos abaixo complementam o exemplo introdutório. Cada pasta contém uma nota de aula em português, uma apresentação Beamer estática com equações numeradas, os respectivos arquivos LaTeX, a bibliografia BibTeX, uma simulação interativa em HTML, vídeos e verificações numéricas em Python. As figuras e os dados necessários à reprodução estão reunidos em `assets/`, sem arquivos compactados redundantes.
 
-| Study | Content | Revised Beamer slides |
-|---|---|---|
-| [A Bead on a Spring-Mounted Ring](spring_mounted_ring/) | Moving constraints, coupled Euler–Lagrange equations, small oscillations, normal modes and numerical energy conservation. | [PDF](spring_mounted_ring/Ring_Beamer_v4.pdf) |
-| [Motion in a Helical Potential](helical_potential/) | Cylindrical coordinates, screw symmetry, Noether's theorem, cyclic coordinates, exact and perturbed orbits, and conserved energy and momentum. | [PDF](helical_potential/Helix_Beamer_v3.pdf) |
+| Estudo | Conteúdo | Nota de aula | Beamer |
+|---|---|---|---|
+| [Uma partícula em um anel preso a molas](spring_mounted_ring/) | Vínculo móvel, equações de Euler–Lagrange acopladas, pequenas oscilações, modos normais e conservação de energia. | [PDF](spring_mounted_ring/lecture_01_ring.pdf) | [PDF](spring_mounted_ring/Ring_Beamer.pdf) |
+| [Movimento em um potencial helicoidal](helical_potential/) | Coordenadas cilíndricas, simetria helicoidal, teorema de Noether, coordenadas cíclicas e órbitas exatas e perturbadas. | [PDF](helical_potential/lecture_02_helix.pdf) | [PDF](helical_potential/Helix_Beamer.pdf) |
 
 Hand, Finch (1998). *Analytical Mechanics*. [`Hand1998`](../references/#hand1998).
 

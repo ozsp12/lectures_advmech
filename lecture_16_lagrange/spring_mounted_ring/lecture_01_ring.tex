@@ -1,24 +1,26 @@
 \documentclass[11pt,a4paper]{article}
 \newcommand{\LectureNumber}{01}
-\newcommand{\ShortTitle}{A bead on a moving ring}
-\newcommand{\LectureTitle}{A Bead on a Spring-Mounted Ring}
-\newcommand{\LectureTopic}{Coupled oscillations}
+\newcommand{\ShortTitle}{Partícula em um anel móvel}
+\newcommand{\LectureTitle}{Uma Partícula em um Anel Preso a Molas}
+\newcommand{\LectureTopic}{Oscilações acopladas}
 % Shared style for the General Mechanics lecture notes. Use pdfLaTeX and BibTeX.
 \usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathmorphing,arrows.meta}
 \usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr,xcolor,caption}
-\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,
+\usepackage[a4paper,left=22mm,right=22mm,top=21mm,bottom=21mm,
             headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
 \definecolor{ink}{HTML}{162F43}
 \definecolor{teal}{HTML}{086579}
 \definecolor{linkblue}{HTML}{105C97}
 \usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
-\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={en}}
+\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={pt-BR}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL MECHANICS}
-\fancyhead[R]{\small\sffamily\color{teal}Lecture \LectureNumber\enspace\textbar\enspace\ShortTitle}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}MECÂNICA GERAL}
+\fancyhead[R]{\small\sffamily\color{teal}Aula \LectureNumber\enspace\textbar\enspace\ShortTitle}
 \fancyfoot[C]{\sffamily\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.35pt}
@@ -27,7 +29,7 @@
 \setlength{\emergencystretch}{1.8em}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
-\linespread{1.075}
+\linespread{1.045}
 \raggedbottom
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\be}{\begin{equation}}
@@ -40,7 +42,7 @@
 \newcommand{\contactlines}{\par\noindent{\small\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par\noindent ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}\par}
 \newcommand{\authoridentity}{%
 \noindent{\color{ink}\bfseries\fontsize{19}{23}\selectfont Osvaldo L. Santos-Pereira, PhD\par}\vspace{4pt}
-\noindent{\small Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)}\par
+\noindent{\small Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)}\par
 \contactlines\par\medskip}
 \newcommand{\opening}{%
 \noindent{\color{ink}\bfseries\fontsize{22}{25}\selectfont\LectureTitle\par}\vspace{5pt}}
@@ -61,7 +63,7 @@
 \end{center}\clearpage}
 \newcommand{\lecturepage}[1]{\clearpage\section{#1}}
 \newcommand{\readinglist}{%
-  \begingroup\small\renewcommand{\refname}{References}
+  \begingroup\small\renewcommand{\refname}{Referências}
   \bibliographystyle{unsrt}\bibliography{references}
   \endgroup}
 \makeatletter
@@ -76,232 +78,232 @@
 \coverpage
 \begingroup%
 \begingroup
-\linespread{1.11}\selectfont
-\setlength{\parskip}{3pt}
-\pdfbookmark[1]{About the Author}{author}
+\linespread{1.035}\selectfont
+\setlength{\parskip}{2pt}
+\pdfbookmark[1]{Sobre o autor}{author}
 \authoridentity
-\section*{About the Author}
-\noindent Osvaldo L. Santos-Pereira is a Brazilian physicist and data scientist. Born in Belém, Pará, he earned his bachelor's and master's degrees in physics at the University of Campinas (\mbox{UNICAMP}). In 2011, he left a doctoral programme in applied mathematics at UNICAMP to work in finance. He later returned to academic research and completed a PhD in physics at the Federal University of Rio de Janeiro (UFRJ), where he studied general relativity. He also holds an MBA in Big Data and Analytics from the University of São Paulo.
+\section*{Sobre o autor}
+\noindent Osvaldo L. Santos-Pereira é físico e cientista de dados brasileiro. Nascido em Belém, Pará, obteve o bacharelado e o mestrado em física na Universidade Estadual de Campinas (\mbox{UNICAMP}). Em 2011, deixou o doutorado em matemática aplicada na UNICAMP para atuar no mercado financeiro. Posteriormente, retornou à pesquisa acadêmica e concluiu o doutorado em física na Universidade Federal do Rio de Janeiro (UFRJ), onde estudou relatividade geral. Possui também MBA em Big Data e Analytics pela Universidade de São Paulo.
 
-Over some fifteen years in the private sector, he has worked as a data scientist, consultant and technical lead in finance, healthcare, education, technology and industry. His work has taken him from formulating statistical questions and building predictive models to leading teams responsible for deploying and monitoring those models in practice.
+Ao longo de cerca de quinze anos no setor privado, atuou como cientista de dados, consultor e líder técnico nos setores financeiro, de saúde, educação, tecnologia e indústria. Sua atuação abrange a formulação de questões estatísticas, a construção de modelos preditivos e a liderança de equipes responsáveis por sua implementação e monitoramento.
 
-His research at UFRJ spans gravitation, cosmology and computational physics. He also \mbox{studies} economic data using methods from statistical physics. As a guest lecturer at Faculdade Sírio-Libanês and Faculdade Israelita de Ciências da Saúde Albert Einstein, he has taught artificial intelligence, data science, biostatistics and quantitative methods in healthcare.
+Sua pesquisa na UFRJ abrange gravitação, cosmologia e física computacional. Também estuda dados econômicos utilizando métodos da física estatística. Como professor convidado da Faculdade Sírio-Libanês e da Faculdade Israelita de Ciências da Saúde Albert Einstein, ministrou disciplinas de inteligência artificial, ciência de dados, bioestatística e métodos quantitativos em saúde.
 
-The present lecture series is situated at the intersection of analytical mechanics and scientific computation. Its format connects mathematical derivations with numerical experiments: the governing equations are obtained from physical principles, and their consequences are then examined through explicit trajectories and conservation laws. The materials are intended for independent study and reproducible calculations.
+Esta série de aulas situa-se na interseção entre a mecânica analítica e a computação científica. Seu formato conecta as deduções matemáticas aos experimentos numéricos: as equações de movimento são obtidas a partir de princípios físicos e suas consequências são examinadas por meio de trajetórias explícitas e leis de conservação. Os materiais destinam-se ao estudo independente e a cálculos reprodutíveis.
 
-The research profiles listed below provide complementary routes to the author's academic work. The publication indexes organize manuscripts and preprints, whereas the academic website and code repository provide access to written and computational materials. The educational and research channels offer separate routes to lecture content, and the essay platforms collect longer discussions and reflections.
+Os perfis de pesquisa listados a seguir oferecem caminhos complementares para a produção acadêmica do autor. Os índices de publicações organizam artigos e preprints, enquanto o site acadêmico e o repositório de código dão acesso a materiais escritos e computacionais. Os canais de ensino e pesquisa apresentam conteúdos de aula, e as plataformas de ensaios reúnem discussões e reflexões mais extensas.
 
-\medskip\subsection*{Research and publications}
+\medskip\subsection*{Pesquisa e publicações}
 \noindent\renewcommand{\arraystretch}{1.24}%
 \begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
-Academic website & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
+Site acadêmico & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
 Curriculum Lattes & \href{http://lattes.cnpq.br/6730251976463283}{6730251976463283}\\
-Publications & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad
+Publicações & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad
 \href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{ResearchGate}\quad
 \href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{SSRN}\\
-Code & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
+Código & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
 \end{tabular*}
-\medskip\subsection*{Lectures, essays and social media}
+\medskip\subsection*{Aulas, ensaios e redes sociais}
 \noindent\begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
-YouTube & \href{https://www.youtube.com/@ozlsp12}{Education (@ozlsp12)}\quad
-\href{https://www.youtube.com/@olsp1982}{Research (@olsp1982)}\\
-Essays & \href{https://olsp1982.substack.com/}{Substack}\quad
+YouTube & \href{https://www.youtube.com/@ozlsp12}{Ensino (@ozlsp12)}\quad
+\href{https://www.youtube.com/@olsp1982}{Pesquisa (@olsp1982)}\\
+Ensaios & \href{https://olsp1982.substack.com/}{Substack}\quad
 \href{https://medium.com/@ozsp12}{Medium}\\
-Social media & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad\href{https://x.com/ozsp12}{X (@ozsp12)}\\
+Redes sociais & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad\href{https://x.com/ozsp12}{X (@ozsp12)}\\
 \end{tabular*}
 \par\endgroup%
 \endgroup
 \clearpage\opening
-\section*{Preface}
-These notes accompany a short simulation of a bead sliding on a ring. Before starting the animation, try to predict the first motion of the ring. The calculation that settles this question also explains why the system has two natural frequencies. The derivation assumes familiarity with Newton's laws, differentiation and elementary matrix algebra.
+\section*{Prefácio}
+Estas notas acompanham uma breve simulação de uma partícula que desliza sobre um anel. Antes de iniciar a animação, tente prever o movimento inicial do anel. O cálculo que responde a essa questão também explica por que o sistema possui duas frequências naturais. A dedução pressupõe familiaridade com as leis de Newton, diferenciação e álgebra matricial elementar.
 
-\section{Introduction}
-Imagine holding a bead on the lower right arc of a vertical ring, sixty degrees from the bottom. The ring can slide horizontally, and two identical springs attach it to the walls. You arrange the ring so that both springs are relaxed. You then release the bead and the ring together. The bead begins to slide down. Which way does the ring move?
+\section{Introdução}
+Imagine manter uma partícula sobre o arco inferior direito de um anel vertical, a sessenta graus do ponto mais baixo. O anel pode deslizar horizontalmente e está ligado às paredes por duas molas idênticas. Posicione o anel de modo que ambas as molas estejam relaxadas. Solte então a partícula e o anel simultaneamente. A partícula começa a descer. Em qual direção o anel se move?
 
-\fig{.88}{ring}{geometry}{The centre $C$ is shown to the right of its equilibrium position. The fixed dashed line marks $X=0$. The second vertical passes through $C$ and moves with the ring.}
+\fig{.88}{ring}{geometry}{O centro $C$ está à direita de sua posição de equilíbrio. A linha tracejada fixa indica $X=0$. A segunda linha vertical passa por $C$ e acompanha o anel.}
 
-Figure~\ref{fig:geometry} shows the geometry of the first problem in the University of California San Diego mechanics examination~\cite{ucsd2007}. The rigid ring has mass $M$ and radius $a$. Its orientation and the height of its centre are fixed. A bead of mass $m$ moves without friction along the circumference. Each spring has stiffness $k$.
+A Figura~\ref{fig:geometry} apresenta a geometria do primeiro problema da prova de mecânica da Universidade da Califórnia em San Diego~\cite{ucsd2007}. O anel rígido tem massa $M$ e raio $a$. Sua orientação e a altura de seu centro são fixas. Uma partícula de massa $m$ desliza sem atrito ao longo da circunferência. Cada mola tem constante elástica $k$.
 
-The bead can push sideways on the ring even when the springs exert no force. At the instant of release, the total horizontal momentum has zero time derivative. The bead and ring can still acquire opposite horizontal accelerations. To find the direction of each acceleration, we need to distinguish the motion of the bead relative to the ring from its motion in the laboratory.
+A partícula pode exercer uma força horizontal sobre o anel mesmo quando as molas não exercem força. No instante da soltura, a derivada temporal do momento linear horizontal total é nula. Ainda assim, a partícula e o anel podem adquirir acelerações horizontais opostas. Para determinar o sentido de cada aceleração, precisamos distinguir o movimento da partícula em relação ao anel daquele observado no laboratório.
 
-An important simplification is that the ring is not allowed to rotate or move vertically. Its motion is described by a single horizontal displacement, while the bead requires one angular coordinate. Consequently, two independent initial positions and two independent initial velocities specify a state. The geometrical constraint is not an additional dynamical equation once the angle is used as a coordinate.
+Uma simplificação importante é impedir a rotação e a translação vertical do anel. Seu movimento é descrito por um único deslocamento horizontal, enquanto a partícula requer uma coordenada angular. Portanto, duas posições iniciais e duas velocidades iniciais independentes especificam o estado do sistema. O vínculo geométrico deixa de constituir uma equação dinâmica adicional quando o ângulo é adotado como coordenada.
 
-The springs act on the ring rather than directly on the bead. Nevertheless, their effect reaches the bead through the moving constraint. It is useful to compare the two limiting situations: a ring that is held fixed behaves like an ordinary pendulum, whereas a freely translating ring responds to the bead through the exchange of horizontal momentum. 
+As molas atuam sobre o anel, não diretamente sobre a partícula. Entretanto, seu efeito alcança a partícula por meio do vínculo móvel. Convém comparar duas situações-limite: quando o anel permanece fixo, a partícula comporta-se como um pêndulo simples; quando o anel pode transladar, responde à partícula por meio da troca de momento linear horizontal.
 
-\lecturepage{Literature review and choice of coordinates}
-Goldstein, Poole and Safko~\cite[Chs.~1--2]{goldstein2002} develop the use of generalized coordinates to eliminate ideal constraint forces. The ring illustrates the advantage of this procedure. A Cartesian description of the bead requires a moving circular constraint. Measuring its angle from the moving centre builds the constraint into the coordinates.
+\lecturepage{Revisão da literatura e escolha de coordenadas}
+Goldstein, Poole e Safko~\cite[Caps.~1--2]{goldstein2002} desenvolvem o uso de coordenadas generalizadas para eliminar as forças de vínculos ideais. O anel ilustra a vantagem desse procedimento. Uma descrição cartesiana da partícula exige um vínculo circular móvel. Medir seu ângulo a partir do centro móvel incorpora o vínculo às próprias coordenadas.
 
-Tong's treatment of the Lagrangian formalism~\cite[Ch.~2]{tongnotes} explains how a coordinate choice can couple velocities in the kinetic energy. His discussion of small oscillations~\cite{tong2025} then relates the quadratic parts of the kinetic and potential energies to a generalized eigenvalue problem. Here the two springs contribute only to the horizontal restoring force. The coupling between horizontal and angular motion enters through the kinetic energy.
+O tratamento do formalismo lagrangiano de Tong~\cite[Cap.~2]{tongnotes} explica como a escolha das coordenadas pode acoplar velocidades na energia cinética. Sua discussão das pequenas oscilações~\cite{tong2025} relaciona as partes quadráticas das energias cinética e potencial a um problema generalizado de autovalores. Neste caso, as duas molas contribuem apenas para a força restauradora horizontal. O acoplamento entre os movimentos horizontal e angular decorre da energia cinética.
 
-\subsection*{Position and velocity in the laboratory}
-Take $x$ positive to the right and $y$ positive upwards, with the origin at the equilibrium position of $C$. Let $X$ denote the horizontal coordinate of $C$. Measure $\theta$ from the downward vertical, increasing towards the right at the bottom. The bead has coordinates
+\subsection*{Posição e velocidade no laboratório}
+Adote $x$ positivo para a direita e $y$ positivo para cima, com a origem na posição de equilíbrio de $C$. Seja $X$ a coordenada horizontal de $C$. Meça $\theta$ a partir da vertical descendente, crescendo para a direita a partir do ponto inferior. As coordenadas da partícula são
 \be
  x=X+a\sin\theta,\qquad y=-a\cos\theta .
  \label{eq:position}
 \ee
-Equation~\eqref{eq:position} satisfies $(x-X)^2+y^2=a^2$ identically. Differentiation gives the two components of the laboratory velocity,
+A equação~\eqref{eq:position} satisfaz identicamente $(x-X)^2+y^2=a^2$. A diferenciação fornece as duas componentes da velocidade no laboratório,
 \be
  \dot x=\dot X+a\dot\theta\cos\theta,\qquad
  \dot y=a\dot\theta\sin\theta .
  \label{eq:velocity}
 \ee
-Figure~\ref{fig:vectors} shows the vector addition in Eq.~\eqref{eq:velocity}. The cross term in the squared speed is twice the scalar product of the two velocity contributions.
-\fig{.78}{ring_vectors}{vectors}{Left, the outward radial direction and the tangent for increasing $\theta$. Right, the velocity of the centre and the tangential velocity relative to it add to give the bead velocity $\mathbf v_m$.}
+A Figura~\ref{fig:vectors} mostra a soma vetorial da Eq.~\eqref{eq:velocity}. O termo cruzado no quadrado do módulo da velocidade é duas vezes o produto escalar das duas contribuições.
+\fig{.78}{ring_vectors}{vectors}{À esquerda, a direção radial para fora e a tangente no sentido crescente de $\theta$. À direita, a soma da velocidade do centro com a velocidade tangencial relativa fornece a velocidade da partícula $\mathbf v_m$.}
 
-\noindent Squaring and adding the components in Eq.~\eqref{eq:velocity} gives
+\noindent Elevando ao quadrado e somando as componentes da Eq.~\eqref{eq:velocity}, obtemos
 \be
  v_m^2=\dot X^2+2a\cos\theta\,\dot X\dot\theta+a^2\dot\theta^2 .
  \label{eq:speed}
 \ee
-The cross term in Eq.~\eqref{eq:speed} is largest in magnitude at the bottom for fixed speeds. It vanishes when the bead is level with the centre because the tangent is then vertical.
+Para velocidades de módulos fixos, o termo cruzado da Eq.~\eqref{eq:speed} tem módulo máximo no ponto inferior. Ele se anula quando a partícula está à altura do centro, pois a tangente é então vertical.
 
-This distinction is also essential when interpreting the animation. The displacement measured along the circumference is relative to the centre, whereas the horizontal displacement seen by an observer at rest includes the translation of the entire ring. For example, at the lowest point both velocity contributions are horizontal. If their signs are opposite, the bead can momentarily be at rest in the laboratory while sliding relative to the ring.
+Essa distinção também é essencial para interpretar a animação. O deslocamento ao longo da circunferência é relativo ao centro, enquanto o deslocamento horizontal visto por um observador em repouso inclui a translação do anel inteiro. No ponto inferior, por exemplo, ambas as contribuições à velocidade são horizontais. Quando têm sinais opostos e módulos iguais, a partícula pode estar momentaneamente em repouso no laboratório mesmo deslizando em relação ao anel.
 
-The coefficient of the mixed term in Eq.~\eqref{eq:speed} depends on the configuration, not on a material property of the springs. This dependence anticipates a configuration-dependent inertia in the equations of motion. Dropping the term would incorrectly decouple the motions.
+O coeficiente do termo misto da Eq.~\eqref{eq:speed} depende da configuração, não de uma propriedade material das molas. Isso antecipa a presença de uma inércia dependente da configuração nas equações de movimento. Omitir esse termo desacoplaria incorretamente os movimentos.
 
-\lecturepage{Derivation of the equations of motion}
-The ring translates with speed $|\dot X|$. Adding its kinetic energy to that of the bead in Eq.~\eqref{eq:speed} gives
+\lecturepage{Dedução das equações de movimento}
+O anel translada com velocidade de módulo $|\dot X|$. Somando sua energia cinética à da partícula, dada pela Eq.~\eqref{eq:speed}, resulta
 \be
  T=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
                    +\tfrac12ma^2\dot\theta^2 .
  \label{eq:kinetic}
 \ee
-In Eq.~\eqref{eq:kinetic}, the first and last terms describe translation and relative motion; the middle term accounts for their interference.
+Na Eq.~\eqref{eq:kinetic}, o primeiro e o último termos descrevem a translação e o movimento relativo; o termo intermediário representa seu acoplamento.
 
-The spring extensions are $X$ and $-X$. With the gravitational zero at the height of $C$, the potential energy is
+As deformações das molas são $X$ e $-X$. Escolhendo o zero da energia gravitacional na altura de $C$, a energia potencial é
 \be
  U=\tfrac12 kX^2+\tfrac12 k(-X)^2+mgy=kX^2-mga\cos\theta .
  \label{eq:potential}
 \ee
-The stored energies add even though one spring is compressed and the other stretched. The equivalent stiffness is $2k$.
+As energias armazenadas se somam, embora uma mola esteja comprimida e a outra distendida. A constante elástica equivalente é $2k$.
 
-Subtracting Eq.~\eqref{eq:potential} from Eq.~\eqref{eq:kinetic} yields the Lagrangian
+Subtraindo a Eq.~\eqref{eq:potential} da Eq.~\eqref{eq:kinetic}, obtemos a lagrangiana
 \be
  L=\tfrac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta+
        \tfrac12ma^2\dot\theta^2-kX^2+mga\cos\theta .
  \label{eq:lagrangian}
 \ee
-For either coordinate $q$, the Euler--Lagrange equation reads $\dot p_q=\partial L/\partial q$, with $p_q=\partial L/\partial\dot q$. The derivatives of Eq.~\eqref{eq:lagrangian} with respect to $\dot X$ and $X$ give
+Para cada coordenada $q$, a equação de Euler--Lagrange é $\dot p_q=\partial L/\partial q$, com o momento conjugado $p_q=\partial L/\partial\dot q$. As derivadas da Eq.~\eqref{eq:lagrangian} em relação a $\dot X$ e $X$ fornecem
 \be
  p_X=(M+m)\dot X+ma\cos\theta\,\dot\theta,\qquad
  \frac{\partial L}{\partial X}=-2kX .
  \label{eq:px}
 \ee
-In Eq.~\eqref{eq:px}, $p_X=M\dot X+m\dot x$ is the total horizontal momentum. Applying the product rule to $\cos\theta\,\dot\theta$ yields its balance law,
+Na Eq.~\eqref{eq:px}, $p_X=M\dot X+m\dot x$ é o momento linear horizontal total. Aplicando a regra do produto a $\cos\theta\,\dot\theta$, obtemos sua equação de balanço,
 \be
  (M+m)\ddot X+ma\cos\theta\,\ddot\theta-ma\sin\theta\,\dot\theta^2=-2kX .
  \label{eq:horizontal}
 \ee
-Equation~\eqref{eq:horizontal} makes the external-force balance explicit. The term proportional to $\dot\theta^2$ arises from the changing direction of the bead's velocity, and is present even if its angular speed is momentarily constant.
+A Eq.~\eqref{eq:horizontal} explicita o balanço da força externa. O termo proporcional a $\dot\theta^2$ decorre da mudança da direção da velocidade da partícula e está presente mesmo se sua velocidade angular for momentaneamente constante.
 
-The angular derivatives of Eq.~\eqref{eq:lagrangian} are
+As derivadas angulares da Eq.~\eqref{eq:lagrangian} são
 \begin{align}
  p_\theta&=ma^2\dot\theta+ma\cos\theta\,\dot X,\label{eq:ptheta}\\
  \frac{\partial L}{\partial\theta}
  &=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta .\label{eq:angleforce}
 \end{align}
-Differentiating Eq.~\eqref{eq:ptheta} produces the mixed term on the right of Eq.~\eqref{eq:angleforce}. It cancels from the angular equation, leaving, after division by $ma$,
+A diferenciação da Eq.~\eqref{eq:ptheta} produz o termo misto presente no membro direito da Eq.~\eqref{eq:angleforce}. Ele se cancela na equação angular, restando, após a divisão por $ma$,
 \be
  a\ddot\theta+\ddot X\cos\theta=-g\sin\theta .
  \label{eq:angular}
 \ee
-\subsection*{A check using Newton's second law}
-The unit tangent in Figure~\ref{fig:vectors} is $\mathbf e_\theta=(\cos\theta,\sin\theta)$. Writing $\mathbf e_r=(\sin\theta,-\cos\theta)$, we find by differentiating Eq.~\eqref{eq:velocity} that
+\subsection*{Verificação pela segunda lei de Newton}
+O vetor tangente unitário da Figura~\ref{fig:vectors} é $\mathbf e_\theta=(\cos\theta,\sin\theta)$. Escrevendo $\mathbf e_r=(\sin\theta,-\cos\theta)$, obtemos, por diferenciação da Eq.~\eqref{eq:velocity},
 \be
  \ddot{\mathbf r}=\ddot X\,\mathbf e_x+a\ddot\theta\,\mathbf e_\theta
                  -a\dot\theta^2\mathbf e_r .
  \label{eq:vectoracc}
 \ee
-Projecting Eq.~\eqref{eq:vectoracc} onto $\mathbf e_\theta$ eliminates the radial acceleration and the normal reaction. Gravity contributes $-g\sin\theta$ per unit mass, reproducing Eq.~\eqref{eq:angular}. Together with Eq.~\eqref{eq:horizontal}, this determines both accelerations.
+A projeção da Eq.~\eqref{eq:vectoracc} sobre $\mathbf e_\theta$ elimina a aceleração radial e a reação normal. A gravidade contribui com $-g\sin\theta$ por unidade de massa, reproduzindo a Eq.~\eqref{eq:angular}. Em conjunto com a Eq.~\eqref{eq:horizontal}, isso determina ambas as acelerações.
 
-The normal reaction does no net virtual work on the ideal system, although it can transfer energy between the bead and ring.
+A reação normal não realiza trabalho virtual líquido sobre o sistema ideal, embora possa transferir energia entre a partícula e o anel.
 
-\lecturepage{Small oscillations and normal modes}
-Near the lower equilibrium, expand Eqs.~\eqref{eq:horizontal} and \eqref{eq:angular} to first order in displacements and velocities. The factor $\sin\theta\,\dot\theta^2$ is of third order. Replacing $\cos\theta$ by unity in the acceleration terms gives
+\lecturepage{Pequenas oscilações e modos normais}
+Nas proximidades do equilíbrio inferior, expandimos as Eqs.~\eqref{eq:horizontal} e \eqref{eq:angular} até primeira ordem nos deslocamentos e velocidades. O fator $\sin\theta\,\dot\theta^2$ é de terceira ordem. Substituindo $\cos\theta$ pela unidade nos termos de aceleração, obtemos
 \begin{align}
  (M+m)\ddot X+ma\ddot\theta+2kX&=0,\label{eq:linearX}\\
  \ddot X+a\ddot\theta+g\theta&=0.\label{eq:linearTheta}
 \end{align}
-A normal mode has a common time dependence for both coordinates. Insert $(X,\theta)=(A,B)\cos(\omega t)$ in Eqs.~\eqref{eq:linearX} and \eqref{eq:linearTheta}. The amplitudes then satisfy
+Um modo normal tem dependência temporal comum a ambas as coordenadas. Substitua $(X,\theta)=(A,B)\cos(\omega t)$ nas Eqs.~\eqref{eq:linearX} e \eqref{eq:linearTheta}. As amplitudes satisfazem então
 \be
  \begin{pmatrix} 2k-(M+m)\omega^2 & -ma\omega^2\\
                  -\omega^2 & g-a\omega^2\end{pmatrix}
  \begin{pmatrix}A\\B\end{pmatrix}=0 .
  \label{eq:matrix}
 \ee
-The two rows in Eq.~\eqref{eq:matrix} must hold at the same frequency. Solving either row alone would incorrectly leave the relative amplitude undetermined. The determinant imposes compatibility between the two restoring mechanisms.
+As duas linhas da Eq.~\eqref{eq:matrix} devem ser satisfeitas para a mesma frequência. Resolver apenas uma delas não determinaria corretamente a frequência e a amplitude relativa. O determinante impõe a compatibilidade entre os dois mecanismos restauradores.
 
-A nonzero solution of Eq.~\eqref{eq:matrix} requires a vanishing determinant. With $s=\omega^2$ and $D=(M+m)g+2ka$, expansion gives
+Uma solução não nula da Eq.~\eqref{eq:matrix} exige que o determinante seja nulo. Definindo $s=\omega^2$ e $D=(M+m)g+2ka$, sua expansão fornece
 \be
  P(s)=Ma s^2-Ds+2kg=0 .
  \label{eq:polynomial}
 \ee
-The roots of Eq.~\eqref{eq:polynomial} and the second row of Eq.~\eqref{eq:matrix} give
+As raízes da Eq.~\eqref{eq:polynomial} e a segunda linha da Eq.~\eqref{eq:matrix} fornecem
 \be
  \omega_\pm^2=\frac{D\pm\sqrt{D^2-8Makg}}{2Ma},\qquad
  \frac{B_\pm}{A_\pm}=\frac{\omega_\pm^2}{g-a\omega_\pm^2}.
  \label{eq:modes}
 \ee
-For positive parameters, $P(0)>0$, $P(g/a)=-mg^2/a<0$ and $P(s)$ tends to positive infinity as $s$ increases. The two squared frequencies therefore straddle $g/a$. Equation~\eqref{eq:modes} predicts opposite signs for the two amplitude ratios.
+Para parâmetros positivos, $P(0)>0$, $P(g/a)=-mg^2/a<0$ e $P(s)$ tende a infinito positivo à medida que $s$ cresce. Assim, os quadrados das frequências situam-se em lados opostos de $g/a$. A Eq.~\eqref{eq:modes} prevê sinais opostos para as duas razões de amplitudes.
 
-\fig{.94}{ring_modes}{modes}{The two linear modes for the parameters in Section~\ref{sec:experiment}. The solid curve shows $X$ and the dashed curve shows $a\theta$. Each panel covers one period of its own mode.}
+\fig{.94}{ring_modes}{modes}{Os dois modos lineares para os parâmetros da Seção~\ref{sec:experiment}. A curva contínua representa $X$ e a tracejada representa $a\theta$. Cada painel abrange um período do respectivo modo.}
 
-\noindent Figure~\ref{fig:modes} compares quantities with units of length. In the slow mode the ring and the bead's displacement relative to the centre reach positive maxima together. In the fast mode their extrema have opposite signs. A general release excites both modes.
+\noindent A Figura~\ref{fig:modes} compara grandezas com dimensões de comprimento. No modo lento, o deslocamento do anel e o da partícula em relação ao centro atingem máximos positivos simultaneamente. No modo rápido, seus extremos têm sinais opostos. Uma soltura genérica excita ambos os modos.
 
-A pure normal mode requires the initial displacement and velocity vectors to lie in its eigendirection. A release displacing only one coordinate generally excites both modes.
+Um modo normal puro exige que os vetores de deslocamento e velocidade iniciais estejam na respectiva direção própria. Uma soltura que desloca apenas uma coordenada geralmente excita ambos os modos.
 
-\lecturepage{Two release experiments}\label{sec:experiment}
-To compute the full motion, eliminate $a\ddot\theta$ from Eq.~\eqref{eq:horizontal} using Eq.~\eqref{eq:angular}. The coefficient of $\ddot X$ becomes $M+m-m\cos^2\theta=M+m\sin^2\theta$, which is positive for $M>0$. The resulting evolution equations are
+\lecturepage{Dois experimentos de soltura}\label{sec:experiment}
+Para calcular o movimento completo, elimine $a\ddot\theta$ da Eq.~\eqref{eq:horizontal} utilizando a Eq.~\eqref{eq:angular}. O coeficiente de $\ddot X$ torna-se $M+m-m\cos^2\theta=M+m\sin^2\theta$, positivo para $M>0$. As equações de evolução resultantes são
 \begin{align}
  \ddot X&=\frac{-2kX+m\sin\theta\,(a\dot\theta^2+g\cos\theta)}
                        {M+m\sin^2\theta},\label{eq:ax}\\
  \ddot\theta&=-\frac{g\sin\theta+\ddot X\cos\theta}{a}.\label{eq:alpha}
 \end{align}
-Equations~\eqref{eq:ax} and \eqref{eq:alpha} have a useful computational order: calculate the horizontal acceleration from the instantaneous state, then substitute it into the angular acceleration. No iteration between the two equations is necessary. Positivity of the denominator prevents a singularity for any bead angle.
+As Eqs.~\eqref{eq:ax} e \eqref{eq:alpha} têm uma ordem computacional conveniente: calcula-se a aceleração horizontal a partir do estado instantâneo e substitui-se seu valor na aceleração angular. Não é necessário iterar entre as duas equações. A positividade do denominador impede uma singularidade para qualquer ângulo da partícula.
 
-For both releases take $M=2.40\,\mathrm{kg}$, $m=0.90\,\mathrm{kg}$, $a=0.95\,\mathrm m$, $k=14\,\mathrm{N/m}$ per spring and $g=9.81\,\mathrm{m/s^2}$. Both velocities initially vanish. Table~\ref{tab:release} evaluates Eqs.~\eqref{eq:ax} and \eqref{eq:alpha} at release.
+Nos dois experimentos, adote $M=2.40\,\mathrm{kg}$, $m=0.90\,\mathrm{kg}$, $a=0.95\,\mathrm m$, $k=14\,\mathrm{N/m}$ por mola e $g=9.81\,\mathrm{m/s^2}$. Ambas as velocidades são inicialmente nulas. A Tabela~\ref{tab:release} avalia as Eqs.~\eqref{eq:ax} e \eqref{eq:alpha} no instante da soltura.
 
 \begin{center}
 \begin{minipage}{.94\linewidth}
-\captionof{table}{Initial conditions and predicted accelerations.}\label{tab:release}
+\captionof{table}{Condições iniciais e acelerações previstas.}\label{tab:release}
 \smallskip\small\centering
 \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrrrr@{}}
 \toprule
-Release & $X_0$ (m) & $\theta_0$ & $\ddot X_0$ (m/s$^2$) & $\ddot\theta_0$ (rad/s$^2$)\\
+Soltura & $X_0$ (m) & $\theta_0$ & $\ddot X_0$ (m/s$^2$) & $\ddot\theta_0$ (rad/s$^2$)\\
 \midrule
-Bead displaced & $0$ & $60^\circ$ & $+1.243$ & $-9.597$\\
-Ring displaced & $0.45$ & $0^\circ$ & $-5.250$ & $+5.526$\\
+Partícula deslocada & $0$ & $60^\circ$ & $+1.243$ & $-9.597$\\
+Anel deslocado & $0.45$ & $0^\circ$ & $-5.250$ & $+5.526$\\
 \bottomrule
 \end{tabular*}
 \end{minipage}
 \end{center}
-The first row answers the opening question. The ring accelerates to the right while the bead slides down towards the left. In the second release, $\ddot x_0=\ddot X_0+a\ddot\theta_0=0$. The ring begins to move under a bead whose horizontal acceleration is initially zero.
+A primeira linha responde à questão inicial. O anel acelera para a direita enquanto a partícula desliza para baixo e para a esquerda. Na segunda soltura, $\ddot x_0=\ddot X_0+a\ddot\theta_0=0$. O anel começa a mover-se sob uma partícula cuja aceleração horizontal é inicialmente nula.
 
-\fig{.92}{ring_runs}{runs}{Numerical solutions of the nonlinear equations. The line style identifies the release in Table~\ref{tab:release}. The angle is integrated in radians and plotted in degrees.}
+\fig{.92}{ring_runs}{runs}{Soluções numéricas das equações não lineares. O estilo da linha identifica o experimento da Tabela~\ref{tab:release}. O ângulo é integrado em radianos e representado em graus.}
 
-\noindent To reproduce Figure~\ref{fig:runs}, open \texttt{aula\_01\_anel\_com\_molas.html} and select either release in the order shown above. Press the right arrow once from rest. At $t=1\,\mathrm s$ the first run gives $\theta\simeq-41.7^\circ$, whereas the second gives $\theta\simeq-9.9^\circ$.
+\noindent Para reproduzir a Figura~\ref{fig:runs}, abra \texttt{aula\_01\_anel\_com\_molas.html} e selecione um dos experimentos na ordem indicada. Pressione a seta direita uma vez a partir do repouso. Em $t=1\,\mathrm s$, a primeira execução fornece $\theta\simeq-41.7^\circ$, enquanto a segunda fornece $\theta\simeq-9.9^\circ$.
 
-In Figure~\ref{fig:runs}, a turning point is a local extremum, not necessarily a zero crossing. Compare the times of the extrema of both coordinates to see the coupling.
+Na Figura~\ref{fig:runs}, um ponto de inversão é um extremo local, não necessariamente uma passagem por zero. Compare os instantes dos extremos das duas coordenadas para observar o acoplamento.
 
-\lecturepage{Technical discussion}
-\subsection*{Energy and numerical accuracy}
-The Lagrangian in Eq.~\eqref{eq:lagrangian} has no explicit time dependence. By the chain rule and the equations of motion, the energy satisfies
+\lecturepage{Discussão técnica}
+\subsection*{Energia e precisão numérica}
+A lagrangiana da Eq.~\eqref{eq:lagrangian} não depende explicitamente do tempo. Pela regra da cadeia e pelas equações de movimento, a energia satisfaz
 \be
  \frac{\dd}{\dd t}\left(\sum_{q=X,\theta}p_q\dot q-L\right)
  =\sum_{q=X,\theta}\left(\dot p_q-\frac{\partial L}{\partial q}\right)\dot q
        -\frac{\partial L}{\partial t}=0 .
  \label{eq:energy}
 \ee
-Equations~\eqref{eq:px} and \eqref{eq:ptheta} give $p_X\dot X+p_\theta\dot\theta=2T$. The invariant in Eq.~\eqref{eq:energy} thus equals $E=T+U$, with $T$ and $U$ from Eqs.~\eqref{eq:kinetic} and \eqref{eq:potential}. The simulation uses classical fourth-order Runge--Kutta integration~\cite[Ch.~II]{hairer1993} with a time step of $1/480\,\mathrm s$. In both runs the maximum sampled value of $|E(t)-E(0)|$ over $120\,\mathrm s$ was below $1.3\times10^{-9}\,\mathrm J$ at a sampling rate of $60\,\mathrm{Hz}$.
+As Eqs.~\eqref{eq:px} e \eqref{eq:ptheta} fornecem $p_X\dot X+p_\theta\dot\theta=2T$. O invariante da Eq.~\eqref{eq:energy} é, portanto, $E=T+U$, com $T$ e $U$ dados pelas Eqs.~\eqref{eq:kinetic} e \eqref{eq:potential}. A simulação utiliza a integração clássica de Runge--Kutta de quarta ordem~\cite[Cap.~II]{hairer1993}, com passo temporal de $1/480\,\mathrm s$. Nos dois experimentos, o valor máximo amostrado de $|E(t)-E(0)|$ durante $120\,\mathrm s$ ficou abaixo de $1.3\times10^{-9}\,\mathrm J$, com frequência de amostragem de $60\,\mathrm{Hz}$.
 
-\subsection*{When does the linear approximation lose phase?}
-For a bead released at angle $\theta_0$ with $X_0=0$, set $r_\pm=B_\pm/A_\pm$ in Eq.~\eqref{eq:modes}. The initial conditions require $A_++A_-=0$ and $r_+A_++r_-A_-=\theta_0$. Solving gives
+\subsection*{Quando a aproximação linear perde fase?}
+Para uma partícula solta a partir do ângulo $\theta_0$, com $X_0=0$, defina $r_\pm=B_\pm/A_\pm$ na Eq.~\eqref{eq:modes}. As condições iniciais exigem $A_++A_-=0$ e $r_+A_++r_-A_-=\theta_0$. Resolvendo, obtemos
 \be
  \theta_{\rm lin}(t)=\theta_0
  \frac{r_-\cos(\omega_-t)-r_+\cos(\omega_+t)}{r_--r_+}.
  \label{eq:linearSolution}
 \ee
-Figure~\ref{fig:error} compares Eq.~\eqref{eq:linearSolution} with the full solution. Over twelve seconds the largest sampled angular discrepancy grows from $0.165^\circ$ to $83.69^\circ$ as the release angle increases tenfold. The large discrepancy includes accumulated phase error.
-\fig{.80}{ring_error}{error}{Angular discrepancy divided by the release angle. The $6^\circ$ run is an additional calculation using the same ring and springs.}
+A Figura~\ref{fig:error} compara a Eq.~\eqref{eq:linearSolution} com a solução completa. Ao longo de doze segundos, a discrepância angular máxima amostrada aumenta de $0.165^\circ$ para $83.69^\circ$ quando o ângulo de soltura aumenta dez vezes. A grande discrepância inclui o erro de fase acumulado.
+\fig{.80}{ring_error}{error}{Discrepância angular dividida pelo ângulo de soltura. A execução de $6^\circ$ é um cálculo adicional com o mesmo anel e as mesmas molas.}
 \readinglist
 \end{document}

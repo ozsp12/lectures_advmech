@@ -1,0 +1,9 @@
+kappa=0.837758040957  Omega=1.000000000000  v=1.193662073189
+exact: rho(6)=0.600000000000, z(6)=7.161972439135
+  rho range (sampled)=0.600000000 .. 0.600000000
+  max dE=3.109e-15, max dLambda=3.109e-15
+perturbed: rho(6)=0.432519200076, z(6)=7.457564701051
+  rho range (sampled)=0.366465051 .. 0.722199997
+  max dE=4.885e-15, max dLambda=2.220e-15
+a=0.252661872668, threshold b=6.529677711243, s roots=[-1.59566854 -0.15166958]
+Camera: right × up = viewer; right-handed projection PASS

@@ -9,7 +9,7 @@ The central-force problem provides a recurring example. In [Lecture 11](lecture_
 
 ## How to use these lectures
 
-The intended audience is advanced undergraduates and beginning graduate students familiar with calculus, linear algebra and ordinary differential equations. Each directory contains a lecture outline with a guiding question, a worked example and selected readings. [Lecture 16](lecture_16_lagrange/) also contains complete lecture notes with source files, interactive simulations, reproducible numerical checks, and revised Beamer presentations with separate simulation videos. The [reading guide](references/) groups the sources by subject. The [BibTeX database](references/mechanics.bib) collects the citation keys used throughout the course.
+The intended audience is advanced undergraduates and beginning graduate students familiar with calculus, linear algebra and ordinary differential equations. Each directory contains a lecture outline with a guiding question, a worked example and selected readings. [Lecture 16](lecture_16_lagrange/) also contains complete Portuguese-language lecture notes with source files, interactive simulations, reproducible numerical checks and numbered static Beamer presentations with separate simulation videos. The [reading guide](references/) groups the sources by subject. The [BibTeX database](references/mechanics.bib) collects the citation keys used throughout the course.
 
 ## Lecture sequence
 
@@ -48,7 +48,7 @@ The intended audience is advanced undergraduates and beginning graduate students
 | [19](lecture_19_routh/) | Cyclic coordinates and Routh reduction | Why can direct substitution of a conserved momentum give the wrong force? |
 | [20](lecture_20_rolling/) | Nonholonomic constraints | Can a rolling constraint be integrated into a position constraint? |
 
-Complete Lagrangian studies: [A Bead on a Spring-Mounted Ring](lecture_16_lagrange/spring_mounted_ring/) and [Motion in a Helical Potential](lecture_16_lagrange/helical_potential/).
+Complete Lagrangian studies in Portuguese: [Uma partícula em um anel preso a molas](lecture_16_lagrange/spring_mounted_ring/) and [Movimento em um potencial helicoidal](lecture_16_lagrange/helical_potential/).
 
 ### IV. Oscillations and rigid bodies
 

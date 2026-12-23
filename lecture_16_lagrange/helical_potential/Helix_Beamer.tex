@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169,11pt,handout]{beamer}
 \usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
 \usepackage{lmodern,amsmath,amssymb,tikz,cancel}
 \usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
 % siunitx is the preferred unit formatter. The fallback keeps this
@@ -30,6 +32,7 @@
 \definecolor{rule}{HTML}{BACAD0}
 \definecolor{pale}{HTML}{F1F6F7}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{equation}[numbered]
 \usefonttheme{serif}
 \usefonttheme{professionalfonts}
 \setbeamercolor{normal text}{fg=black,bg=white}
@@ -97,51 +100,55 @@
 
 \newcommand{\Repo}{https://github.com/ozsp12/lectures_advmech/tree/main/lecture_16_lagrange/helical_potential}
 \newcommand{\SimURL}{https://ozsp12.github.io/lectures_advmech/lecture_16_lagrange/helical_potential/aula_02_potencial_helicoidal.html}
-\hypersetup{pdftitle={Motion in a Helical Potential},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,urlcolor=teal}
+\hypersetup{pdftitle={Movimento em um Potencial Helicoidal},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,urlcolor=teal}
 \begin{document}
 \begin{frame}[plain]
 \begin{columns}[c,onlytextwidth]
 \column{.57\textwidth}
-{\fontsize{25}{28}\selectfont\bfseries Motion in a\par Helical Potential\par}
+{\fontsize{25}{28}\selectfont\bfseries Movimento em um\par Potencial Helicoidal\par}
 \vspace{7mm}
 Osvaldo L. Santos-Pereira, PhD\par
 \vspace{2mm}
-{\fontsize{11.8}{14}\selectfont Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)\par}
+{\fontsize{11.8}{14}\selectfont Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)\par}
 \column{.40\textwidth}
 \centering\resizebox{!}{63mm}{\helixdiagram}
 \end{columns}
 \end{frame}
 
-\begin{frame}{The physical problem}
+\begin{frame}{O problema físico}
 \begin{columns}[c,onlytextwidth]
 \column{.38\textwidth}
 \centering\resizebox{!}{55mm}{\helixdiagram}
 \column{.59\textwidth}
-A particle of mass $m$ moves without constraints in a static force field whose direction rotates with height.
-\[
+Uma partícula de massa $m$ move-se sem vínculos em um campo de forças estático cuja direção gira com a altura.
+\begin{equation}\label{eq:1}
 U=U_0\rho\cos\psi,\qquad \phase.
-\]
-Here $U_0>0$ has dimensions of force and $\kappa=2\pi/b$, where $b$ is the pitch (passo).
-\heading{Question}
-Can the force sustain a helix? Which momentum is conserved?
+\end{equation}
+Aqui, $U_0>0$ tem dimensão de força e $\kappa=2\pi/b$, onde $b$ é o passo (\textit{pitch}).
+\heading{Questão}
+A força pode sustentar uma hélice? Qual momento se conserva?
 \end{columns}
 \end{frame}
 
-\begin{frame}{Force field and helical phase}
+\begin{frame}{Campo de forças e fase helicoidal}
 \tight
-With $x=\rho\cos\varphi$, $y=\rho\sin\varphi$,
-\[
-U=U_0[x\cos(\kappa z)+y\sin(\kappa z)].
-\]
-Apply $\mathbf F=-\nabla U$ component by component:
-\[
+Use a identidade do cosseno da diferença e $x=\rho\cos\varphi$, $y=\rho\sin\varphi$:
+\begin{equation}\label{eq:2}
+\begin{aligned}
+U&=U_0\rho\cos(\varphi-\kappa z)
+=U_0\rho[\cos\varphi\cos(\kappa z)+\sin\varphi\sin(\kappa z)]\\
+ &=U_0[x\cos(\kappa z)+y\sin(\kappa z)].
+\end{aligned}
+\end{equation}
+Aplique $\mathbf F=-\nabla U$ componente a componente:
+\begin{equation}\label{eq:3}
 \mathbf F_\perp=-U_0(\cos\kappa z,\sin\kappa z),\quad
 F_z=\kappa U_0[x\sin\kappa z-y\cos\kappa z].
-\]
+\end{equation}
 \begin{columns}[c,onlytextwidth]
 \column{.47\textwidth}
 \centering
-\resizebox{.92\linewidth}{!}{\begin{tikzpicture}[x=.8cm,y=.9cm,>=Latex]
+\resizebox{.92\linewidth}{!}{\begin{tikzpicture}[x=.8cm,y=.72cm,>=Latex]
 \draw[->,muted] (-.25,0)--(6.7,0) node[right] {$\psi$};
 \draw[->,muted] (0,-1.3)--(0,1.5) node[above] {$U/(U_0\rho)$};
 \draw[teal,very thick,domain=0:6.283,samples=100] plot (\x,{cos(\x r)});
@@ -151,162 +158,165 @@ F_z=\kappa U_0[x\sin\kappa z-y\cos\kappa z].
 \foreach \x/\l in {0/0,3.1416/\pi,6.283/2\pi}{\draw (\x,.05)--(\x,-.05) node[below] {$\l$};}
 \end{tikzpicture}}
 \column{.50\textwidth}
-The transverse force has constant magnitude $U_0$. At fixed $\rho$, phase $0$ gives inward radial force $-U_0$ despite the angular maximum. Phase $\pi$ gives outward force, so no constant-radius helix is possible there.
+A força transversal tem módulo constante $U_0$. Na fase $0$, aponta para dentro, apesar do máximo angular de $U$. Na fase $\pi$, aponta para fora, o que impossibilita uma hélice de raio constante.
 \end{columns}
 \end{frame}
 
-\begin{frame}{Hamilton's principle and Euler--Lagrange}
+\begin{frame}{Princípio de Hamilton e Euler--Lagrange}
 \tight
-Let $q_i$ be independent generalized coordinates. Vary the action $S=\int_{t_1}^{t_2}L\,\dd t$ with fixed endpoints $\delta q_i(t_1)=\delta q_i(t_2)=0$:
-\[
+Sejam $q_i$ coordenadas generalizadas independentes. Varie a ação $S=\int_{t_1}^{t_2}L\,\dd t$ com extremos fixos, $\delta q_i(t_1)=\delta q_i(t_2)=0$:
+\begin{equation}\label{eq:4}
 \delta S=\int_{t_1}^{t_2}\sum_i\left(
 \frac{\partial L}{\partial q_i}\delta q_i+
 \frac{\partial L}{\partial\dot q_i}\delta\dot q_i\right)\dd t.
-\]
-Use $\delta\dot q_i=\dd(\delta q_i)/\dd t$ and integrate the second term by parts:
-\[
+\end{equation}
+Use $\delta\dot q_i=\dd(\delta q_i)/\dd t$ e integre o segundo termo por partes:
+\begin{equation}\label{eq:5}
 \delta S=\underbrace{\left[\sum_i\frac{\partial L}{\partial\dot q_i}\delta q_i\right]_{t_1}^{t_2}}_{=0}
 +\int_{t_1}^{t_2}\sum_i\left(\frac{\partial L}{\partial q_i}
 -\frac{\dd}{\dd t}\frac{\partial L}{\partial\dot q_i}\right)\delta q_i\,\dd t .
-\]
-Since $\delta S=0$ for arbitrary interior variations, define $p_i\equiv\partial L/\partial\dot q_i$ and obtain
-\[
+\end{equation}
+Como $\delta S=0$ para variações interiores arbitrárias, defina $p_i\equiv\partial L/\partial\dot q_i$ e obtenha
+\begin{equation}\label{eq:6}
 \frac{\dd p_i}{\dd t}=\frac{\partial L}{\partial q_i}.
-\]
+\end{equation}
 \end{frame}
 
-\begin{frame}{Cylindrical coordinates and the Lagrangian}
+\begin{frame}{Coordenadas cilíndricas e lagrangiana}
 \begin{columns}[c,onlytextwidth]
 \column{.31\textwidth}
 \centering\resizebox{!}{43mm}{\coords}
 \column{.66\textwidth}
-$q=(\rho,\varphi,z)$, with $\varphi$ measured from $x$ to $y$ in a right-handed system.
-\[
+$q=(\rho,\varphi,z)$, com $\varphi$ medido de $x$ para $y$ em um triedro de orientação positiva.
+\begin{equation}\label{eq:7}
 x=\rho\cos\varphi,\quad y=\rho\sin\varphi,\quad z=z.
-\]
-Differentiating and squaring gives $v^2=\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2$. Thus $T=mv^2/2$ and $L=T-U$.
+\end{equation}
+Derivando e elevando ao quadrado, $v^2=\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2$. Assim, $T=mv^2/2$ e $L=T-U$.
 \end{columns}
-\[
+\begin{equation}\label{eq:8}
 L=\frac12m(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2)-U_0\rho\cos(\varphi-\kappa z).
-\]
-Differentiating with respect to the velocities yields
-\[
+\end{equation}
+Derivando em relação às velocidades, obtemos os momentos conjugados
+\begin{equation}\label{eq:9}
 p_\rho=m\dot\rho,\qquad p_\varphi=m\rho^2\dot\varphi,\qquad p_z=m\dot z.
-\]
+\end{equation}
 \end{frame}
 
-\begin{frame}{Radial and angular equations of motion}
+\begin{frame}{Equações de movimento radial e angular}
 \tight
-For $\rho$, differentiate the kinetic term $m\rho^2\dot\varphi^2/2$ and the potential term:
-\[
+Para $\rho$, derive o termo cinético $m\rho^2\dot\varphi^2/2$ e o potencial:
+\begin{equation}\label{eq:10}
 \frac{\dd p_\rho}{\dd t}=m\ddot\rho,\qquad
 \frac{\partial L}{\partial\rho}=m\rho\dot\varphi^2-U_0\cos\psi.
-\]
-Equating the two yields $m\ddot\rho=m\rho\dot\varphi^2-U_0\cos\psi$.
+\end{equation}
+Igualando as duas expressões,
+\begin{equation}\label{eq:11}
+m\ddot\rho=m\rho\dot\varphi^2-U_0\cos\psi.
+\end{equation}
 
-For $\varphi$, use $\partial\psi/\partial\varphi=1$. Differentiate $p_\varphi$ by the product rule and the potential by the chain rule:
-\[
+Para $\varphi$, use $\partial\psi/\partial\varphi=1$. Derive $p_\varphi$ pela regra do produto e o potencial pela regra da cadeia:
+\begin{equation}\label{eq:12}
 \frac{\dd p_\varphi}{\dd t}=m\rho^2\ddot\varphi+2m\rho\dot\rho\dot\varphi,
 \qquad \frac{\partial L}{\partial\varphi}=U_0\rho\sin\psi .
-\]
-Hence
-\[
+\end{equation}
+Portanto,
+\begin{equation}\label{eq:13}
 m\rho^2\ddot\varphi+2m\rho\dot\rho\dot\varphi=U_0\rho\sin\psi .
-\]
-The right side is the torque about the $z$ axis.
+\end{equation}
+O membro direito é o torque em torno do eixo $z$.
 \end{frame}
 
-\begin{frame}{Axial motion and momentum exchange}
+\begin{frame}{Movimento axial e troca de momento}
 \tight
-For $z$, the chain rule uses $\partial\psi/\partial z=-\kappa$. Since $p_z=m\dot z$ is the axial linear momentum (momento linear),
-\[
+Para $z$, a regra da cadeia utiliza $\partial\psi/\partial z=-\kappa$. Como $p_z=m\dot z$ é o momento linear axial,
+\begin{equation}\label{eq:14}
 \frac{\dd p_z}{\dd t}=m\ddot z,\qquad
 \frac{\partial L}{\partial z}=-\kappa U_0\rho\sin\psi .
-\]
-Euler--Lagrange therefore gives
-\[
+\end{equation}
+Euler--Lagrange fornece
+\begin{equation}\label{eq:15}
 m\ddot z=-\kappa U_0\rho\sin\psi.
-\]
-Compare with the angular equation $\dot p_\varphi=U_0\rho\sin\psi$. Their rates satisfy $\dot p_z=-\kappa\dot p_\varphi$, so
-\[
+\end{equation}
+Compare com a equação angular $\dot p_\varphi=U_0\rho\sin\psi$. As taxas satisfazem $\dot p_z=-\kappa\dot p_\varphi$, logo
+\begin{equation}\label{eq:16}
 \frac{\dd}{\dd t}\left(p_\varphi+\frac{p_z}{\kappa}\right)
 =\dot p_\varphi-\dot p_\varphi=0 .
-\]
-The conserved quantity $\Lambda=p_\varphi+p_z/\kappa$ combines angular and axial momenta; neither is generally constant alone.
+\end{equation}
+A grandeza conservada $\Lambda=p_\varphi+p_z/\kappa$ combina os momentos angular e axial; em geral, nenhum deles é constante isoladamente.
 \end{frame}
 
-\begin{frame}{Screw symmetry and Noether's theorem}
-For an infinitesimal transformation $\delta q_i=\varepsilon K_i$ that leaves $L$ invariant, Noether's theorem states that $\sum_i p_iK_i$ is constant.
-\[
+\begin{frame}{Simetria helicoidal e teorema de Noether}
+Para uma transformação infinitesimal $\delta q_i=\varepsilon K_i$ que preserva $L$, o teorema de Noether estabelece que $\sum_i p_iK_i$ é constante.
+\begin{equation}\label{eq:17}
 \rho'=\rho,\qquad \varphi'=\varphi+\varepsilon,\qquad z'=z+\varepsilon/\kappa .
-\]
-This screw symmetry (simetria helicoidal) preserves both the velocities and the potential phase:
-\[
+\end{equation}
+Essa simetria helicoidal (\textit{screw symmetry}) preserva as velocidades e a fase do potencial:
+\begin{equation}\label{eq:18}
 \varphi'-\kappa z'=\varphi-\kappa z .
-\]
-The generator is $K=(0,1,1/\kappa)$, so
-\[
+\end{equation}
+O gerador é $K=(0,1,1/\kappa)$, portanto
+\begin{equation}\label{eq:19}
 \Lambda=\sum_i p_iK_i=p_\varphi+\frac{p_z}{\kappa}
 =m\rho^2\dot\varphi+\frac{m\dot z}{\kappa}.
-\]
-Both terms have dimensions of angular momentum.
+\end{equation}
+Ambos os termos têm dimensão de momento angular.
 \end{frame}
 
-\begin{frame}{Cyclic coordinate and Hamiltonian}
+\begin{frame}{Coordenada cíclica e hamiltoniana}
 \tight
-Introduce $s=z$, $\psi=\varphi-\kappa z$. Then $\dot\varphi=\dot\psi+\kappa\dot s$ and
-\[
+Introduza $s=z$, $\psi=\varphi-\kappa z$. Então, $\dot\varphi=\dot\psi+\kappa\dot s$ e
+\begin{equation}\label{eq:20}
 L=\frac12m[\dot\rho^2+\rho^2(\dot\psi+\kappa\dot s)^2+\dot s^2]-U_0\rho\cos\psi.
-\]
-A cyclic coordinate is absent from $L$. Here $\partial L/\partial s=0$, so $\dot p_s=0$. Differentiating the square with respect to $\dot s$ gives
-\[
+\end{equation}
+Uma coordenada é cíclica se $L$ não depende explicitamente dela. Aqui, $\partial L/\partial s=0$, logo $\dot p_s=0$. Derivando o quadrado em relação a $\dot s$,
+\begin{equation}\label{eq:21}
 p_s=\frac{\partial L}{\partial\dot s}
 =m\kappa\rho^2(\dot\psi+\kappa\dot s)+m\dot s=\kappa\Lambda .
-\]
-In the original coordinates, the Legendre transform $H=\sum_i p_i\dot q_i-L$ yields
-\[
+\end{equation}
+Nas coordenadas originais, a transformada de Legendre $H=\sum_i p_i\dot q_i-L$ fornece
+\begin{equation}\label{eq:22}
 H=\frac{p_\rho^2}{2m}+\frac{p_\varphi^2}{2m\rho^2}+\frac{p_z^2}{2m}+U_0\rho\cos\psi .
-\]
-Hamilton's equations are $\dot q_i=\partial H/\partial p_i$, $\dot p_i=-\partial H/\partial q_i$. Since $H$ has no explicit time dependence, $E=H$ is conserved.
+\end{equation}
+As equações de Hamilton são $\dot q_i=\partial H/\partial p_i$, $\dot p_i=-\partial H/\partial q_i$. Como $H$ não depende explicitamente do tempo, $E=H$ se conserva.
 \end{frame}
 
-\begin{frame}{An exact helical orbit}
-Choose $\rho=R$, $\psi=0$, $\dot\varphi=\Omega$ and $\dot z=v$ constant.
-\[
+\begin{frame}{Uma órbita helicoidal exata}
+Escolha $\rho=R$, $\psi=0$, $\dot\varphi=\Omega$ e $\dot z=v$ constantes.
+\begin{equation}\label{eq:23}
 \dot\psi=\Omega-\kappa v=0 \quad\Longrightarrow\quad v=\frac{\Omega}{\kappa}.
-\]
-With $\ddot\rho=0$, the radial equation reduces to
-\[
+\end{equation}
+Com $\ddot\rho=0$, a equação radial se reduz a
+\begin{equation}\label{eq:24}
 mR\Omega^2-U_0=0 \quad\Longrightarrow\quad \Omega=\sqrt{\frac{U_0}{mR}}.
-\]
-Since $\sin\psi=0$, both the angular and axial equations hold at constant velocities. With $\varphi(0)=z(0)=0$ the trajectory is
-\[
+\end{equation}
+Como $\sin\psi=0$, as equações angular e axial são satisfeitas com velocidades constantes. Para $\varphi(0)=z(0)=0$, a trajetória é
+\begin{equation}\label{eq:25}
 \mathbf r(t)=\left(R\cos\Omega t,\ R\sin\Omega t,\ \frac{\Omega t}{\kappa}\right).
-\]
-The inward transverse force supplies precisely the required centripetal acceleration.
+\end{equation}
+A força transversal para dentro fornece precisamente a aceleração centrípeta necessária.
 \end{frame}
 
-\begin{frame}{Initial conditions and numerical simulation}
+\begin{frame}{Condições iniciais e simulação numérica}
 \tight
-For $m=1\,\mathrm{kg}$, $U_0=0.6\,\mathrm{N}$, $R=0.6\,\mathrm{m}$ and $b=7.5\,\mathrm{m}$,
-\[
+Para $m=1\,\mathrm{kg}$, $U_0=0.6\,\mathrm{N}$, $R=0.6\,\mathrm{m}$ e $b=7.5\,\mathrm{m}$,
+\begin{equation}\label{eq:26}
 \Omega=1.000\,\mathrm{rad/s},\qquad v=\Omega b/(2\pi)=1.194\,\mathrm{m/s}.
-\]
+\end{equation}
 \begin{columns}[c,onlytextwidth]
 \column{.55\textwidth}
-\includegraphics[width=\linewidth]{helix_at_6s.jpg}
+\includegraphics[width=\linewidth]{assets/helix_at_6s.jpg}
 \column{.39\textwidth}
-Start at $(0.60,0,0)\,\mathrm m$ with $\dot x_0=0$, $\dot y_0=0.60\,\mathrm{m/s}$. Increase only $\dot y_0$ to $0.64\,\mathrm{m/s}$ for the perturbed orbit.
+Parta de $(0.60,0,0)\,\mathrm m$, com $\dot x_0=0$, $\dot y_0=0.60\,\mathrm{m/s}$. Aumente apenas $\dot y_0$ para $0.64\,\mathrm{m/s}$ na órbita perturbada.
 
-At $t=6\,\mathrm s$, exact: $(\rho,z)=(0.600,7.162)\,\mathrm m$.
+Em $t=6\,\mathrm s$, exata: $(\rho,z)=(0.600,7.162)\,\mathrm m$.
 
-Perturbed: $(0.433,7.458)\,\mathrm m$.
+Perturbada: $(0.433,7.458)\,\mathrm m$.
 \end{columns}
-\smallnote{Each orbit conserves its own $E$ and $\Lambda$.}
+\smallnote{Cada órbita conserva seus próprios $E$ e $\Lambda$.}
 \end{frame}
 
-\begin{frame}{Exam route and conclusion}
-\heading{Which quantity is conserved for arbitrary initial conditions?}
+\begin{frame}{Estratégia para o exame e conclusão}
+\heading{Qual grandeza se conserva para condições iniciais arbitrárias?}
 \begin{columns}[T,onlytextwidth]
 \column{.39\textwidth}
 A. $p_\varphi$\par
@@ -315,20 +325,20 @@ B. $p_z$\par
 D. $p_\varphi-p_z/\kappa$\par
 E. $p_\varphi+\kappa p_z$
 \column{.58\textwidth}
-Identify the phase $\varphi-\kappa z$. A shift $\delta\varphi=\varepsilon$, $\delta z=\varepsilon/\kappa$ leaves it unchanged. Noether gives C. D has the wrong sign and E is dimensionally inconsistent.
+Identifique a fase $\varphi-\kappa z$. O deslocamento $\delta\varphi=\varepsilon$, $\delta z=\varepsilon/\kappa$ a preserva. Noether fornece C. D tem sinal incorreto e E é dimensionalmente inconsistente.
 \end{columns}
 \vfill
-A constant-radius helix exists when $mR\Omega^2=U_0$ and $v=\Omega/\kappa$. In general,
-\[
-E=T+U=\mathrm{constant},\qquad \Lambda=p_\varphi+p_z/\kappa=\mathrm{constant}.
-\]
+Uma hélice de raio constante existe quando $mR\Omega^2=U_0$ e $v=\Omega/\kappa$. Em geral,
+\begin{equation}\label{eq:27}
+E=T+U=\mathrm{constante},\qquad \Lambda=p_\varphi+p_z/\kappa=\mathrm{constante}.
+\end{equation}
 \end{frame}
-\begin{frame}[t]{Recommended reading}
-J. B. Marion and S. T. Thornton (1995). \textit{Classical Dynamics of Particles and Systems}, 4th ed., Saunders.\par\smallskip
-H. Goldstein, C. P. Poole and J. L. Safko (2002). \textit{Classical Mechanics}, 3rd ed., Addison-Wesley.\par\smallskip
-D. Tong. \href{https://davidtong.org/teaching/classical-dynamics/}{\textit{Classical Dynamics}}, University of Cambridge.\par\smallskip
-E. Noether (1971). \href{https://doi.org/10.1080/00411457108231446}{Invariant variation problems}, English translation of 1918 paper.\par\smallskip
-UC San Diego (2007). \href{https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf}{Physics 110A, Midterm Exam \#2}, Problem 2.\par\smallskip
-\href{\Repo}{Lecture notes and code.} \quad \href{\SimURL}{Interactive simulation.}
+\begin{frame}[t]{Leituras recomendadas}
+J. B. Marion and S. T. Thornton (1995). \textit{Classical Dynamics of Particles and Systems}, 4ª ed., Saunders.\par\smallskip
+H. Goldstein, C. P. Poole and J. L. Safko (2002). \textit{Classical Mechanics}, 3ª ed., Addison-Wesley.\par\smallskip
+D. Tong. \href{https://davidtong.org/teaching/classical-dynamics/}{\textit{Classical Dynamics}}, Universidade de Cambridge.\par\smallskip
+E. Noether (1971). \href{https://doi.org/10.1080/00411457108231446}{Invariant variation problems}, Tradução inglesa do artigo de 1918.\par\smallskip
+UC San Diego (2007). \href{https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf}{Physics 110A, Midterm Exam \#2}, Problema 2.\par\smallskip
+\href{\Repo}{Notas de aula e código.} \quad \href{\SimURL}{Simulação interativa.}
 \end{frame}
 \end{document}

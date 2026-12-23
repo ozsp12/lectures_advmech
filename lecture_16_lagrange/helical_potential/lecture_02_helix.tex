@@ -1,24 +1,26 @@
 \documentclass[11pt,a4paper]{article}
 \newcommand{\LectureNumber}{02}
-\newcommand{\ShortTitle}{Motion in a helical potential}
-\newcommand{\LectureTitle}{Motion in a Helical Potential}
-\newcommand{\LectureTopic}{Symmetry and conservation laws}
+\newcommand{\ShortTitle}{Movimento em um potencial helicoidal}
+\newcommand{\LectureTitle}{Movimento em um Potencial Helicoidal}
+\newcommand{\LectureTopic}{Simetria e leis de conservação}
 % Shared style for the General Mechanics lecture notes. Use pdfLaTeX and BibTeX.
 \usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
 \usepackage{tikz}
 \usetikzlibrary{decorations.pathmorphing,arrows.meta}
 \usepackage{lmodern,amsmath,graphicx,booktabs,fancyhdr,xcolor,caption}
-\usepackage[a4paper,left=25mm,right=25mm,top=25mm,bottom=25mm,
+\usepackage[a4paper,left=22mm,right=22mm,top=21mm,bottom=21mm,
             headheight=15pt,headsep=8mm,footskip=12mm]{geometry}
 \definecolor{ink}{HTML}{162F43}
 \definecolor{teal}{HTML}{086579}
 \definecolor{linkblue}{HTML}{105C97}
 \usepackage[colorlinks=true,linkcolor=linkblue,citecolor=linkblue,urlcolor=linkblue]{hyperref}
-\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={en}}
+\hypersetup{pdftitle={\LectureTitle},pdfauthor={Osvaldo L. Santos-Pereira},pdflang={pt-BR}}
 \pagestyle{fancy}
 \fancyhf{}
-\fancyhead[L]{\small\sffamily\bfseries\color{ink}GENERAL MECHANICS}
-\fancyhead[R]{\small\sffamily\color{teal}Lecture \LectureNumber\enspace\textbar\enspace\ShortTitle}
+\fancyhead[L]{\small\sffamily\bfseries\color{ink}MECÂNICA GERAL}
+\fancyhead[R]{\small\sffamily\color{teal}Aula \LectureNumber\enspace\textbar\enspace\ShortTitle}
 \fancyfoot[C]{\sffamily\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.35pt}
@@ -27,7 +29,7 @@
 \setlength{\emergencystretch}{1.8em}
 \setlength{\parindent}{1.25em}
 \setlength{\parskip}{2pt}
-\linespread{1.075}
+\linespread{1.045}
 \raggedbottom
 \newcommand{\dd}{\mathrm{d}}
 \newcommand{\be}{\begin{equation}}
@@ -40,7 +42,7 @@
 \newcommand{\contactlines}{\par\noindent{\small\href{mailto:olsp@if.ufrj.br}{olsp@if.ufrj.br}\par\noindent ORCID: \href{https://orcid.org/0000-0003-2231-517X}{0000-0003-2231-517X}}\par}
 \newcommand{\authoridentity}{%
 \noindent{\color{ink}\bfseries\fontsize{19}{23}\selectfont Osvaldo L. Santos-Pereira, PhD\par}\vspace{4pt}
-\noindent{\small Physics Institute, Universidade Federal do Rio de Janeiro (UFRJ)}\par
+\noindent{\small Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)}\par
 \contactlines\par\medskip}
 \newcommand{\opening}{%
 \noindent{\color{ink}\bfseries\fontsize{22}{25}\selectfont\LectureTitle\par}\vspace{5pt}}
@@ -62,7 +64,7 @@
 \end{center}\clearpage}
 \newcommand{\lecturepage}[1]{\clearpage\section{#1}}
 \newcommand{\readinglist}{%
-  \begingroup\small\renewcommand{\refname}{References}
+  \begingroup\small\renewcommand{\refname}{Referências}
   \bibliographystyle{unsrt}\bibliography{references}
   \endgroup}
 \makeatletter
@@ -77,220 +79,220 @@
 \coverpage
 \begingroup%
 \begingroup
-\linespread{1.11}\selectfont
-\setlength{\parskip}{3pt}
-\pdfbookmark[1]{About the Author}{author}
+\linespread{1.035}\selectfont
+\setlength{\parskip}{2pt}
+\pdfbookmark[1]{Sobre o autor}{author}
 \authoridentity
-\section*{About the Author}
-\noindent Osvaldo L. Santos-Pereira is a Brazilian physicist and data scientist. Born in Belém, Pará, he earned his bachelor's and master's degrees in physics at the University of Campinas (\mbox{UNICAMP}). In 2011, he left a doctoral programme in applied mathematics at UNICAMP to work in finance. He later returned to academic research and completed a PhD in physics at the Federal University of Rio de Janeiro (UFRJ), where he studied general relativity. He also holds an MBA in Big Data and Analytics from the University of São Paulo.
+\section*{Sobre o autor}
+\noindent Osvaldo L. Santos-Pereira é físico e cientista de dados brasileiro. Nascido em Belém, Pará, obteve o bacharelado e o mestrado em física na Universidade Estadual de Campinas (\mbox{UNICAMP}). Em 2011, deixou o doutorado em matemática aplicada na UNICAMP para atuar no mercado financeiro. Posteriormente, retornou à pesquisa acadêmica e concluiu o doutorado em física na Universidade Federal do Rio de Janeiro (UFRJ), onde estudou relatividade geral. Possui também MBA em Big Data e Analytics pela Universidade de São Paulo.
 
-Over some fifteen years in the private sector, he has worked as a data scientist, consultant and technical lead in finance, healthcare, education, technology and industry. His work has taken him from formulating statistical questions and building predictive models to leading teams responsible for deploying and monitoring those models in practice.
+Ao longo de cerca de quinze anos no setor privado, atuou como cientista de dados, consultor e líder técnico nos setores financeiro, de saúde, educação, tecnologia e indústria. Sua atuação abrange a formulação de questões estatísticas, a construção de modelos preditivos e a liderança de equipes responsáveis por sua implementação e monitoramento.
 
-His research at UFRJ spans gravitation, cosmology and computational physics. He also \mbox{studies} economic data using methods from statistical physics. As a guest lecturer at Faculdade Sírio-Libanês and Faculdade Israelita de Ciências da Saúde Albert Einstein, he has taught artificial intelligence, data science, biostatistics and quantitative methods in healthcare.
+Sua pesquisa na UFRJ abrange gravitação, cosmologia e física computacional. Também estuda dados econômicos utilizando métodos da física estatística. Como professor convidado da Faculdade Sírio-Libanês e da Faculdade Israelita de Ciências da Saúde Albert Einstein, ministrou disciplinas de inteligência artificial, ciência de dados, bioestatística e métodos quantitativos em saúde.
 
-The present lecture series is situated at the intersection of analytical mechanics and scientific computation. Its format connects mathematical derivations with numerical experiments: the governing equations are obtained from physical principles, and their consequences are then examined through explicit trajectories and conservation laws. The materials are intended for independent study and reproducible calculations.
+Esta série de aulas situa-se na interseção entre a mecânica analítica e a computação científica. Seu formato conecta as deduções matemáticas aos experimentos numéricos: as equações de movimento são obtidas a partir de princípios físicos e suas consequências são examinadas por meio de trajetórias explícitas e leis de conservação. Os materiais destinam-se ao estudo independente e a cálculos reprodutíveis.
 
-The research profiles listed below provide complementary routes to the author's academic work. The publication indexes organize manuscripts and preprints, whereas the academic website and code repository provide access to written and computational materials. The educational and research channels offer separate routes to lecture content, and the essay platforms collect longer discussions and reflections.
+Os perfis de pesquisa listados a seguir oferecem caminhos complementares para a produção acadêmica do autor. Os índices de publicações organizam artigos e preprints, enquanto o site acadêmico e o repositório de código dão acesso a materiais escritos e computacionais. Os canais de ensino e pesquisa apresentam conteúdos de aula, e as plataformas de ensaios reúnem discussões e reflexões mais extensas.
 
-\medskip\subsection*{Research and publications}
+\medskip\subsection*{Pesquisa e publicações}
 \noindent\renewcommand{\arraystretch}{1.24}%
 \begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
-Academic website & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
+Site acadêmico & \href{https://ozsp12.github.io/}{ozsp12.github.io}\\
 Curriculum Lattes & \href{http://lattes.cnpq.br/6730251976463283}{6730251976463283}\\
-Publications & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad
+Publicações & \href{https://scholar.google.com/citations?user=HIZp0X8AAAAJ}{Google Scholar}\quad
 \href{https://www.researchgate.net/profile/Osvaldo-Santos-Pereira}{ResearchGate}\quad
 \href{https://papers.ssrn.com/sol3/cf_dev/AbsByAuth.cfm?per_id=7403100}{SSRN}\\
-Code & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
+Código & \href{https://github.com/ozsp12}{github.com/ozsp12}\\
 \end{tabular*}
-\medskip\subsection*{Lectures, essays and social media}
+\medskip\subsection*{Aulas, ensaios e redes sociais}
 \noindent\begin{tabular*}{\linewidth}{@{}p{.33\linewidth}@{\extracolsep{\fill}}p{.65\linewidth}@{}}
-YouTube & \href{https://www.youtube.com/@ozlsp12}{Education (@ozlsp12)}\quad
-\href{https://www.youtube.com/@olsp1982}{Research (@olsp1982)}\\
-Essays & \href{https://olsp1982.substack.com/}{Substack}\quad
+YouTube & \href{https://www.youtube.com/@ozlsp12}{Ensino (@ozlsp12)}\quad
+\href{https://www.youtube.com/@olsp1982}{Pesquisa (@olsp1982)}\\
+Ensaios & \href{https://olsp1982.substack.com/}{Substack}\quad
 \href{https://medium.com/@ozsp12}{Medium}\\
-Social media & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad\href{https://x.com/ozsp12}{X (@ozsp12)}\\
+Redes sociais & \href{https://www.linkedin.com/in/ozsp12}{LinkedIn}\quad\href{https://x.com/ozsp12}{X (@ozsp12)}\\
 \end{tabular*}
 \par\endgroup%
 \endgroup
 \clearpage\opening
-\section*{Preface}
-A simulation can suggest a conservation law if we know which quantities to plot together. In this lecture we derive such a law, test it on two trajectories and explain why the same symmetry permits different orbits. The calculation assumes familiarity with vectors, partial derivatives and Newton's laws.
+\section*{Prefácio}
+Uma simulação pode sugerir uma lei de conservação se soubermos quais grandezas representar conjuntamente. Nesta aula, deduzimos uma lei desse tipo, verificamos sua validade em duas trajetórias e explicamos por que a mesma simetria admite órbitas distintas. O cálculo pressupõe familiaridade com vetores, derivadas parciais e as leis de Newton.
 
-\section{Introduction}
-Imagine climbing a spiral staircase in a tower with no windows. After one turn you face the same way, one floor higher. On every step someone has painted an arrow pointing towards the central column. How far must you climb for the arrows to turn through a right angle?
+\section{Introdução}
+Imagine subir uma escada em espiral em uma torre sem janelas. Após uma volta, você está orientado no mesmo sentido, um piso acima. Em cada degrau, alguém pintou uma seta apontando para a coluna central. Quanto é necessário subir para que as setas girem um ângulo reto?
 
-The second problem in a University of California San Diego mechanics examination~\cite{ucsd2007} gives this question a dynamical setting. A particle of mass $m>0$ can move freely in three dimensions. In cylindrical coordinates, $\rho$ is the distance from the $z$ axis and $\varphi$ is the azimuth measured from the positive $x$ axis towards $y$. Given a pitch $b>0$ and a force scale $U_0>0$, define
+O segundo problema de uma prova de mecânica da Universidade da Califórnia em San Diego~\cite{ucsd2007} confere um contexto dinâmico a essa questão. Uma partícula de massa $m>0$ move-se sem vínculos em três dimensões. Em coordenadas cilíndricas, $\rho$ é a distância ao eixo $z$ e $\varphi$ é o azimute medido a partir do semieixo positivo $x$ em direção a $y$. Dados o passo $b>0$ e uma escala de força $U_0>0$, definimos
 \be
  \kappa=\frac{2\pi}{b},\qquad \psi=\varphi-\kappa z,\qquad
  U(\rho,\varphi,z)=U_0\rho\cos\psi .
  \label{eq:potential}
 \ee
-At fixed $\rho$ and phase $\psi$, Eq.~\eqref{eq:potential} assigns the same potential energy to every point on the helix in Figure~\ref{fig:geometry}. A quarter turn corresponds to a rise of $b/4$.
-\fig{.86}{helix}{geometry}{One revolution raises the point by a pitch $b$ (left). Viewed along the axis, the same curve projects onto a circle of radius $\rho$ (right).}
-\noindent The staircase describes the geometry of the field. The particle has no rail to guide it. What determines whether it follows a helix, and what remains constant if it wanders away?
+Para $\rho$ e fase $\psi$ fixos, a Eq.~\eqref{eq:potential} atribui a mesma energia potencial a todos os pontos da hélice da Figura~\ref{fig:geometry}. Um quarto de volta corresponde a uma elevação de $b/4$.
+\fig{.86}{helix}{geometry}{Uma revolução eleva o ponto por um passo $b$ (à esquerda). Vista ao longo do eixo, a mesma curva projeta-se sobre uma circunferência de raio $\rho$ (à direita).}
+\noindent A escada descreve a geometria do campo. A partícula não está presa a um trilho. O que determina se ela percorre uma hélice, e o que permanece constante se ela se afasta dessa curva?
 
-The pitch sets a length scale for the rotation of the force field. The phase is an angle, so $\kappa$ has units of inverse length and $\kappa z$ is dimensionless. The factor $U_0$ has units of force rather than energy because the potential contains the radial distance as a multiplicative factor. These dimensional checks help avoid confusing the pitch with an angular frequency.
+O passo estabelece uma escala de comprimento para a rotação da direção do campo de forças. A fase é um ângulo, portanto $\kappa$ tem dimensão de inverso de comprimento e $\kappa z$ é adimensional. O fator $U_0$ tem unidades de força, e não de energia, porque o potencial contém a distância radial como fator multiplicativo. Essas verificações dimensionais ajudam a evitar a confusão entre o passo e uma frequência angular.
 
-The distinction between a geometrical helix and a dynamical orbit is fundamental. A helix of constant phase is a curve on which the potential is constant, but this alone does not imply that Newton's equations admit motion along that curve. To remain on it, the particle must have a particular initial velocity and the force must provide the required acceleration. We will derive both requirements rather than impose them as constraints.
+A distinção entre uma hélice geométrica e uma órbita dinâmica é fundamental. Uma hélice de raio e fase constantes é uma curva sobre a qual o potencial é constante, mas isso por si só não implica que as equações de Newton admitam movimento ao longo dessa curva. Para permanecer nela, a partícula deve ter determinada velocidade inicial e a força deve fornecer a aceleração necessária. Vamos deduzir ambas as condições, em vez de impô-las como vínculos.
 
-Unlike a bead on a wire, the particle may depart from a helix without violating a constraint. The symmetry instead restricts momentum exchange.
+Diferentemente de uma partícula presa a um fio, a partícula pode afastar-se de uma hélice sem violar qualquer vínculo. A simetria restringe, em vez disso, a troca de momento.
 
-\lecturepage{Literature review and the force field}
-Goldstein, Poole and Safko~\cite[Chs.~1--2]{goldstein2002} show how the absence of a coordinate from the Lagrangian implies conservation of its conjugate momentum. For example, a potential independent of azimuth conserves angular momentum about the axis. In Eq.~\eqref{eq:potential}, both the azimuth and the axial position appear explicitly. Neither of these coordinates is cyclic.
+\lecturepage{Revisão da literatura e campo de forças}
+Goldstein, Poole e Safko~\cite[Caps.~1--2]{goldstein2002} mostram como a ausência explícita de uma coordenada na lagrangiana implica a conservação de seu momento conjugado. Por exemplo, um potencial independente do azimute conserva o momento angular em torno do eixo. Na Eq.~\eqref{eq:potential}, tanto o azimute como a posição axial aparecem explicitamente. Nenhuma dessas coordenadas é cíclica.
 
-Noether's 1918 paper, available in Tavel's English translation~\cite{noether1971}, connects continuous symmetries of the action with conservation laws. The treatment in Tong~\cite[Ch.~2]{tongnotes} gives the particle mechanics version of this argument. Here a simultaneous rotation and translation leaves the phase unchanged. We will use that observation twice, first to construct the conserved momentum and then to identify a cyclic coordinate.
+O artigo de Noether de 1918, disponível na tradução inglesa de Tavel~\cite{noether1971}, relaciona simetrias contínuas da ação a leis de conservação. O tratamento de Tong~\cite[Cap.~2]{tongnotes} apresenta esse argumento na mecânica de partículas. Aqui, uma rotação e uma translação simultâneas preservam a fase. Utilizaremos essa observação duas vezes: primeiro para construir a grandeza conservada e depois para identificar uma coordenada cíclica.
 
-\subsection*{What does the force look like at a fixed height?}
-Writing $x=\rho\cos\varphi$ and $y=\rho\sin\varphi$, expand the cosine of the difference in Eq.~\eqref{eq:potential}. The Cartesian potential is
+\subsection*{Qual é a forma da força a uma altura fixa?}
+Escrevendo $x=\rho\cos\varphi$ e $y=\rho\sin\varphi$, expandimos o cosseno da diferença na Eq.~\eqref{eq:potential} por meio de $\cos(\varphi-\kappa z)=\cos\varphi\cos(\kappa z)+\sin\varphi\sin(\kappa z)$. O potencial cartesiano é
 \be
  U=U_0\big[x\cos(\kappa z)+y\sin(\kappa z)\big].
  \label{eq:cart}
 \ee
-At a given height, Eq.~\eqref{eq:cart} is linear in $x$ and $y$. Taking the negative gradient gives the transverse force $\mathbf F_\perp=(F_x,F_y)$ and the axial force $F_z$,
+Para uma altura dada, a Eq.~\eqref{eq:cart} é linear em $x$ e $y$. Calculando o gradiente negativo, obtemos a força transversal $\mathbf F_\perp=(F_x,F_y)$ e a força axial $F_z$,
 \begin{align}
  \mathbf F_\perp&=-U_0\big(\cos(\kappa z),\sin(\kappa z)\big),\label{eq:transverse}\\
  F_z&=\kappa U_0\big[x\sin(\kappa z)-y\cos(\kappa z)\big].\label{eq:axialforce}
 \end{align}
-Equations~\eqref{eq:transverse} and \eqref{eq:axialforce} are obtained by differentiating with respect to one Cartesian coordinate at a time. The derivative with respect to $z$ acts on the trigonometric factors, whereas the derivatives with respect to $x$ and $y$ leave those factors unchanged. The force is not restricted to the horizontal plane merely because the field rotates in that plane.
+As Eqs.~\eqref{eq:transverse} e \eqref{eq:axialforce} resultam da diferenciação em relação a uma coordenada cartesiana por vez. A derivada em relação a $z$ atua sobre os fatores trigonométricos, enquanto as derivadas em relação a $x$ e $y$ não os alteram. A força não está restrita ao plano horizontal apenas porque a direção da componente transversal gira nesse plano.
 
-Figure~\ref{fig:field} shows the rotation predicted by Eq.~\eqref{eq:transverse}. The transverse force always has magnitude $U_0$. At $z=0$ it points along $-x$, and at $z=b/4$ it points along $-y$.
-\fig{.94}{helix_field}{field}{Horizontal slices of the field. The arrows show the transverse force, perpendicular to the lines of constant potential in each slice.}
-\noindent The axial force in Eq.~\eqref{eq:axialforce} varies across a slice. At $z=0$, for instance, it equals $-\kappa U_0 y$. Two particles at opposite values of $y$ experience equal transverse forces and opposite axial forces. Both force equations remain regular on the axis, where the azimuth is undefined.
+A Figura~\ref{fig:field} mostra a rotação prevista pela Eq.~\eqref{eq:transverse}. A força transversal tem sempre módulo $U_0$. Em $z=0$, aponta no sentido de $-x$ e, em $z=b/4$, no sentido de $-y$.
+\fig{.94}{helix_field}{field}{Cortes horizontais do campo. As setas mostram a força transversal, perpendicular às linhas de potencial constante em cada corte.}
+\noindent A força axial da Eq.~\eqref{eq:axialforce} varia ao longo de um corte. Em $z=0$, por exemplo, ela vale $-\kappa U_0 y$. Duas partículas em valores opostos de $y$ experimentam forças transversais iguais e forças axiais opostas. Ambas as equações permanecem regulares sobre o eixo, onde o azimute não está definido.
 
-The horizontal potential contours are parallel straight lines, not concentric circles. Moving along a contour preserves the potential at fixed height, but moving vertically generally does not.
+As curvas de nível do potencial horizontal são retas paralelas, não circunferências concêntricas. Mover-se ao longo de uma dessas linhas preserva o potencial a altura fixa; mover-se verticalmente, em geral, não.
 
-\lecturepage{Derivation of the equations of motion}
-Cylindrical coordinates separate the distance to the axis from the angle of rotation. To obtain the kinetic energy in these coordinates, differentiate the relations for $x$ and $y$ used in Eq.~\eqref{eq:cart}. The product rule gives
+\lecturepage{Dedução das equações de movimento}
+As coordenadas cilíndricas separam a distância ao eixo do ângulo de rotação. Para obter a energia cinética nessas coordenadas, diferenciamos as relações para $x$ e $y$ utilizadas na Eq.~\eqref{eq:cart}. A regra do produto fornece
 \begin{align}
  \dot x&=\dot\rho\cos\varphi-\rho\dot\varphi\sin\varphi,\label{eq:vx}\\
  \dot y&=\dot\rho\sin\varphi+\rho\dot\varphi\cos\varphi.\label{eq:vy}
 \end{align}
-On squaring and adding Eqs.~\eqref{eq:vx} and \eqref{eq:vy}, the mixed terms cancel. The transverse speed squared is $\dot\rho^2+\rho^2\dot\varphi^2$. Adding the axial contribution and subtracting the potential in Eq.~\eqref{eq:potential} gives the Lagrangian
+Elevando ao quadrado e somando as Eqs.~\eqref{eq:vx} e \eqref{eq:vy}, os termos mistos se cancelam. O quadrado da velocidade transversal é $\dot\rho^2+\rho^2\dot\varphi^2$. Acrescentando a contribuição axial à energia cinética e subtraindo o potencial da Eq.~\eqref{eq:potential}, obtemos a lagrangiana
 \be
  L=\tfrac12m\big(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2\big)
        -U_0\rho\cos(\varphi-\kappa z).
  \label{eq:L}
 \ee
-For each coordinate $q$, define $p_q=\partial L/\partial\dot q$. The three velocity derivatives of Eq.~\eqref{eq:L} are
+Para cada coordenada $q$, definimos o momento conjugado $p_q=\partial L/\partial\dot q$. As três derivadas da Eq.~\eqref{eq:L} em relação às velocidades são
 \be
  p_\rho=m\dot\rho,\qquad p_\varphi=m\rho^2\dot\varphi,\qquad p_z=m\dot z.
  \label{eq:momenta}
 \ee
-The middle expression in Eq.~\eqref{eq:momenta} is the angular momentum about the $z$ axis. The other two momenta have dimensions of linear momentum.
+A expressão central na Eq.~\eqref{eq:momenta} é o momento angular em torno do eixo $z$. Os dois outros momentos têm dimensões de momento linear.
 
-\subsection*{Radial acceleration, torque and axial force}
-The Euler--Lagrange equations read $\dot p_q=\partial L/\partial q$. Both the kinetic energy and the potential in Eq.~\eqref{eq:L} depend on $\rho$. Their derivatives give
+\subsection*{Aceleração radial, torque e força axial}
+As equações de Euler--Lagrange são $\dot p_q=\partial L/\partial q$. Tanto a energia cinética como o potencial da Eq.~\eqref{eq:L} dependem de $\rho$. Suas derivadas fornecem
 \be
  m\ddot\rho=m\rho\dot\varphi^2-U_0\cos\psi .
  \label{eq:radial}
 \ee
-Moving the first term on the right of Eq.~\eqref{eq:radial} to the left recovers the radial component of Newton's law. The physical radial acceleration is $\ddot\rho-\rho\dot\varphi^2$. It can be nonzero even at constant radius.
+Passando o primeiro termo do membro direito da Eq.~\eqref{eq:radial} para o esquerdo, recuperamos a componente radial da lei de Newton. A aceleração radial física é $\ddot\rho-\rho\dot\varphi^2$. Ela pode ser não nula mesmo para raio constante.
 
-For the two remaining equations, use $\partial\psi/\partial\varphi=1$ and $\partial\psi/\partial z=-\kappa$. The chain rule applied to $-U_0\rho\cos\psi$ gives
+Para as duas equações restantes, utilizamos $\partial\psi/\partial\varphi=1$ e $\partial\psi/\partial z=-\kappa$. A regra da cadeia aplicada a $-U_0\rho\cos\psi$ fornece
 \begin{align}
  \dot p_\varphi&=U_0\rho\sin\psi,\label{eq:torque}\\
  \dot p_z&=-\kappa U_0\rho\sin\psi.\label{eq:axial}
 \end{align}
-The right side of Eq.~\eqref{eq:torque} is the torque about the axis. Differentiating the angular momentum in Eq.~\eqref{eq:momenta} explicitly gives
+O membro direito da Eq.~\eqref{eq:torque} é o torque em torno do eixo. Diferenciando explicitamente o momento angular da Eq.~\eqref{eq:momenta}, obtemos
 \be
  m\rho^2\ddot\varphi+2m\rho\dot\rho\dot\varphi=U_0\rho\sin\psi .
  \label{eq:angular}
 \ee
-The second term in Eq.~\eqref{eq:angular} accounts for a changing moment of inertia. In Eq.~\eqref{eq:axial} the right side equals the force in Eq.~\eqref{eq:axialforce}, as follows by expanding $\sin(\varphi-\kappa z)$. Thus a single phase controls the torque and the axial force, with a fixed ratio whenever they are nonzero.
+O segundo termo da Eq.~\eqref{eq:angular} leva em conta a variação do momento de inércia. Na Eq.~\eqref{eq:axial}, o membro direito é igual à força da Eq.~\eqref{eq:axialforce}, como se verifica expandindo $\sin(\varphi-\kappa z)$. Assim, uma única fase controla o torque e a força axial, com razão fixa sempre que são não nulos.
 
-\subsection*{Energy conservation}
-The Lagrangian in Eq.~\eqref{eq:L} has no explicit time dependence. Along a solution, the time derivative of $\sum_q p_q\dot q-L$ equals $-\partial L/\partial t=0$. Substitution of Eq.~\eqref{eq:momenta} gives the conserved energy
+\subsection*{Conservação da energia}
+A lagrangiana da Eq.~\eqref{eq:L} não depende explicitamente do tempo. Ao longo de uma solução, a derivada temporal de $\sum_q p_q\dot q-L$ é igual a $-\partial L/\partial t=0$. A substituição da Eq.~\eqref{eq:momenta} fornece a energia conservada
 \be
  E=\tfrac12m\big(\dot\rho^2+\rho^2\dot\varphi^2+\dot z^2\big)
       +U_0\rho\cos\psi .
  \label{eq:energy}
 \ee
-The potential term in Eq.~\eqref{eq:energy} is constant on any curve of fixed radius and phase. Along such a trajectory the speed must therefore be constant. A second conservation law follows from the geometry of the field.
+O termo potencial na Eq.~\eqref{eq:energy} é constante em qualquer curva de raio e fase fixos. Em uma trajetória desse tipo, o módulo da velocidade também deve ser constante. Uma segunda lei de conservação decorre da geometria do campo.
 
-\lecturepage{Screw symmetry and the conserved momentum}
-Consider a rotation by a constant angle $\varepsilon$ accompanied by a translation along the axis,
+\lecturepage{Simetria helicoidal e momento conservado}
+Considere uma rotação de ângulo constante $\varepsilon$, acompanhada por uma translação ao longo do eixo,
 \be
  \rho'=\rho,\qquad \varphi'=\varphi+\varepsilon,\qquad
  z'=z+\frac{\varepsilon}{\kappa}.
  \label{eq:screw}
 \ee
-The changes in $\varphi$ and $\kappa z$ cancel in the phase. Equation~\eqref{eq:screw} also preserves all three generalized velocities. The Lagrangian in Eq.~\eqref{eq:L} is therefore invariant for every $\varepsilon$.
+As variações de $\varphi$ e $\kappa z$ se cancelam na fase. A Eq.~\eqref{eq:screw} também preserva as três velocidades generalizadas. Portanto, a lagrangiana da Eq.~\eqref{eq:L} é invariante para todo $\varepsilon$.
 
-The transformation is continuous: its parameter is not restricted to complete turns. It maps every point and velocity to another admissible point and velocity, without selecting a particular trajectory. This is why the conserved momentum applies even when the phase changes.
+A transformação é contínua: seu parâmetro não está restrito a voltas completas. Ela transforma cada posição e velocidade em outra posição e velocidade admissíveis, sem selecionar uma trajetória particular. Por isso, o momento conservado permanece válido mesmo quando a fase varia.
 
-Let $\xi_q=\partial q'/\partial\varepsilon|_0$ be the infinitesimal displacement per unit angle. Differentiate the invariance identity along a solution, using $\partial L/\partial q=\dot p_q$ in the second step. This gives Noether's identity for the present transformation,
+Seja $\xi_q=\partial q'/\partial\varepsilon|_0$ o deslocamento infinitesimal por unidade de ângulo. Diferencie a identidade de invariância ao longo de uma solução, utilizando $\partial L/\partial q=\dot p_q$ no segundo passo. Isso fornece a identidade de Noether para a transformação em questão,
 \be
  0=\left.\frac{\partial L(q',\dot q')}{\partial\varepsilon}\right|_0
    =\sum_q(\dot p_q\xi_q+p_q\dot\xi_q)
    =\frac{\dd}{\dd t}\sum_q p_q\xi_q .
  \label{eq:noether}
 \ee
-Inserting $(\xi_\rho,\xi_\varphi,\xi_z)=(0,1,1/\kappa)$ into Eq.~\eqref{eq:noether} gives the conserved quantity
+Substituindo $(\xi_\rho,\xi_\varphi,\xi_z)=(0,1,1/\kappa)$ na Eq.~\eqref{eq:noether}, obtemos a grandeza conservada
 \be
  \Lambda=p_\varphi+\frac{p_z}{\kappa}
          =m\rho^2\dot\varphi+\frac{mb}{2\pi}\dot z .
  \label{eq:lambda}
 \ee
-Both terms in Eq.~\eqref{eq:lambda} have units of angular momentum. Subtracting the initial value from the value at time $t$ gives a prediction for the changes plotted in Figure~\ref{fig:exchange},
+Ambos os termos da Eq.~\eqref{eq:lambda} têm unidades de momento angular. Subtraindo o valor inicial daquele no instante $t$, obtemos uma previsão para as variações representadas na Figura~\ref{fig:exchange},
 \be
  \Delta p_z=-\kappa\,\Delta p_\varphi .
  \label{eq:exchange}
 \ee
-We can also verify Eq.~\eqref{eq:exchange} by adding Eq.~\eqref{eq:torque} to Eq.~\eqref{eq:axial} divided by $\kappa$ and integrating in time.
-\fig{.82}{helix_exchange}{exchange}{Momentum changes for the perturbed orbit of Section~\ref{sec:orbits}. At six seconds the two contributions are approximately $-0.1574$ and $+0.1574\,\mathrm{kg\,m^2/s}$, respectively.}
+Também podemos verificar a Eq.~\eqref{eq:exchange} somando a Eq.~\eqref{eq:torque} à Eq.~\eqref{eq:axial} dividida por $\kappa$ e integrando no tempo.
+\fig{.82}{helix_exchange}{exchange}{Variações dos momentos para a órbita perturbada da Seção~\ref{sec:orbits}. Aos seis segundos, as duas contribuições são aproximadamente $-0.1574$ e $+0.1574\,\mathrm{kg\,m^2/s}$, respectivamente.}
 
-\subsection*{A cyclic coordinate}
-Use $(\rho,\psi,s)$ with $s=z$ and $\varphi=\psi+\kappa s$. The coordinate $s$ enters the Lagrangian only through its velocity, since $\dot\varphi=\dot\psi+\kappa\dot s$. At fixed $\dot\psi$ the chain rule gives
+\subsection*{Uma coordenada cíclica}
+Utilize $(\rho,\psi,s)$ com $s=z$ e $\varphi=\psi+\kappa s$. A coordenada $s$ entra na lagrangiana apenas por meio de sua velocidade, pois $\dot\varphi=\dot\psi+\kappa\dot s$. Mantendo $\dot\psi$ fixo, a regra da cadeia fornece
 \be
  p_s=\frac{\partial L}{\partial\dot s}
      =\kappa p_\varphi+p_z=\kappa\Lambda .
  \label{eq:cyclic}
 \ee
-Equation~\eqref{eq:cyclic} recovers the same conservation law from $\dot p_s=0$. The factor $\kappa$ converts the momentum per unit angle to momentum per unit axial displacement.
+A Eq.~\eqref{eq:cyclic} recupera a mesma lei de conservação a partir de $\dot p_s=0$. O fator $\kappa$ converte o momento por unidade de ângulo em momento por unidade de deslocamento axial.
 
-\lecturepage{An exact helix and a perturbed orbit}\label{sec:orbits}
-Suppose $\rho=R>0$, $\varphi=\Omega t$ and $z=vt$, with constant $\Omega$ and $v$. The phase stays zero if $\Omega=\kappa v$. The torque and axial force in Eqs.~\eqref{eq:torque} and \eqref{eq:axial} then vanish. Setting $\ddot\rho=0$ in Eq.~\eqref{eq:radial} leaves the two conditions
+\lecturepage{Uma hélice exata e uma órbita perturbada}\label{sec:orbits}
+Suponha $\rho=R>0$, $\varphi=\Omega t$ e $z=vt$, com $\Omega$ e $v$ constantes. A fase permanece nula se $\Omega=\kappa v$. O torque e a força axial nas Eqs.~\eqref{eq:torque} e \eqref{eq:axial} se anulam. Impondo $\ddot\rho=0$ na Eq.~\eqref{eq:radial}, restam as duas condições
 \be
  mR\Omega^2=U_0,\qquad v=\frac{\Omega}{\kappa}.
  \label{eq:conditions}
 \ee
-The transverse force supplies exactly the centripetal acceleration required by the first relation in Eq.~\eqref{eq:conditions}. With the particle starting on the positive $x$ axis, its position is
+A força transversal fornece exatamente a aceleração centrípeta exigida pela primeira relação da Eq.~\eqref{eq:conditions}. Com a partícula iniciando no semieixo positivo $x$, sua posição é
 \be
  \mathbf r(t)=\big(R\cos\Omega t,\ R\sin\Omega t,\ \Omega t/\kappa\big).
  \label{eq:orbit}
 \ee
-Both signs of $\Omega$ satisfy the force-balance condition in Eq.~\eqref{eq:conditions}, provided the sign of $v$ changes with it. They describe motion in opposite directions along the same geometric helix. The analysis below uses the positive branch.
+Ambos os sinais de $\Omega$ satisfazem a condição de equilíbrio radial da Eq.~\eqref{eq:conditions}, desde que o sinal de $v$ varie junto com ele. Correspondem a movimentos em sentidos opostos ao longo da mesma hélice geométrica. A análise a seguir utiliza o ramo positivo.
 
-For $m=1.00\,\mathrm{kg}$, $U_0=0.60\,\mathrm N$, $R=0.60\,\mathrm m$ and $b=7.50\,\mathrm m$, the positive root is $\Omega=1.00\,\mathrm{rad/s}$. Equation~\eqref{eq:orbit} predicts a rise of $7.50\,\mathrm m$ in one period of $2\pi\,\mathrm s$.
+Para $m=1.00\,\mathrm{kg}$, $U_0=0.60\,\mathrm N$, $R=0.60\,\mathrm m$ e $b=7.50\,\mathrm m$, a raiz positiva é $\Omega=1.00\,\mathrm{rad/s}$. A Eq.~\eqref{eq:orbit} prevê uma elevação de $7.50\,\mathrm m$ em um período de $2\pi\,\mathrm s$.
 
-\subsection*{Changing one component of the velocity}
-Start both trajectories at $(R,0,0)$ with $\dot x_0=0$ and $\dot z_0=\Omega/\kappa\simeq1.194\,\mathrm{m/s}$. Increase $\dot y_0$ from $0.60$ to $0.64\,\mathrm{m/s}$ in the second run. Since $\dot\varphi_0=\dot y_0/R$, the initial radial acceleration of the perturbed particle is
+\subsection*{Alterando uma componente da velocidade}
+Inicie ambas as trajetórias em $(R,0,0)$, com $\dot x_0=0$ e $\dot z_0=\Omega/\kappa\simeq1.194\,\mathrm{m/s}$. Aumente $\dot y_0$ de $0.60$ para $0.64\,\mathrm{m/s}$ no segundo experimento. Como $\dot\varphi_0=\dot y_0/R$, a aceleração inicial da coordenada radial da partícula perturbada é
 \be
  \ddot\rho_0=\frac{\dot y_0^2}{R}-\frac{U_0}{m}
            \simeq 0.0827\,\mathrm{m/s^2} .
  \label{eq:departure}
 \ee
-Equation~\eqref{eq:departure} predicts an initial increase in radius. As the phase changes, the axial force also changes, producing the displacement seen in Figure~\ref{fig:runs}.
-\fig{.88}{helix_runs}{runs}{Distance to the axis (top) and axial displacement $\Delta z=z-\Omega t/\kappa$ relative to the exact helix (bottom). Both trajectories start with the same axial velocity.}
+A Eq.~\eqref{eq:departure} prevê um aumento inicial do raio. À medida que a fase varia, a força axial também varia, produzindo o deslocamento observado na Figura~\ref{fig:runs}.
+\fig{.88}{helix_runs}{runs}{Distância ao eixo (acima) e deslocamento axial $\Delta z=z-\Omega t/\kappa$ em relação à hélice exata (abaixo). Ambas as trajetórias começam com a mesma velocidade axial.}
 
-\noindent Open \texttt{aula\_02\_potencial\_helicoidal.html} and select the second orbit. From the paused initial state, press the right arrow six times. At $t=6\,\mathrm s$ the perturbed particle has $\rho\simeq0.433\,\mathrm m$ and $z\simeq7.458\,\mathrm m$. It is about $0.296\,\mathrm m$ ahead of the exact helix along the axis.
+\noindent Abra \texttt{aula\_02\_potencial\_helicoidal.html} e selecione a segunda órbita. A partir do estado inicial pausado, pressione a seta direita seis vezes. Em $t=6\,\mathrm s$, a partícula perturbada apresenta $\rho\simeq0.433\,\mathrm m$ e $z\simeq7.458\,\mathrm m$. Ao longo do eixo, ela está cerca de $0.296\,\mathrm m$ à frente da hélice exata.
 
-The perturbation changes the angular velocity but not the axial velocity, so the phase velocity is nonzero. Torque and axial force subsequently develop.
+A perturbação altera a velocidade angular, mas não a velocidade axial, de modo que a velocidade da fase é não nula. O torque e a força axial surgem em seguida.
 
-\lecturepage{Technical discussion}
-\subsection*{Comparing the two orbits}
-The two launches have different values of both invariants. Increasing $\dot y_0$ adds $0.0248\,\mathrm J$ to the energy in Eq.~\eqref{eq:energy} and $0.024\,\mathrm{kg\,m^2/s}$ to $\Lambda$ in Eq.~\eqref{eq:lambda}. Conservation holds separately along each orbit. Figure~\ref{fig:projection} shows how a small change in launch speed alters the radial motion.
-\fig{.85}{helix_projection}{projection}{Transverse path (left) and radial velocity versus radius (right) over twelve seconds. The exact helix projects to a single point in the radial plane.}
+\lecturepage{Discussão técnica}
+\subsection*{Comparação das duas órbitas}
+Os dois lançamentos têm valores distintos de ambos os invariantes. O aumento de $\dot y_0$ acrescenta $0.0248\,\mathrm J$ à energia da Eq.~\eqref{eq:energy} e $0.024\,\mathrm{kg\,m^2/s}$ a $\Lambda$ na Eq.~\eqref{eq:lambda}. A conservação é válida separadamente ao longo de cada órbita. A Figura~\ref{fig:projection} mostra como uma pequena alteração na velocidade inicial modifica o movimento radial.
+\fig{.85}{helix_projection}{projection}{Trajetória transversal (à esquerda) e velocidade radial em função do raio (à direita) ao longo de doze segundos. A hélice exata corresponde a um único ponto no espaço de fase radial.}
 
-\noindent During this interval the perturbed orbit returns to the same radius with different radial velocities. The radial plot omits the phase and axial velocity. A crossing in this projection therefore need not indicate a return to the full initial state. A finite orbit segment alone cannot establish stability.
+\noindent Nesse intervalo, a órbita perturbada retorna ao mesmo raio com velocidades radiais diferentes. O gráfico radial omite a fase e a velocidade axial. Um cruzamento nessa projeção não implica necessariamente retorno ao estado inicial completo. Um segmento finito de órbita, por si só, não demonstra estabilidade.
 
-\subsection*{Checks on the numerical integration}
-The simulation integrates Eqs.~\eqref{eq:transverse} and \eqref{eq:axialforce} with the classical fourth-order Runge--Kutta method~\cite[Ch.~II]{hairer1993} and step $1/480\,\mathrm s$. To evaluate Eq.~\eqref{eq:lambda} without reconstructing the azimuth, use the Cartesian form
+\subsection*{Verificações da integração numérica}
+A simulação integra as Eqs.~\eqref{eq:transverse} e \eqref{eq:axialforce} pelo método clássico de Runge--Kutta de quarta ordem~\cite[Cap.~II]{hairer1993}, com passo de $1/480\,\mathrm s$. Para avaliar a Eq.~\eqref{eq:lambda} sem reconstruir o azimute, utilize a forma cartesiana
 \be
  \Lambda=m\left(x\dot y-y\dot x+\dot z/\kappa\right).
  \label{eq:cartLambda}
 \ee
-Sampling both runs at $60\,\mathrm{Hz}$ for $120\,\mathrm s$ gave maximum absolute changes below $1.1\times10^{-13}\,\mathrm J$ in energy and $1.1\times10^{-13}\,\mathrm{kg\,m^2/s}$ in Eq.~\eqref{eq:cartLambda}. The exact run also satisfied $|\rho-R|<4.4\times10^{-11}\,\mathrm m$. This last check compares a coordinate directly with the analytical solution. The offset in Figure~\ref{fig:runs} measures the effect of a different initial velocity.
+A amostragem de ambas as execuções a $60\,\mathrm{Hz}$ durante $120\,\mathrm s$ forneceu variações absolutas máximas inferiores a $1.1\times10^{-13}\,\mathrm J$ na energia e a $1.1\times10^{-13}\,\mathrm{kg\,m^2/s}$ na Eq.~\eqref{eq:cartLambda}. A execução exata também satisfez $|\rho-R|<4.4\times10^{-11}\,\mathrm m$. Essa última verificação compara diretamente uma coordenada com a solução analítica. O desvio da Figura~\ref{fig:runs} mede o efeito de uma velocidade inicial diferente.
 \readinglist
 
 \end{document}

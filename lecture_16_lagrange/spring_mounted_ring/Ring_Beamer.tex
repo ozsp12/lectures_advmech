@@ -1,5 +1,7 @@
 \documentclass[aspectratio=169,11pt,handout]{beamer}
 \usepackage[T1]{fontenc}
+\usepackage{babel}
+\babelprovide[import,main]{brazilian}
 \usepackage{lmodern,amsmath,amssymb,tikz,cancel}
 \usetikzlibrary{arrows.meta,decorations.pathmorphing,calc}
 % siunitx is the preferred unit formatter. The fallback keeps this
@@ -30,6 +32,7 @@
 \definecolor{rule}{HTML}{BACAD0}
 \definecolor{pale}{HTML}{F1F6F7}
 \setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{equation}[numbered]
 \usefonttheme{serif}
 \usefonttheme{professionalfonts}
 \setbeamercolor{normal text}{fg=black,bg=white}
@@ -104,143 +107,148 @@
 \end{tikzpicture}}
 
 \newcommand{\Repo}{https://github.com/ozsp12/lectures_advmech/tree/main/lecture_16_lagrange/spring_mounted_ring}
-\hypersetup{pdftitle={A Bead on a Spring-Mounted Ring},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,urlcolor=teal}
+\hypersetup{pdftitle={Uma Partícula em um Anel Preso a Molas},pdfauthor={Osvaldo L. Santos-Pereira},colorlinks=true,urlcolor=teal}
 \begin{document}
 \begin{frame}[plain]
 \centering
 {\fontsize{23}{26}\selectfont\bfseries
- A Bead on a Spring-Mounted Ring\par}
+ Uma Partícula em um Anel Preso a Molas\par}
 \vspace{4mm}
 \resizebox{.76\linewidth}{!}{\systemdiagram}\par
 \vspace{3mm}
 Osvaldo L. Santos-Pereira, PhD
 \end{frame}
 
-\begin{frame}{The physical problem}
+\begin{frame}{O problema físico}
 \begin{columns}[c,onlytextwidth]
 \column{.60\textwidth}
 \centering\resizebox{\linewidth}{!}{\systemdiagram}
 \column{.37\textwidth}
-The ring of mass $M$ and radius $a$ translates horizontally without rotation. The bead of mass $m$ slides without friction.
+O anel de massa $M$ e raio $a$ translada horizontalmente sem girar. A partícula de massa $m$ desliza sem atrito.
 
-Each spring has stiffness $k$ and is relaxed at $X=0$.
+Cada mola tem constante elástica $k$ e está relaxada em $X=0$.
 \end{columns}
 \vfill
-\heading{At release}
-The bead starts from rest at $\theta_0=60^\circ$. Which way does the ring accelerate?
+\heading{Na soltura}
+A partícula parte do repouso em $\theta_0=60^\circ$. Em que sentido o anel acelera?
 \end{frame}
 
-\begin{frame}{Coordinates and velocities}
+\begin{frame}{Coordenadas e velocidades}
 \begin{columns}[c,onlytextwidth]
 \column{.38\textwidth}
 \centering\resizebox{.94\linewidth}{!}{\coordinates}
 \column{.59\textwidth}
-$X$ is the horizontal displacement of the centre and $\theta$ is the angle from the downward vertical.
-\[
+$X$ é o deslocamento horizontal do centro, e $\theta$ é o ângulo medido a partir da vertical descendente.
+\begin{equation}\label{eq:1}
 x=X+a\sin\theta,\qquad y=-a\cos\theta .
-\]
-Differentiate with respect to time:
-\[
+\end{equation}
+Derivando em relação ao tempo:
+\begin{equation}\label{eq:2}
 \dot x=\dot X+a\dot\theta\cos\theta,\quad
 \dot y=a\dot\theta\sin\theta .
-\]
+\end{equation}
 \end{columns}
 \vfill
-Squaring and adding the two velocity components gives
-\[
+Elevando ao quadrado e somando as duas componentes da velocidade,
+\begin{equation}\label{eq:3}
 v^2=\dot X^2+\focus{2a\cos\theta\,\dot X\dot\theta}+a^2\dot\theta^2.
-\]
-The mixed term expresses the kinematic coupling.
+\end{equation}
+O termo misto expressa o acoplamento cinemático.
 \end{frame}
 
-\begin{frame}{The Lagrangian}
+\begin{frame}{A lagrangiana}
 \tight
-The kinetic energy is $T=\frac12 M\dot X^2+\frac12 mv^2$. Substituting the squared speed gives
-\[
+A energia cinética é $T=\frac12 M\dot X^2+\frac12 mv^2$. Substituindo o quadrado da velocidade,
+\begin{equation}\label{eq:4}
 T=\frac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta+\frac12ma^2\dot\theta^2 .
-\]
-The springs contribute $\frac12kX^2+\frac12k(-X)^2=kX^2$. With the gravitational zero at the ring centre, $U=kX^2-mga\cos\theta$.
-\[
+\end{equation}
+Com o zero gravitacional no centro do anel, a energia potencial é
+\begin{equation}\label{eq:5}
+U=\tfrac12 kX^2+\tfrac12 k(-X)^2-mga\cos\theta
+=kX^2-mga\cos\theta.
+\end{equation}
+\begin{equation}\label{eq:6}
 \begin{aligned}
 L=T-U={}&\frac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta\\
 &+\frac12ma^2\dot\theta^2-kX^2+mga\cos\theta .
 \end{aligned}
-\]
-For each generalised coordinate $q\in\{X,\theta\}$, define the conjugate momentum $p_q=\partial L/\partial\dot q$. Euler--Lagrange gives
-\[
+\end{equation}
+Para cada coordenada generalizada $q\in\{X,\theta\}$, defina o momento conjugado $p_q=\partial L/\partial\dot q$ (\textit{conjugate momentum}). Euler--Lagrange fornece
+\begin{equation}\label{eq:7}
 \frac{\dd p_q}{\dd t}=\frac{\partial L}{\partial q}.
-\]
+\end{equation}
 \end{frame}
 
-\begin{frame}{Euler--Lagrange equation for $X$}
+\begin{frame}{Equação de Euler--Lagrange para $X$}
 \tight
-Differentiate $L$ with respect to $\dot X$ and $X$ independently:
-\[
+Derive $L$ em relação a $\dot X$ e a $X$ independentemente:
+\begin{equation}\label{eq:8}
 p_X\equiv\frac{\partial L}{\partial\dot X}
 =(M+m)\dot X+ma\cos\theta\,\dot\theta,
 \qquad
 \frac{\partial L}{\partial X}=-2kX.
-\]
-The time derivative acts on both $\cos\theta$ and $\dot\theta$. Since $\frac{\dd}{\dd t}\cos\theta=-\sin\theta\,\dot\theta$, the product rule gives
-\[
+\end{equation}
+A derivada temporal atua sobre $\cos\theta$ e $\dot\theta$. Como $\frac{\dd}{\dd t}\cos\theta=-\sin\theta\,\dot\theta$, a regra do produto fornece
+\begin{equation}\label{eq:9}
 \frac{\dd p_X}{\dd t}=(M+m)\ddot X
 +ma\cos\theta\,\ddot\theta-ma\sin\theta\,\dot\theta^2.
-\]
-Equate this expression to $\partial L/\partial X$ and move the spring term to the left:
-\[
+\end{equation}
+Iguale a expressão a $\partial L/\partial X$ e passe o termo elástico para a esquerda:
+\begin{equation}\label{eq:10}
 (M+m)\ddot X+ma\cos\theta\,\ddot\theta
 -ma\sin\theta\,\dot\theta^2+2kX=0 .
-\]
-\smallnote{$p_X$ is the total horizontal momentum. The springs exert the external horizontal force $-2kX$.}
+\end{equation}
+\smallnote{$p_X$ é o momento linear horizontal total. As molas exercem a força horizontal externa $-2kX$.}
 \end{frame}
 
-\begin{frame}{Euler--Lagrange equation for $\theta$}
+\begin{frame}{Equação de Euler--Lagrange para $\theta$}
 \tight
-The angular conjugate momentum and the coordinate derivative are
-\[
+O momento conjugado angular e a derivada em relação à coordenada são
+\begin{equation}\label{eq:11}
+\begin{aligned}
 p_\theta\equiv\frac{\partial L}{\partial\dot\theta}
-=ma^2\dot\theta+ma\cos\theta\,\dot X ,
-\qquad
+&=ma^2\dot\theta+ma\cos\theta\,\dot X,\\
 \frac{\partial L}{\partial\theta}
-=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta.
-\]
-By the product and chain rules,
-\[
+&=-ma\sin\theta\,\dot X\dot\theta-mga\sin\theta.
+\end{aligned}
+\end{equation}
+Pelas regras do produto e da cadeia,
+\begin{equation}\label{eq:12}
 \frac{\dd p_\theta}{\dd t}=ma^2\ddot\theta+ma\cos\theta\,\ddot X
 -ma\sin\theta\,\dot X\dot\theta.
-\]
-Form $\dd p_\theta/\dd t-\partial L/\partial\theta=0$. Subtracting the coordinate derivative reverses both of its signs:
-\[
+\end{equation}
+Forme $\dd p_\theta/\dd t-\partial L/\partial\theta=0$. Subtrair a derivada em relação à coordenada inverte os sinais de seus dois termos:
+\begin{equation}\label{eq:13}
 ma^2\ddot\theta+ma\cos\theta\,\ddot X
 -\focus{\cancel{ma\sin\theta\,\dot X\dot\theta}}
 +\focus{\cancel{ma\sin\theta\,\dot X\dot\theta}}+mga\sin\theta=0.
-\]
-The opposite terms cancel exactly. Divide by $ma$:
-\[
+\end{equation}
+Os termos opostos cancelam-se exatamente. Divida por $ma$:
+\begin{equation}\label{eq:14}
 a\ddot\theta+\ddot X\cos\theta=-g\sin\theta.
-\]
+\end{equation}
 \end{frame}
 
-\begin{frame}{Explicit accelerations and initial prediction}
+\begin{frame}{Acelerações explícitas e previsão inicial}
 \tight
-Solve the angular equation for $\ddot\theta$ and substitute it into the horizontal equation. The coefficient of $\ddot X$ becomes $M+m-m\cos^2\theta=M+m\sin^2\theta$.
-\[
+Isole $\ddot\theta$ na equação angular e substitua na horizontal. O coeficiente de $\ddot X$ torna-se $M+m-m\cos^2\theta=M+m\sin^2\theta$.
+\begin{equation}\label{eq:15}
 \ddot X=\frac{-2kX+m\sin\theta(a\dot\theta^2+g\cos\theta)}
 {M+m\sin^2\theta},\qquad
 \ddot\theta=-\frac{g\sin\theta+\ddot X\cos\theta}{a}.
-\]
-At $X_0=0$, $\theta_0=60^\circ$, $\dot X_0=\dot\theta_0=0$, use $M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$, $k=14\,\mathrm{N/m}$ and $g=9.81\,\mathrm{m/s^2}$.
-\[
+\end{equation}
+Para $X_0=0$, $\theta_0=60^\circ$, $\dot X_0=\dot\theta_0=0$, adote $M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$, $k=14\,\mathrm{N/m}$ e $g=9.81\,\mathrm{m/s^2}$.
+\begin{equation}\label{eq:16}
 \begin{aligned}
 \ddot X_0&=\frac{0.9(9.81)\sin60^\circ\cos60^\circ}{2.4+0.9\sin^2 60^\circ}
 =+1.243\,\mathrm{m/s^2},\\
 \ddot\theta_0&=-\frac{9.81\sin60^\circ+1.243\cos60^\circ}{0.95}
 =-9.597\,\mathrm{rad/s^2}.
 \end{aligned}
-\]
+\end{equation}
 \end{frame}
 
-\begin{frame}{Why the ring accelerates to the right}
+\begin{frame}{Por que o anel acelera para a direita?}
 \begin{columns}[c,onlytextwidth]
 \column{.40\textwidth}
 \centering
@@ -265,126 +273,126 @@ At $X_0=0$, $\theta_0=60^\circ$, $\dot X_0=\dot\theta_0=0$, use $M=2.4\,\mathrm{
 \end{tikzpicture}}
 
 \column{.57\textwidth}
-At $60^\circ$, the ring pushes the bead inward, up and left. By Newton's third law the bead pushes the ring down and right. The guide balances the vertical forces on the ring.
-\[
+Em $60^\circ$, o anel empurra a partícula para o centro, para cima e para a esquerda. Pela terceira lei de Newton, a partícula empurra o anel para baixo e para a direita. A guia equilibra as forças verticais no anel.
+\begin{equation}\label{eq:17}
 P_x=(M+m)\dot X+ma\cos\theta\,\dot\theta .
-\]
-At release the springs exert no force, so $\dot P_x(0)=0$:
-\[
+\end{equation}
+Na soltura, as molas não exercem força, logo $\dot P_x(0)=0$:
+\begin{equation}\label{eq:18}
 (M+m)\ddot X_0+ma\cos\theta_0\,\ddot\theta_0=0.
-\]
-The two horizontal momenta initially change at equal and opposite rates.
+\end{equation}
+Os momentos horizontais variam inicialmente a taxas iguais e opostas.
 \end{columns}
 \end{frame}
 
-\begin{frame}{Simulation of the release}
+\begin{frame}{Simulação da soltura}
 \centering
-\includegraphics[width=.72\linewidth]{ring_release_poster.jpg}\par
-\smallnote{The ring reverses at $t\simeq0.644\,\mathrm{s}$, $X\simeq0.248\,\mathrm{m}$.}
+\includegraphics[width=.72\linewidth]{assets/ring_release_poster.jpg}\par
+\smallnote{O anel inverte o movimento em $t\simeq0.644\,\mathrm{s}$, $X\simeq0.248\,\mathrm{m}$.}
 \end{frame}
 
-\begin{frame}{Energy conservation}
-Because $L$ has no explicit time dependence, the energy $E=\dot Xp_X+\dot\theta p_\theta-L$ is conserved. Here $E=T+U$:
-\[
+\begin{frame}{Conservação da energia}
+Como $L$ não depende explicitamente do tempo, a energia $E=\dot Xp_X+\dot\theta p_\theta-L$ se conserva. Aqui, $E=T+U$:
+\begin{equation}\label{eq:19}
 \begin{aligned}
 E={}&\frac12(M+m)\dot X^2+ma\cos\theta\,\dot X\dot\theta
 +\frac12ma^2\dot\theta^2\\
 &+kX^2-mga\cos\theta .
 \end{aligned}
-\]
+\end{equation}
 \vfill
-A fourth-order Runge--Kutta integration checks the conservation law over $120\,\mathrm{s}$:
-\[
+A integração de Runge--Kutta de quarta ordem verifica a lei de conservação durante $120\,\mathrm{s}$:
+\begin{equation}\label{eq:20}
 |\Delta E|<1.3\times10^{-9}\,\mathrm{J},
 \qquad
 |E_0|=4.19\,\mathrm{J}.
-\]
-The relative error is below $3.2\times10^{-10}$.
+\end{equation}
+O erro relativo é inferior a $3.2\times10^{-10}$.
 \end{frame}
 
-\begin{frame}{Small oscillations and normal modes}
+\begin{frame}{Pequenas oscilações e modos normais}
 \tight
-Near $X=\theta=0$, retain first-order terms: $\sin\theta\simeq\theta$, $\cos\theta\simeq1$. The equations become
-\[
+Perto de $X=\theta=0$, conserve os termos de primeira ordem: $\sin\theta\simeq\theta$, $\cos\theta\simeq1$. As equações tornam-se
+\begin{equation}\label{eq:21}
 (M+m)\ddot X+ma\ddot\theta+2kX=0,
 \qquad \ddot X+a\ddot\theta+g\theta=0.
-\]
-Let $X=A\cos\omega t$, $\theta=B\cos\omega t$. Each second derivative multiplies the corresponding amplitude by $-\omega^2$:
-\[
+\end{equation}
+Sejam $X=A\cos\omega t$, $\theta=B\cos\omega t$. Cada derivada segunda multiplica a respectiva amplitude por $-\omega^2$:
+\begin{equation}\label{eq:22}
 \begin{pmatrix}2k-(M+m)\omega^2&-ma\omega^2\\
 -\omega^2&g-a\omega^2\end{pmatrix}
 \begin{pmatrix}A\\B\end{pmatrix}=0 .
-\]
-A nonzero amplitude requires the determinant to vanish. Expanding it gives
-\[
+\end{equation}
+Uma solução de amplitude não nula exige determinante nulo. Expandindo-o,
+\begin{equation}\label{eq:23}
 Ma\omega^4-[(M+m)g+2ka]\omega^2+2kg=0.
-\]
+\end{equation}
 \end{frame}
 
-\begin{frame}{Frequencies and relative amplitudes}
-Solve the quadratic in $\omega^2$ with the release parameters. The second row of the eigenvalue system gives
-\[
+\begin{frame}{Frequências e amplitudes relativas}
+Resolva a equação quadrática em $\omega^2$ com os parâmetros da soltura. A segunda linha do sistema de autovalores fornece
+\begin{equation}\label{eq:24}
 (g-a\omega^2)B=\omega^2 A,
 \qquad \frac{aB}{A}=\frac{a\omega^2}{g-a\omega^2}.
-\]
-\[
+\end{equation}
+\begin{equation}\label{eq:25}
 \begin{array}{c|cc}
- & \text{Slow} & \text{Fast}\\ \hline
-\text{Uncoupled }\omega & 2.913 & 3.213\\
-\text{Coupled }\omega & 2.468 & 4.447\\
+ & \text{Lento} & \text{Rápido}\\ \hline
+\text{Sem acoplamento }\omega & 2.913 & 3.213\\
+\text{Com acoplamento }\omega & 2.468 & 4.447\\
 aB/A & +1.44 & -2.09
 \end{array}
 \qquad [\omega]=\mathrm{rad/s}.
-\]
-Without the mixed term, $\omega_X=\sqrt{2k/(M+m)}$ and $\omega_\theta=\sqrt{g/a}$.
+\end{equation}
+Sem o termo misto, $\omega_X=\sqrt{2k/(M+m)}$ e $\omega_\theta=\sqrt{g/a}$.
 
-The kinetic coupling separates the frequencies and mixes the two coordinates in each normal mode.
+O acoplamento cinético separa as frequências e combina as duas coordenadas em cada modo normal.
 \end{frame}
 
-\begin{frame}{Two normal modes}
+\begin{frame}{Dois modos normais}
 \begin{columns}[T,onlytextwidth]
 \column{.49\textwidth}
-\heading{Slow mode: in phase}
-\includegraphics[width=\linewidth]{slow_mode_poster.jpg}
-\smallnote{The signed displacements $X$ and $a\theta$ have the same sign.}
+\heading{Modo lento: em fase}
+\includegraphics[width=\linewidth]{assets/slow_mode_poster.jpg}
+\smallnote{Os deslocamentos $X$ e $a\theta$ têm o mesmo sinal.}
 \column{.49\textwidth}
-\heading{Fast mode: out of phase}
-\includegraphics[width=\linewidth]{fast_mode_poster.jpg}
-\smallnote{The signed displacements $X$ and $a\theta$ have opposite signs.}
+\heading{Modo rápido: em oposição de fase}
+\includegraphics[width=\linewidth]{assets/fast_mode_poster.jpg}
+\smallnote{Os deslocamentos $X$ e $a\theta$ têm sinais opostos.}
 \end{columns}
 \vfill
-Both animations use the linearised equations and a ring amplitude of $0.08\,\mathrm{m}$.
+Ambas as animações utilizam as equações linearizadas e uma amplitude do anel de $0.08\,\mathrm{m}$.
 \end{frame}
 
-\begin{frame}{Limiting cases and conclusion}
-\heading{Infinite ring mass, $M\to\infty$}
-If the ring starts at rest, $\ddot X\to0$ and the bead becomes a simple pendulum:
-\[
+\begin{frame}{Casos-limite e conclusão}
+\heading{Massa infinita do anel, $M\to\infty$}
+Se o anel parte do repouso, $\ddot X\to0$ e a partícula comporta-se como um pêndulo simples:
+\begin{equation}\label{eq:26}
 \ddot\theta+\frac ga\sin\theta=0 .
-\]
-\heading{Negligible bead mass, $m\to0$}
-The ring no longer responds to the bead, but the bead still responds to the ring:
-\[
+\end{equation}
+\heading{Massa desprezível da partícula, $m\to0$}
+O anel deixa de responder à partícula, mas ela continua a responder ao movimento do anel:
+\begin{equation}\label{eq:27}
 M\ddot X+2kX=0,\qquad a\ddot\theta+\ddot X\cos\theta=-g\sin\theta .
-\]
+\end{equation}
 \vfill
-\heading{Answer to the opening question}
-The ring initially accelerates right. The same kinetic coupling that transmits motion also modifies both normal frequencies.
+\heading{Resposta à pergunta inicial}
+O anel acelera inicialmente para a direita. O mesmo acoplamento cinético que transmite movimento modifica as duas frequências normais.
 \end{frame}
-\begin{frame}[t]{Recommended reading}
+\begin{frame}[t]{Leituras recomendadas}
 
 H. Goldstein, C. P. Poole and J. L. Safko (2002).
-\textit{Classical Mechanics}, 3rd ed., Addison-Wesley.\par
+\textit{Classical Mechanics}, 3ª ed., Addison-Wesley.\par
 \medskip
 D. Tong (2004). \href{https://davidtong.org/teaching/classical-dynamics/}
-{\textit{Classical Dynamics}}, University of Cambridge, Ch. 2.\par
+{\textit{Classical Dynamics}}, Universidade de Cambridge, Cap. 2.\par
 \medskip
 D. Tong (2025). \textit{Classical Mechanics}, Cambridge UP,
 \href{https://doi.org/10.1017/9781009594530.009}{Small Oscillations}.\par
 \medskip
 UC San Diego (2007). \href{https://courses.physics.ucsd.edu/2007/Fall/physics110a/HOMEWORK/F07_mid2_soln.pdf}
-{Physics 110A, Midterm Exam \#2}, Problem 1.\par
+{Physics 110A, Midterm Exam \#2}, Problema 1.\par
 \medskip
-\href{\Repo}{Lecture notes, Python checks and simulator.}
+\href{\Repo}{Notas de aula, verificações em Python e simulador.}
 \end{frame}
 \end{document}

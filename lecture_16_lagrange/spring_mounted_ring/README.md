@@ -1,32 +1,21 @@
-# A Bead on a Spring-Mounted Ring
+# Uma partícula em um anel preso a molas
 
-A bead of mass $m$ slides without friction along a vertical circular ring of mass $M$, mounted horizontally between two springs. The independent coordinates are the displacement $X$ of the ring and the bead's angle $\theta$ from the downward vertical. The lecture derives the kinetic coupling, the nonlinear Euler–Lagrange equations and the normal modes close to equilibrium, and compares two release experiments. It explains how momentum can be exchanged through the moving constraint even in the absence of an instantaneous spring force. Numerical investigations contrast the full dynamics with the small-angle solution and quantify conservation of energy over 120 seconds.
+Uma partícula de massa $m$ desliza sem atrito sobre um anel circular vertical de massa $M$, cuja translação é restrita à direção horizontal por uma guia. Duas molas idênticas, relaxadas em $X=0$, ligam o anel a suportes fixos. As coordenadas independentes são o deslocamento horizontal $X$ do centro e o ângulo $\theta$ da partícula, medido a partir da vertical descendente. A nota deduz a lagrangiana, as equações de Euler–Lagrange não lineares e os modos normais, discute a transferência de momento por meio da força de contato e compara dois experimentos de soltura. A energia das duas molas é $kX^2$, de modo que a rigidez efetiva é $2k$.
 
-For the parameters used in the note ($M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$ and $k=14\,\mathrm{N/m}$ per spring), the two natural frequencies are approximately $2.468$ and $4.447\,\mathrm{rad/s}$. The bead released at $60^\circ$ initially drives the ring to the right. The companion simulation reproduces the two release conditions, and the verification script independently solves the coupled mass-matrix equations.
+Para $M=2.4\,\mathrm{kg}$, $m=0.9\,\mathrm{kg}$, $a=0.95\,\mathrm{m}$ e $k=14\,\mathrm{N/m}$, as frequências acopladas são aproximadamente $2.468$ e $4.447\,\mathrm{rad/s}$. Quando a partícula parte do repouso em $\theta_0=60^\circ$, a reação de contato acelera inicialmente o anel para a direita. A simulação HTML permite girar a câmera, modificar as condições iniciais e acompanhar o deslocamento, o ângulo e a energia. A integração independente verifica as acelerações, a ordem dos modos e a conservação de energia em 120 s.
 
-The interactive HTML uses a rotatable 3D representation of the translating ring, the two fixed spring mounts and the bead, with physical motion confined to the vertical plane. The bead-displaced and ring-displaced presets match the two lecture experiments; a small-angle and a rotating-bead preset permit further exploration. The time-series panels track the ring displacement and bead angle, and the energy indicator monitors absolute drift. Drag the canvas or use its arrow keys to rotate the camera; Step 1 s advances one second of physical time. All code is embedded in the HTML and runs offline.
+## Materiais
 
-The included test checks the mode ordering, initial acceleration, energy conservation, and the maximum angular discrepancy between the nonlinear and linearized solutions. The largest sampled energy drift over 120 seconds is approximately $1.21\times10^{-9}\,\mathrm{J}$.
+- [Nota de aula em português (PDF)](lecture_01_ring.pdf) e [fonte LaTeX](lecture_01_ring.tex).
+- [Apresentação Beamer em português (PDF)](Ring_Beamer.pdf) e [fonte LaTeX](Ring_Beamer.tex). São 15 slides estáticos, com equações numeradas e deduções intermediárias.
+- [Bibliografia BibTeX](references.bib).
+- [Simulação HTML](aula_01_anel_com_molas.html) · [abrir no GitHub Pages](https://ozsp12.github.io/lectures_advmech/lecture_16_lagrange/spring_mounted_ring/aula_01_anel_com_molas.html).
+- Vídeos: [soltura](ring_release.mp4), [modo lento](ring_slow.mp4) e [modo rápido](ring_fast.mp4). Exibir durante os slides 9 e 13. Os vídeos existentes foram preservados, com seus rótulos originais.
+- [Verificação Python](verify.py) e [recursos gráficos e evidências](assets/), incluindo [relatório JSON](assets/verification.json), trajetórias CSV dos primeiros 12 s e [verificação complementar](assets/verify_beamer.py) com [resultados](assets/beamer_verification.txt).
 
-## Materials
+## Reprodução
 
-- [Lecture notes (PDF)](lecture_01_ring.pdf)
-- [Complete LaTeX source](lecture_01_ring.tex) — includes the preamble, TikZ cover, author page and lecture text
-- [BibTeX bibliography](references.bib)
-- [Interactive HTML simulation](aula_01_anel_com_molas.html) — download and open locally in a browser with JavaScript enabled.
-- [Verification script](verify.py) and [assets](assets/) — vector illustrations, JSON verification report and sampled trajectories over the first 12 seconds.
-
-## Beamer presentation for the video lecture
-
-The final presentation (version 4) contains 15 static slides in British English, with one PDF page per slide and no progressive overlays. It derives the conjugate momenta and applies the product rule explicitly, explains the cancellation in the angular equation, predicts the initial motion, interprets the contact forces and compares coupled and uncoupled normal modes. Play the separate release video at slide 9 and the mode videos at slide 13. The source archive includes the poster figures, video-rendering code and independent numerical verification; the MP4s are supplied separately.
-
-- [Beamer slides, version 4 (PDF)](Ring_Beamer_v4.pdf)
-- [Beamer source (TeX)](Ring_Beamer_v4.tex) and [complete source archive (ZIP)](Ring_Beamer_v4_sources.zip) — extract the archive and run `pdflatex Ring_Beamer_v4.tex` twice. All required figures and verification scripts are included.
-- [Nonlinear release experiment (MP4)](ring_release_v3.mp4), [slow normal mode (MP4)](ring_slow_v3.mp4), and [fast normal mode (MP4)](ring_fast_v3.mp4) — 1920 × 1080, 30 fps, suitable for OBS and video editing.
-
-## Reproducibility
-
-From this directory, compile the lecture with a standard TeX Live or MiKTeX installation:
+Compile a nota a partir desta pasta:
 
 ```sh
 pdflatex lecture_01_ring.tex
@@ -35,15 +24,21 @@ pdflatex lecture_01_ring.tex
 pdflatex lecture_01_ring.tex
 ```
 
-To reproduce the numerical evidence, install NumPy and run:
+Compile a apresentação:
+
+```sh
+pdflatex Ring_Beamer.tex
+pdflatex Ring_Beamer.tex
+```
+
+Para a verificação numérica:
 
 ```sh
 python -m pip install numpy
 python verify.py
+python assets/verify_beamer.py
 ```
 
-The verification uses independent Python implementations of classical fourth-order Runge–Kutta integration with a time step of 1/480 s. The CSV files sample the first 12 seconds at 60 Hz; the [JSON report](assets/verification.json) includes the checks over 120 seconds. Floating-point roundoff may vary slightly across platforms.
+Os scripts `assets/render_video.cjs` (vídeos originais) e `assets/render_posters.cjs` (fotogramas em português), executados dentro de `assets/` com Node.js e `@napi-rs/canvas`, utilizam o mesmo `video_engine.js`. A simulação HTML pública permanece independente.
 
-The editorial layout reserves white space on the illustrated cover and limits the unused body height at the end of interior pages to 5%.
-
-[Return to Lecture 16](../) · [Course index](../../)
+[Voltar à aula 16](../) · [Índice do curso](../../)
