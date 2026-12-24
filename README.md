@@ -5,7 +5,7 @@ Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)
 
 Este projeto reúne notas de aula, estudos de problemas físicos, simulações computacionais e referências bibliográficas de mecânica avançada. O conteúdo parte da cinemática e da mecânica newtoniana, desenvolve os formalismos lagrangiano e hamiltoniano e culmina no estudo da mecânica geométrica, da dinâmica não linear, dos sistemas contínuos e da mecânica relativística.
 
-O material é destinado a estudantes de graduação avançada e pós-graduação em Física, Matemática e áreas afins. Pressupõe conhecimentos de cálculo diferencial e integral, álgebra linear e equações diferenciais ordinárias. Os capítulos têm ementas abertas, e as aulas são identificadas por tema, sem numeração. Cada aula inclui a nota e os recursos com documentação de proveniência.
+O material é destinado a estudantes de graduação avançada e pós-graduação em Física, Matemática e áreas afins. Pressupõe conhecimentos de cálculo diferencial e integral, álgebra linear e equações diferenciais ordinárias.
 
 ## Sumário
 
@@ -21,17 +21,6 @@ O material é destinado a estudantes de graduação avançada e pós-graduação
 | [08](cap_08_caos/) | Integrabilidade, dinâmica não linear e caos |
 | [09](cap_09_continuos/) | Sistemas contínuos e campos clássicos |
 | [10](cap_10_relatividade/) | Mecânica relativística |
-
-## Aulas disponíveis
-
-| Aula | Conteúdo |
-|---|---|
-| [Anel com molas](cap_04_lagrangiana/anel_com_molas/) | Vínculos móveis e modos normais. |
-| [Potencial helicoidal](cap_04_lagrangiana/potencial_helicoidal/) | Simetria helicoidal e órbitas. |
-
-## Diretrizes
-
-[Organização das aulas, recursos e proveniência](DIRETRIZES.md).
 
 ## Bibliografia
 
@@ -56,6 +45,3 @@ O material é destinado a estudantes de graduação avançada e pós-graduação
 <a href="https://x.com/ozsp12"><img src="https://cdn.simpleicons.org/x/888888" height="22" alt="X" align="absmiddle"></a> **X:** [https://x.com/ozsp12](https://x.com/ozsp12)<br>
 **SSRN:** [Página do autor](https://papers.ssrn.com/Sol3/Cf_Dev/AbsByAuth.cfm?per_id=7403100)
 
----
-
-[Materiais históricos anteriores à diretriz (incluindo apresentações descontinuadas)](https://github.com/ozsp12/lectures_advmech/tree/638ae8f24b918696d0523765d4a6b6eb2ecf5e2e)
