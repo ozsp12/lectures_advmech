@@ -1,5 +1,6 @@
 const fs=require('fs'),vm=require('vm'),{createCanvas}=require('@napi-rs/canvas');
 const js=fs.readFileSync('video_engine.js','utf8');
+const frames=JSON.parse(fs.readFileSync('video_states.json','utf8'));
 const canvas=createCanvas(1920,1080),ctx=canvas.getContext('2d');
 const scene=createCanvas(960,835),sc=scene.getContext('2d');
 const sandbox=vm.createContext({ctx:sc});
@@ -26,6 +27,8 @@ let n=0;
 for(let i=0;i<360;i++){
   ctx.fillStyle='#0d1c2a';ctx.fillRect(0,0,1920,1080);
   for(let j=0;j<2;j++){
+    sandbox.frame=frames[j][i];sandbox.trail=frames[j].slice(Math.max(0,i-150),i+1).map(row=>row.slice(0,3));sandbox.j=j;
+    vm.runInContext('runs[j].state=frame.slice();runs[j].trail=trail;runs[j].tick=2*'+i,sandbox);
     const state=vm.runInContext(`gridBackground(ctx,960,835);drawHelix(ctx,960,835,runs[${j}],true);runs[${j}].state.slice()`,sandbox);
     ctx.drawImage(scene,960*j,85);
     txt(j===0?'Exact helix':'Perturbed orbit',960*j+480,55,46,'#e1eff6','bold');
@@ -37,5 +40,5 @@ for(let i=0;i<360;i++){
   fs.writeFileSync('frames/helix-'+String(n++).padStart(4,'0')+'.jpg',buf);
   if(i===0)fs.writeFileSync('helix_poster.jpg',buf);
   if(i===180){ fs.writeFileSync('helix_at_6s.jpg',buf); for(let k=0;k<60;k++)fs.writeFileSync('frames/helix-'+String(n++).padStart(4,'0')+'.jpg',buf); }
-  vm.runInContext('for(let r of runs)for(let j=0;j<2;j++)tickRun(r)',sandbox);
+  // Physical states and trails are supplied by Python.
 }

@@ -2,10 +2,10 @@
 
 ## Ementa
 
-Este capítulo reúne os instrumentos matemáticos para descrever o movimento: espaços euclidianos, vetores, mudanças de base, curvas e referenciais móveis, coordenadas curvilíneas e métricas, campos vetoriais e conservatividade, transformações lineares, espaços duais e tensores. A ementa poderá ser ampliada conforme o desenvolvimento das aulas.
+Espaços euclidianos, vetores e mudanças de base. Curvas, triedro de Frenet e referenciais móveis. Coordenadas curvilíneas e tensor métrico. Campos vetoriais, potencial e forças conservativas. Transformações lineares, espaços duais e tensores.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

@@ -1,36 +1,66 @@
 # Potencial helicoidal
 
-Estudo do movimento sob um potencial helicoidal, em coordenadas cilíndricas e cartesianas, com simetria contínua, integral de Noether e comparação de órbitas.
+## Assuntos
 
-## Arquivos e proveniência
+Potencial helicoidal e coordenadas cilíndricas. Equações de Euler–Lagrange. Simetria helicoidal, teorema de Noether e coordenadas cíclicas. Órbitas exatas e perturbadas. Estabilidade linear.
 
-| Arquivo | Conteúdo | Origem |
-|---|---|---|
-| [assets/aula_02_potencial_helicoidal.html](assets/aula_02_potencial_helicoidal.html) | Simulação interativa | HTML/JavaScript autônomo legado, não alimentado pelo módulo Python. |
-| [assets/verificacao_complementar.txt](assets/verificacao_complementar.txt) | Resultado da verificação complementar | verificar_estabilidade.py. |
-| [assets/exact_12s.csv](assets/exact_12s.csv) | Trajetória helicoidal exata (12 s) | verify.py; integração RK4. |
-| [assets/helix_at_6s.jpg](assets/helix_at_6s.jpg) | Fotograma das órbitas em 6 s | render_posters.cjs; modelo JavaScript. |
-| [assets/helix_exchange.pdf](assets/helix_exchange.pdf) | Troca de momentos | Figura legada; invariantes verificados por verify.py, gerador da figura não localizado. |
-| [assets/helix_field.pdf](assets/helix_field.pdf) | Cortes do campo de forças | Figura legada; gerador específico não localizado. |
-| [assets/helix_projection.pdf](assets/helix_projection.pdf) | Projeção transversal e espaço de fase radial | Figura legada; gerador específico não localizado. |
-| [assets/helix_runs.pdf](assets/helix_runs.pdf) | Comparação das órbitas | Figura legada; trajetórias independentes em CSV, gerador da figura não localizado. |
-| [assets/helix_simulation.mp4](assets/helix_simulation.mp4) | Vídeo comparativo das órbitas | Legado: quadros de render_video.cjs e modelo JavaScript; não gerado em Python. |
-| [assets/helix.pdf](assets/helix.pdf) | Geometria helicoidal | Figura legada; gerador específico não localizado. |
-| [assets/perturbed_12s.csv](assets/perturbed_12s.csv) | Trajetória perturbada (12 s) | verify.py; integração RK4. |
-| [assets/render_posters.cjs](assets/render_posters.cjs) | Renderizador de fotogramas legado | Node.js, @napi-rs/canvas e video_engine.js. |
-| [assets/render_video.cjs](assets/render_video.cjs) | Renderizador de quadros de vídeo legado | Node.js, @napi-rs/canvas e video_engine.js. |
-| [assets/verification.json](assets/verification.json) | Relatório de validação numérica | verify.py; invariantes e testes analíticos. |
-| [assets/verificar_estabilidade.py](assets/verificar_estabilidade.py) | Verificação complementar independente | Script Python legado; mantido como evidência científica. |
-| [assets/video_engine.js](assets/video_engine.js) | Modelo e motor de visualização legado | JavaScript, independente da integração Python. |
-| [lecture_02_helix.pdf](lecture_02_helix.pdf) | Nota de aula | Compilação LaTeX existente. |
-| [lecture_02_helix.tex](lecture_02_helix.tex) | Fonte da nota | LaTeX; teoria, bibliografia e figuras de assets. |
-| [references.bib](references.bib) | Referências da nota | Referências bibliográficas utilizadas. |
-| [verify.py](verify.py) | Modelo de referência e verificação numérica | Python, NumPy; RK4, passo 1/480 s; dados amostrados a 60 Hz. |
+## Resumo
+
+Considera-se uma partícula livre de vínculos em um potencial estático cuja direção de força transversal gira com a coordenada axial. A aula deduz as equações de movimento, identifica a simetria combinada de rotação e translação e obtém a grandeza conservada associada pelo teorema de Noether. Determina-se a condição para uma órbita helicoidal de raio constante e examina-se a dinâmica de pequenas perturbações. O helicoide constitui uma referência geométrica, não um trilho físico. A integração numérica independente verifica a energia e o momento helicoidal.
+
+## Materiais
+
+| Material | Descrição |
+|---|---|
+| [Nota de aula (PDF)](potencial_helicoidal.pdf) · [LaTeX](potencial_helicoidal.tex) | Dedução analítica, helicoide, campo de forças, simetria, órbitas e experimentos numéricos. |
+| [Referências BibTeX](references.bib) | Referências bibliográficas utilizadas na nota. |
+| [Simulação HTML](assets/potencial_helicoidal.html) · [Abrir no GitHub Pages](https://ozsp12.github.io/lectures_advmech/cap_04_lagrangiana/potencial_helicoidal/assets/potencial_helicoidal.html) | Simulador tridimensional interativo, com órbitas exata e perturbada e parâmetros ajustáveis. |
+| [Vídeo da simulação](assets/helix_simulation.mp4) | Comparação simultânea das duas órbitas; 12 s de evolução física e 2 s de pausa em t = 6 s. |
+| [Verificação numérica](verify.py) | Integração RK4 em coordenadas cartesianas; verifica a solução exata, a conservação da energia e do momento helicoidal. |
+| [Gerador de vídeos](gerar_videos.py) | Calcula estados em Python, renderiza quadros em Node.js e codifica o MP4 silencioso com FFmpeg, registrando versões e hashes. |
+| [Gerador de gráficos](gerar_graficos.py) | Reconstitui as três figuras quantitativas a partir dos dados e equações do modelo Python. |
+| [Verificação do HTML](verificar_html.py) | Compara a integração dos dois presets do simulador com os CSVs Python a 60 Hz por 12 s. |
+| [Recursos](assets/) | Figuras vetoriais, scripts de geração da capa e da Figura 1, CSVs, verificações e proveniência. |
 
 ## Reprodução
 
-Na pasta da aula, execute `python -m pip install numpy scipy` e `python verify.py` para reproduzir os CSVs e o relatório; a conferência complementar é executada com `python assets/verificar_estabilidade.py`. Para compilar a nota, execute `pdflatex lecture_02_helix.tex`, `bibtex lecture_02_helix` e duas novas chamadas a `pdflatex`.
+Na pasta da aula, compile a nota:
 
-Os vídeos e as simulações existentes são materiais legados gerados por JavaScript; devem migrar para o pipeline Python antes de serem considerados reproduzíveis segundo a nova diretriz. A origem das figuras PDF legadas também ainda deve ser consolidada. O relatório existente documenta os testes numéricos previamente realizados; esses artefatos não foram regenerados nesta reorganização.
+```sh
+pdflatex potencial_helicoidal.tex
+bibtex potencial_helicoidal
+pdflatex potencial_helicoidal.tex
+pdflatex potencial_helicoidal.tex
+```
 
-[Capítulo](../) · [Diretrizes](../../DIRETRIZES.md)
+Reproduza as trajetórias, as verificações e as ilustrações do helicoide:
+
+```sh
+python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+python verify.py
+python assets/verificar_estabilidade.py
+python gerar_graficos.py
+python assets/gerar_capa.py
+python assets/gerar_helicoide.py
+```
+
+O primeiro script integra a dinâmica por 120 s com passo de 1/480 s, exporta 12 s a 60 Hz e verifica os invariantes. A verificação complementar usa SciPy para confirmar a solução cartesiana, analisar a estabilidade linear e conferir a orientação da projeção. Os dois scripts de figuras produzem diretamente os PDFs vetoriais empregados na capa e na introdução.
+
+Para gerar o vídeo, instale Node.js e FFmpeg (incluindo FFprobe). Execute:
+
+```sh
+npm install --prefix assets @napi-rs/canvas@0.1.100
+python gerar_videos.py
+```
+
+O gerador calcula estados da dinâmica em Python e cria quadros em um diretório temporário, codifica o MP4 a 30 fps e grava os estados em `video_states.json` e a proveniência em `video_provenance.json` em `videos_reproduzidos/`. Use `--output-dir CAMINHO` para mudar o destino. O vídeo publicado foi gerado por esse módulo, que não utiliza a integração JavaScript para determinar as posições. O [registro de reprodução](assets/video_provenance.json) contém parâmetros físicos, versões do software, hashes SHA-256 e contagem de quadros. A [tabela de recursos](assets/) descreve a cadeia de dados.
+
+Valide também os dois presets do simulador HTML com Node.js:
+
+```sh
+python verificar_html.py
+```
+
+O relatório [verificacao_html.json](assets/verificacao_html.json) registra os erros máximos por componente de estado e o teste com tolerância absoluta de 10⁻⁷.
+
+[Voltar ao capítulo](../) · [Diretrizes](../../DIRETRIZES.md) · [Índice do curso](../../)

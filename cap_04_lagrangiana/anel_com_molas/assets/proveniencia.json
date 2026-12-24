@@ -1,0 +1,308 @@
+{
+  "baseline_commit": "f8f6c7054031f857644de22c88691cae34e36e09",
+  "lesson": "anel_com_molas",
+  "inventory_scope": "Arquivos publicados da aula; o manifesto exclui a si próprio e arquivos temporários de compilação.",
+  "video_manifest": "video_provenance.json",
+  "html_validation": "verificacao_html.json",
+  "files": [
+    {
+      "path": "README.md",
+      "bytes": 4277,
+      "sha256": "129ba968ea5f617d9e248f6a23dfa12a6bd2a8f3835dd7c60859f6a11d9b59d8",
+      "git_blob_sha1": "8fe6aa4d41cc922845c13b416e765f9fb945b8e3",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/README.md",
+      "previous_git_blob_sha1": "923d3907deeeec31f674e1c66836c5aeb53059f9",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "anel_com_molas.pdf",
+      "bytes": 387603,
+      "sha256": "57deb55bf96478d9e522a4e1ba42716a087c6bffc725758963c859e31daedc83",
+      "git_blob_sha1": "58ffb0f5903fe5ab24c68c765803f538ab55ac3d",
+      "provenance": "pdflatex / bibtex; fonte anel_com_molas.tex e figuras em assets/",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/lecture_01_ring.pdf",
+      "previous_git_blob_sha1": "0875f73205b2787c8adc1f5e7d1c36493c9277fb",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "anel_com_molas.tex",
+      "bytes": 24095,
+      "sha256": "24c2c79511f99dd03d0b64bf5e5c7522052ac381e2facd68a8faad65f4cf0321",
+      "git_blob_sha1": "b72cfde2d646caa8ac08ab45546190df179f634d",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/lecture_01_ring.tex",
+      "previous_git_blob_sha1": "6d3c9649261391cfb291d9cdb51ca86c52cd6db8",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/README.md",
+      "bytes": 3357,
+      "sha256": "f2c21e466ff38174387b3a8c9d6ba7fa687d0db4c75315c3d8f37adb97e84f0f",
+      "git_blob_sha1": "577a249362a8f6b61e90a3eb5d4d065f7eedd152",
+      "provenance": "Arquivo de código, documentação ou referência"
+    },
+    {
+      "path": "assets/anel_com_molas.html",
+      "bytes": 35648,
+      "sha256": "b695cc39e05a2ed36cd7e767c73cc1660a4bd544373bc035eef052e6d0a14fb3",
+      "git_blob_sha1": "7163a617fcfa9c478545522b588698ff5410c1b7",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/aula_01_anel_com_molas.html",
+      "previous_git_blob_sha1": "7163a617fcfa9c478545522b588698ff5410c1b7",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/bead_displaced_12s.csv",
+      "bytes": 110360,
+      "sha256": "14e42b1d1346f46a2b8334c700a94c92dfb71ef616f1c438ef9aaa2ee51ef1d0",
+      "git_blob_sha1": "129a587f0df97e8b02613dcd3472ce7f6a73f78b",
+      "provenance": "verify.py; integração RK4",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/bead_displaced_12s.csv",
+      "previous_git_blob_sha1": "129a587f0df97e8b02613dcd3472ce7f6a73f78b",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/fast_mode_poster.jpg",
+      "bytes": 108697,
+      "sha256": "7217c8a5984d66b8d2a68b48ef0ff95df050d8fcf7f45550fca373350f65b00d",
+      "git_blob_sha1": "b952afb8e9d0418199d0e3e01faecb736afdc7bc",
+      "provenance": "Poster histórico preservado; render_posters.cjs documenta o procedimento",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/fast_mode_poster.jpg",
+      "previous_git_blob_sha1": "b952afb8e9d0418199d0e3e01faecb736afdc7bc",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/render_posters.cjs",
+      "bytes": 4679,
+      "sha256": "1d08b5c5efee1d65ee3569e9451377eb7a4155fd1fe8edebbc9bbf5f45837796",
+      "git_blob_sha1": "4cc91c00ae0b4612ea8706f2d086ae447516a13e",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/render_posters.cjs",
+      "previous_git_blob_sha1": "4cc91c00ae0b4612ea8706f2d086ae447516a13e",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/render_video.cjs",
+      "bytes": 4672,
+      "sha256": "39b08256e317f99052520bc3bc6724a427c59e66abe8528524b2a8ee98e78aa9",
+      "git_blob_sha1": "ad11d1b02ee2866ff022521df7c5ff895a3cd8b6",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/render_video.cjs",
+      "previous_git_blob_sha1": "fa9a7979dae19aea1c47a278c52758920950f1b8",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring.pdf",
+      "bytes": 13193,
+      "sha256": "ac3ad61d9a380bf37e1083d34f4c83f406f1bb724fec109bf9042f1590f4daae",
+      "git_blob_sha1": "81372a8b324e965bf0dcdb3c8f2e02b4eea71e17",
+      "provenance": "Figura geométrica histórica preservada; gerador original não disponível",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring.pdf",
+      "previous_git_blob_sha1": "81372a8b324e965bf0dcdb3c8f2e02b4eea71e17",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/ring_displaced_12s.csv",
+      "bytes": 110337,
+      "sha256": "2d6e39ba6f325de5368645e578d45bd0859b2cbc2a3363758c17a43415ae65bb",
+      "git_blob_sha1": "52717b26670f04e58c194132d001e03236d8fb64",
+      "provenance": "verify.py; integração RK4",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_displaced_12s.csv",
+      "previous_git_blob_sha1": "52717b26670f04e58c194132d001e03236d8fb64",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/ring_error.pdf",
+      "bytes": 21637,
+      "sha256": "3e6eaaf2e7eaa889b9d2d7cffcab12d00e368d4f5ccc01222a45cf1050dd4370",
+      "git_blob_sha1": "5ea9669409b7fe5b3b05d67449ee8aa4ddeabb48",
+      "provenance": "gerar_graficos.py; dados de verify.py",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_error.pdf",
+      "previous_git_blob_sha1": "d1195780c7bd7c45d3e26368823926c71e9928f8",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring_fast.mp4",
+      "bytes": 916609,
+      "sha256": "52b0a67b86b1af1a228716881f212cc6f1e6f2f03656d73ce5d3d7cf4ad15d5c",
+      "git_blob_sha1": "8cce86d13c965a46e994921b14d7ec76a1f098ff",
+      "provenance": "gerar_videos.py → video_states.json → render_video.cjs → FFmpeg",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_fast.mp4",
+      "previous_git_blob_sha1": "2700d127542371bf3f228c2e3aa91d40016db137",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring_modes.pdf",
+      "bytes": 14074,
+      "sha256": "f9c4cf5847f33a86d65701e2fdf2a868c56d448c5b81bd36dc30f16a75ae45bb",
+      "git_blob_sha1": "bc0c0b6131c2c7bc5c8ea0a2a151f7aa8b3526e9",
+      "provenance": "gerar_graficos.py; dados de verify.py",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_modes.pdf",
+      "previous_git_blob_sha1": "8231703c6b38f3c366dbe436d16a1abff7f9e1e5",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring_release.mp4",
+      "bytes": 1740793,
+      "sha256": "15f725fc7839623e8451150c4993d1b3b5c434f87c1a884990a7ce90d4f36b6a",
+      "git_blob_sha1": "a767a585d936c261f1f3dc14375dc89860f7216c",
+      "provenance": "gerar_videos.py → video_states.json → render_video.cjs → FFmpeg",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_release.mp4",
+      "previous_git_blob_sha1": "9fb8b32f28c50658924571dbe863d9bf114a3c30",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring_release_poster.jpg",
+      "bytes": 103086,
+      "sha256": "a16d66c70079b0754d278212ca15ceaf0bdd4c7b978d8095394225a27e164074",
+      "git_blob_sha1": "2b5da04d5a3dc86d0a06e82ae94379225d22f19b",
+      "provenance": "Poster histórico preservado; render_posters.cjs documenta o procedimento",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_release_poster.jpg",
+      "previous_git_blob_sha1": "2b5da04d5a3dc86d0a06e82ae94379225d22f19b",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/ring_runs.pdf",
+      "bytes": 23931,
+      "sha256": "d330610b0495d6cd8f4f81aeae83f14c22de19d7475fac8b2161b43f768fdcc3",
+      "git_blob_sha1": "5bc655bbdae0bbb12cad8687e99840e303c3bf31",
+      "provenance": "gerar_graficos.py; dados de verify.py",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_runs.pdf",
+      "previous_git_blob_sha1": "8598f787674c084e9b400f20a189b332f41bede6",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring_slow.mp4",
+      "bytes": 834822,
+      "sha256": "67127aabed7dbacc64bfaf62aabf363523bbd2923f2090bb39514e7a8a668602",
+      "git_blob_sha1": "b4a1e30fd124975ef8a68d7f0e65d34f119e1ab6",
+      "provenance": "gerar_videos.py → video_states.json → render_video.cjs → FFmpeg",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_slow.mp4",
+      "previous_git_blob_sha1": "0f00b4eb73fae227537e6f05b87ffb73c2de359f",
+      "unchanged_from_baseline": false
+    },
+    {
+      "path": "assets/ring_vectors.pdf",
+      "bytes": 13280,
+      "sha256": "7c440097d0aa9a915868552642665dec8d636d02db75d2b1ac572fa1cfb19f1b",
+      "git_blob_sha1": "aa7dc06c80997d865d1fb6777de58005f3d1e007",
+      "provenance": "Figura geométrica histórica preservada; gerador original não disponível",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/ring_vectors.pdf",
+      "previous_git_blob_sha1": "aa7dc06c80997d865d1fb6777de58005f3d1e007",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/slow_mode_poster.jpg",
+      "bytes": 107150,
+      "sha256": "1cf497cc9fa24968078461e56f0f6be1db7c6b2f9b30f5a39d884a6b9d220d7e",
+      "git_blob_sha1": "1bc8558125eac4dbbfde5db78df1f007ac422933",
+      "provenance": "Poster histórico preservado; render_posters.cjs documenta o procedimento",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/slow_mode_poster.jpg",
+      "previous_git_blob_sha1": "1bc8558125eac4dbbfde5db78df1f007ac422933",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/verificacao_complementar.txt",
+      "bytes": 489,
+      "sha256": "0d0f6b369eb3198e43b295c26fb65c48b1bcbba32c63ad8be34af8096dd0bc1a",
+      "git_blob_sha1": "0c63e67bd23ddfd95e904bf53f46a9f6e3025071",
+      "provenance": "assets/verificar_estabilidade.py; verificação SciPy",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/verificacao_complementar.txt",
+      "previous_git_blob_sha1": "0c63e67bd23ddfd95e904bf53f46a9f6e3025071",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/verificacao_html.json",
+      "bytes": 653,
+      "sha256": "2617fc4352bb7b2c54b4ad92b50d5e8d53c558f2b4ac7d622ea5daea7665b963",
+      "git_blob_sha1": "de7a5f7e58a24efd48ba20476dff6c3bbca7cc4a",
+      "provenance": "verificar_html.py; comparação dos presets HTML com CSVs Python"
+    },
+    {
+      "path": "assets/verificar_estabilidade.py",
+      "bytes": 1959,
+      "sha256": "75a51e858a1b68e9c6e44709f2d673ec7bd18cec812891c76f0bbef0fef1b73a",
+      "git_blob_sha1": "48cd0a70d4af870bfb3fade70e2589a2a51074aa",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/verificar_estabilidade.py",
+      "previous_git_blob_sha1": "48cd0a70d4af870bfb3fade70e2589a2a51074aa",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/verification.json",
+      "bytes": 632,
+      "sha256": "cbb96a6605b7b8438cf2b49f3c4628242917feef60129da4892da285fd52ce63",
+      "git_blob_sha1": "a6de83b29aa78f5d1bd5fbd12969c59d1c87de23",
+      "provenance": "verify.py; integração RK4",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/verification.json",
+      "previous_git_blob_sha1": "a6de83b29aa78f5d1bd5fbd12969c59d1c87de23",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/video_engine.js",
+      "bytes": 16439,
+      "sha256": "779a608cde5385d5d8a113e28e6d4918b014658f82c482cf27199279e7a87edc",
+      "git_blob_sha1": "f5f6883c17d29502b0f52d84b37c842248cc3e5a",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/assets/video_engine.js",
+      "previous_git_blob_sha1": "f5f6883c17d29502b0f52d84b37c842248cc3e5a",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "assets/video_provenance.json",
+      "bytes": 2579,
+      "sha256": "1a409227a9a5a80073fd29155d887b237ba15bf1b3e87a5331b102e8efe61713",
+      "git_blob_sha1": "dd021b01d606cc4d6c56eb28fc95bc268cf979f8",
+      "provenance": "gerar_videos.py; manifesto da execução dos vídeos"
+    },
+    {
+      "path": "assets/video_states.json",
+      "bytes": 69266,
+      "sha256": "1ddfdd49d16edf5a482be04009db1bbc990274b0d704614f4f4dd63fedf5e25c",
+      "git_blob_sha1": "92d26db86743a73e6383d5726b52d017aaaa172c",
+      "provenance": "gerar_videos.py; estados físicos amostrados a 30 Hz"
+    },
+    {
+      "path": "gerar_graficos.py",
+      "bytes": 2607,
+      "sha256": "aa17b5d29de7cbcfd09d3abad336aa3e090d9a9d8abd2f117feb5c922732259c",
+      "git_blob_sha1": "b71279e03d400869fb19ebd1eb97dc6de2fd7344",
+      "provenance": "Arquivo de código, documentação ou referência"
+    },
+    {
+      "path": "gerar_videos.py",
+      "bytes": 6142,
+      "sha256": "543f0128a4cf49de577674a26f915e24761b90e2358aa17a8cc04eb0b6f9e051",
+      "git_blob_sha1": "4d704bfa6bdaf5f34fd63d6e29f3fed2e53488d3",
+      "provenance": "Arquivo de código, documentação ou referência"
+    },
+    {
+      "path": "references.bib",
+      "bytes": 2033,
+      "sha256": "7c5dc6a83f7fd05d761213c0e83a6aeaf4a1f73b720a52b784d0f41d4e980e89",
+      "git_blob_sha1": "966c3ccd6f196a27d2e908b83337439649ba4c3f",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/references.bib",
+      "previous_git_blob_sha1": "966c3ccd6f196a27d2e908b83337439649ba4c3f",
+      "unchanged_from_baseline": true
+    },
+    {
+      "path": "verificar_html.py",
+      "bytes": 1556,
+      "sha256": "3a47751b2686ed228c3a791be4addafe9477b35dc06c880655def7adec90f3dd",
+      "git_blob_sha1": "d31fc852c030c007fc1929ecc910d100d96f285e",
+      "provenance": "Arquivo de código, documentação ou referência"
+    },
+    {
+      "path": "verify.py",
+      "bytes": 2476,
+      "sha256": "63accca0f22610ff16e432c06d97b3ac041983f7eaa370443213b49ce02117b3",
+      "git_blob_sha1": "8f2befd694c02bfec7ff89b644fec6e839c90fcc",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_path": "cap_04_lagrangiana/anel_com_molas/verify.py",
+      "previous_git_blob_sha1": "8f2befd694c02bfec7ff89b644fec6e839c90fcc",
+      "unchanged_from_baseline": true
+    }
+  ]
+}

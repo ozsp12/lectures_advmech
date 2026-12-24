@@ -2,10 +2,10 @@
 
 ## Ementa
 
-O estudo de sistemas contínuos parte do limite de sistemas discretos e da equação de ondas, desenvolvendo densidades lagrangianas, equações de campo, condições de contorno e fluidos ideais, com circulação e vorticidade.
+Limite contínuo de sistemas discretos e equação de ondas. Densidades lagrangianas e equações de campo. Condições de contorno. Fluidos ideais, circulação e vorticidade.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

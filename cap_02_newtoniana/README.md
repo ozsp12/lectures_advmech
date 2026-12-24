@@ -2,10 +2,10 @@
 
 ## Ementa
 
-O capítulo desenvolve as leis de Newton, a descrição do movimento em referenciais inerciais e não inerciais, trabalho e energia, sistemas de partículas, centro de massa, colisões e forças aparentes.
+Leis de Newton e referenciais inerciais. Trabalho, energia e movimento unidimensional. Sistemas de partículas, centro de massa e colisões. Referenciais não inerciais e forças aparentes.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

@@ -2,10 +2,10 @@
 
 ## Ementa
 
-A mecânica relativística reúne espaço-tempo de Minkowski, cinemática relativística, tempo próprio, ação da partícula, energia e momento relativísticos e equações covariantes de movimento.
+Espaço-tempo de Minkowski e cinemática relativística. Tempo próprio e ação da partícula relativística. Energia e momento relativísticos. Equações covariantes de movimento.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

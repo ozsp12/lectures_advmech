@@ -1,0 +1,28 @@
+{
+  "comparison": "Two HTML presets vs independently integrated Python CSVs at 60 Hz for 12 s",
+  "html": "potencial_helicoidal.html",
+  "tolerance_absolute_per_component": 1e-07,
+  "cases": {
+    "exact_12s.csv": {
+      "max_absolute_error_by_state_component": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "perturbed_12s.csv": {
+      "max_absolute_error_by_state_component": [
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0,
+        0.0
+      ]
+    }
+  },
+  "status": "PASS"
+}

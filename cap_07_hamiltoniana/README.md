@@ -2,10 +2,10 @@
 
 ## Ementa
 
-O formalismo hamiltoniano é construído a partir da transformação de Legendre e das equações de Hamilton, do espaço de fase e fibrado cotangente, das formas simpléticas, dos parênteses de Poisson, das transformações canônicas e do teorema de Liouville. A perspectiva geométrica inclui densidades no espaço de fase, mapas de momento e redução por simetrias.
+Transformação de Legendre e equações de Hamilton. Espaço de fase e fibrado cotangente. Formas simpléticas e fluxos hamiltonianos. Parênteses de Poisson e geradores. Transformações canônicas. Teorema de Liouville e densidades no espaço de fase. Mapas de momento e redução por simetrias.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

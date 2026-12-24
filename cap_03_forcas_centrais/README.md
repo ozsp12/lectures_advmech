@@ -2,10 +2,10 @@
 
 ## Ementa
 
-Estudam-se forças centrais, potenciais efetivos, estabilidade e classificação de órbitas, o problema de Kepler e o espalhamento clássico, relacionando a geometria das trajetórias às leis de conservação.
+Forças centrais, potenciais efetivos e estabilidade orbital. Problema de Kepler e órbitas. Espalhamento clássico.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

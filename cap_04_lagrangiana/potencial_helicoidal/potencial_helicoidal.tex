@@ -1,5 +1,4 @@
 \documentclass[11pt,a4paper]{article}
-\newcommand{\LectureNumber}{02}
 \newcommand{\ShortTitle}{Movimento em um potencial helicoidal}
 \newcommand{\LectureTitle}{Movimento em um Potencial Helicoidal}
 \newcommand{\LectureTopic}{Simetria e leis de conservação}
@@ -20,7 +19,7 @@
 \pagestyle{fancy}
 \fancyhf{}
 \fancyhead[L]{\small\sffamily\bfseries\color{ink}MECÂNICA GERAL}
-\fancyhead[R]{\small\sffamily\color{teal}Aula \LectureNumber\enspace\textbar\enspace\ShortTitle}
+\fancyhead[R]{\small\sffamily\color{teal}\ShortTitle}
 \fancyfoot[C]{\sffamily\small\color{ink}\thepage}
 \renewcommand{\headrulewidth}{0.4pt}
 \renewcommand{\footrulewidth}{0.35pt}
@@ -49,16 +48,9 @@
 \newcommand{\coverpage}{\thispagestyle{empty}\begin{center}
 \vspace*{20mm}{\fontsize{29}{34}\selectfont\bfseries\LectureTitle\par}
 \vfill%
-\begin{tikzpicture}[scale=1.1,line cap=round,line join=round]
-\draw[gray!25,step=.5] (-4,-4) grid (4,4);
-\draw[->,gray] (0,-4)--(0,4.4) node[above] {$z$};
-\foreach \y in {-3,-1,1,3}{\draw[gray!65,dashed] (0,\y) ellipse (2.2 and .55);}
-\draw[thick,domain=0:1080,samples=240,smooth,variable=\t] plot ({2.2*cos(\t)},{-3+\t/180+.55*sin(\t)});
-\draw[<->] (3,-3)--(3,-1) node[midway,right] {$b$};
-\draw[->] (0,1)--(2.2,1) node[midway,above] {$\rho$};
-\fill (2.2,1) circle (.09);\node[right] at (2.2,1) {$m$};
-\node[font=\large] at (0,-4.6) {$\varphi-2\pi z/b=\mathrm{const.}$};
-\end{tikzpicture}%
+\includegraphics[width=.60\textwidth]{assets/helicoid_cover.pdf}\par
+\medskip
+{\large $\varphi-2\pi z/b=\mathrm{const.}$\par}%
 \vfill
 {\large Osvaldo L. Santos-Pereira, PhD\par}\vspace*{12mm}
 \end{center}\clearpage}
@@ -128,7 +120,7 @@ O segundo problema de uma prova de mecânica da Universidade da Califórnia em S
  \label{eq:potential}
 \ee
 Para $\rho$ e fase $\psi$ fixos, a Eq.~\eqref{eq:potential} atribui a mesma energia potencial a todos os pontos da hélice da Figura~\ref{fig:geometry}. Um quarto de volta corresponde a uma elevação de $b/4$.
-\fig{.86}{helix}{geometry}{Uma revolução eleva o ponto por um passo $b$ (à esquerda). Vista ao longo do eixo, a mesma curva projeta-se sobre uma circunferência de raio $\rho$ (à direita).}
+\fig{.86}{helix}{geometry}{Helicoide: fases $\psi=0$ (semissuperfície escura) e $\psi=\pi$ (clara), com a órbita de raio $R$ destacada. Uma volta avança um passo $b$. A superfície é geométrica, não um vínculo físico. Escalas esquemáticas.}
 \noindent A escada descreve a geometria do campo. A partícula não está presa a um trilho. O que determina se ela percorre uma hélice, e o que permanece constante se ela se afasta dessa curva?
 
 O passo estabelece uma escala de comprimento para a rotação da direção do campo de forças. A fase é um ângulo, portanto $\kappa$ tem dimensão de inverso de comprimento e $\kappa z$ é adimensional. O fator $U_0$ tem unidades de força, e não de energia, porque o potencial contém a distância radial como fator multiplicativo. Essas verificações dimensionais ajudam a evitar a confusão entre o passo e uma frequência angular.
@@ -275,7 +267,7 @@ Inicie ambas as trajetórias em $(R,0,0)$, com $\dot x_0=0$ e $\dot z_0=\Omega/\
 A Eq.~\eqref{eq:departure} prevê um aumento inicial do raio. À medida que a fase varia, a força axial também varia, produzindo o deslocamento observado na Figura~\ref{fig:runs}.
 \fig{.88}{helix_runs}{runs}{Distância ao eixo (acima) e deslocamento axial $\Delta z=z-\Omega t/\kappa$ em relação à hélice exata (abaixo). Ambas as trajetórias começam com a mesma velocidade axial.}
 
-\noindent Abra \texttt{aula\_02\_potencial\_helicoidal.html} e selecione a segunda órbita. A partir do estado inicial pausado, pressione a seta direita seis vezes. Em $t=6\,\mathrm s$, a partícula perturbada apresenta $\rho\simeq0.433\,\mathrm m$ e $z\simeq7.458\,\mathrm m$. Ao longo do eixo, ela está cerca de $0.296\,\mathrm m$ à frente da hélice exata.
+\noindent Abra \texttt{potencial\_helicoidal.html} e selecione a segunda órbita. A partir do estado inicial pausado, pressione a seta direita seis vezes. Em $t=6\,\mathrm s$, a partícula perturbada apresenta $\rho\simeq0.433\,\mathrm m$ e $z\simeq7.458\,\mathrm m$. Ao longo do eixo, ela está cerca de $0.296\,\mathrm m$ à frente da hélice exata.
 
 A perturbação altera a velocidade angular, mas não a velocidade axial, de modo que a velocidade da fase é não nula. O torque e a força axial surgem em seguida.
 

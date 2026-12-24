@@ -2,10 +2,10 @@
 
 ## Ementa
 
-O capítulo aborda a teoria de Hamilton–Jacobi, a integrabilidade de Liouville e as variáveis de ação e ângulo, avançando para oscilações não lineares, retratos de fase, separatrizes, perturbações, ressonâncias, teoria KAM, bifurcações, problema restrito de três corpos, seções de Poincaré, expoentes de Lyapunov, caos hamiltoniano e integração simplética.
+Teoria de Hamilton–Jacobi. Integrabilidade de Liouville. Variáveis de ação e ângulo. Oscilações não lineares. Retratos de fase e separatrizes. Teoria de perturbações hamiltonianas e ressonâncias. Teoria KAM. Bifurcações. Problema restrito de três corpos. Seções de Poincaré e expoentes de Lyapunov. Caos hamiltoniano. Integração numérica simplética.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

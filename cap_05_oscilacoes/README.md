@@ -2,10 +2,10 @@
 
 ## Ementa
 
-O capítulo investiga oscilações harmônicas, amortecimento, forças externas, ressonância e dissipação, além da estabilidade linear de equilíbrios, oscilações acopladas e modos normais.
+Oscilador harmônico, amortecimento e forças externas. Ressonância e dissipação. Equilíbrios e linearização. Osciladores acoplados e modos normais.
 
-## Aulas
+## Notas de aula disponíveis
 
-Nenhuma aula publicada neste capítulo.
+Ainda não há notas publicadas neste capítulo.
 
 [Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

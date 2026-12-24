@@ -1,40 +1,65 @@
 # Anel com molas
 
-Uma partícula desliza sem atrito em um anel ligado a duas molas. São deduzidas as equações de Euler–Lagrange e analisados os modos normais e a conservação de energia.
+## Assuntos
 
-## Arquivos e proveniência
+Vínculos móveis e coordenadas generalizadas. Equações acopladas de Euler–Lagrange. Conservação de energia, forças de contato e modos normais.
 
-| Arquivo | Conteúdo | Origem |
-|---|---|---|
-| [assets/aula_01_anel_com_molas.html](assets/aula_01_anel_com_molas.html) | Simulação interativa | HTML/JavaScript autônomo legado, não alimentado pelo módulo Python. |
-| [assets/bead_displaced_12s.csv](assets/bead_displaced_12s.csv) | Trajetória com deslocamento inicial da partícula (12 s) | verify.py; integração RK4. |
-| [assets/verificacao_complementar.txt](assets/verificacao_complementar.txt) | Resultado da verificação complementar | verificar_estabilidade.py. |
-| [assets/fast_mode_poster.jpg](assets/fast_mode_poster.jpg) | Fotograma do modo rápido | render_posters.cjs; modelo JavaScript. |
-| [assets/render_posters.cjs](assets/render_posters.cjs) | Renderizador de fotogramas legado | Node.js, @napi-rs/canvas e video_engine.js. |
-| [assets/render_video.cjs](assets/render_video.cjs) | Renderizador de quadros de vídeo legado | Node.js, @napi-rs/canvas e video_engine.js. |
-| [assets/ring_displaced_12s.csv](assets/ring_displaced_12s.csv) | Trajetória com deslocamento inicial do anel (12 s) | verify.py; integração RK4. |
-| [assets/ring_error.pdf](assets/ring_error.pdf) | Erro da aproximação linear | Figura legada; erro verificado por verify.py, gerador da figura não localizado. |
-| [assets/ring_fast.mp4](assets/ring_fast.mp4) | Vídeo do modo rápido | Legado: quadros de render_video.cjs e modelo JavaScript; não gerado em Python. |
-| [assets/ring_modes.pdf](assets/ring_modes.pdf) | Modos normais | Figura legada; frequências verificadas por verify.py; renderizador específico não localizado. |
-| [assets/ring_release_poster.jpg](assets/ring_release_poster.jpg) | Fotograma da soltura | render_posters.cjs; modelo JavaScript. |
-| [assets/ring_release.mp4](assets/ring_release.mp4) | Vídeo da soltura | Legado: quadros de render_video.cjs e modelo JavaScript; etapa de codificação não documentada no módulo Python. |
-| [assets/ring_runs.pdf](assets/ring_runs.pdf) | Trajetórias não lineares | Figura legada; trajetórias independentes em CSV, gerador da figura não localizado. |
-| [assets/ring_slow.mp4](assets/ring_slow.mp4) | Vídeo do modo lento | Legado: quadros de render_video.cjs e modelo JavaScript; não gerado em Python. |
-| [assets/ring_vectors.pdf](assets/ring_vectors.pdf) | Vetores e velocidades | Figura legada; gerador específico não localizado. |
-| [assets/ring.pdf](assets/ring.pdf) | Geometria do sistema | Figura legada; gerador específico não localizado. |
-| [assets/slow_mode_poster.jpg](assets/slow_mode_poster.jpg) | Fotograma do modo lento | render_posters.cjs; modelo JavaScript. |
-| [assets/verification.json](assets/verification.json) | Relatório de validação numérica | verify.py; invariantes e testes analíticos. |
-| [assets/verificar_estabilidade.py](assets/verificar_estabilidade.py) | Verificação complementar independente | Script Python legado; mantido como evidência científica. |
-| [assets/video_engine.js](assets/video_engine.js) | Modelo e motor de visualização legado | JavaScript, independente da integração Python. |
-| [lecture_01_ring.pdf](lecture_01_ring.pdf) | Nota de aula | Compilação LaTeX existente. |
-| [lecture_01_ring.tex](lecture_01_ring.tex) | Fonte da nota | LaTeX; teoria, bibliografia e figuras de assets. |
-| [references.bib](references.bib) | Referências da nota | Referências bibliográficas utilizadas. |
-| [verify.py](verify.py) | Modelo de referência e verificação numérica | Python, NumPy; RK4, passo 1/480 s; dados amostrados a 60 Hz. |
+## Resumo
+
+Uma partícula move-se sobre um anel vertical de massa finita, cujo centro se desloca horizontalmente sob a ação de duas molas. A aula deduz as equações não lineares acopladas para o deslocamento do anel e o ângulo da partícula, determina as acelerações e forças de contato e estuda a aproximação de pequenas oscilações. Os modos normais, com frequências de aproximadamente 2,468 e 4,447 rad/s para os parâmetros adotados, são comparados às trajetórias numéricas. A conservação da energia é verificada por integração independente.
+
+## Materiais
+
+| Material | Descrição |
+|---|---|
+| [Nota de aula (PDF)](anel_com_molas.pdf) · [LaTeX](anel_com_molas.tex) | Dedução das equações, análise de forças, modos normais e experimentos numéricos. |
+| [Referências BibTeX](references.bib) | Referências bibliográficas utilizadas na nota. |
+| [Simulação HTML](assets/anel_com_molas.html) · [Abrir no GitHub Pages](https://ozsp12.github.io/lectures_advmech/cap_04_lagrangiana/anel_com_molas/assets/anel_com_molas.html) | Simulador interativo com parâmetros físicos ajustáveis e visualização tridimensional. |
+| [Soltura](assets/ring_release.mp4) | Vídeo de 14 s: 12 s de evolução não linear e 2 s de pausa no primeiro ponto de retorno.  |
+| [Modo lento](assets/ring_slow.mp4) · [Modo rápido](assets/ring_fast.mp4) | Vídeos de 8 s da solução linear de cada modo normal. |
+| [Verificação numérica](verify.py) | Integração Runge–Kutta de quarta ordem das equações acopladas; calcula frequências, acelerações iniciais, erros de energia e discrepância da aproximação linear. |
+| [Gerador de vídeos](gerar_videos.py) | Calcula os estados em Python, renderiza quadros em Node.js e codifica os MP4 silenciosos com FFmpeg, registrando as versões e os hashes. |
+| [Gerador de gráficos](gerar_graficos.py) | Reconstitui as três figuras quantitativas a partir dos dados e equações do modelo Python. |
+| [Verificação do HTML](verificar_html.py) | Compara a integração dos dois presets do simulador com os CSVs Python a 60 Hz por 12 s. |
+| [Recursos](assets/) | Figuras, dados numéricos, scripts de renderização, verificações independentes e proveniência dos artefatos. |
 
 ## Reprodução
 
-Na pasta da aula, execute `python -m pip install numpy scipy` e `python verify.py` para reproduzir os CSVs e o relatório; a conferência complementar é executada com `python assets/verificar_estabilidade.py`. Para compilar a nota, execute `pdflatex lecture_01_ring.tex`, `bibtex lecture_01_ring` e duas novas chamadas a `pdflatex`.
+Na pasta da aula, compile a nota:
 
-Os vídeos e as simulações existentes são materiais legados gerados por JavaScript; devem migrar para o pipeline Python antes de serem considerados reproduzíveis segundo a nova diretriz. A origem das figuras PDF legadas também ainda deve ser consolidada. O relatório existente documenta os testes numéricos previamente realizados; esses artefatos não foram regenerados nesta reorganização.
+```sh
+pdflatex anel_com_molas.tex
+bibtex anel_com_molas
+pdflatex anel_com_molas.tex
+pdflatex anel_com_molas.tex
+```
 
-[Capítulo](../) · [Diretrizes](../../DIRETRIZES.md)
+Reproduza as trajetórias e as verificações:
+
+```sh
+python -m pip install numpy==2.3.5 scipy==1.17.0 matplotlib==3.10.8
+python verify.py
+python assets/verificar_estabilidade.py
+python gerar_graficos.py
+```
+
+O primeiro script integra por 120 s, com passo de 1/480 s, salva os primeiros 12 s em CSV a 60 Hz e testa a conservação da energia. O segundo emprega uma integração independente com SciPy para conferir frequências, forças, primeiro ponto de retorno e outras grandezas da solução.
+
+Para gerar os vídeos, instale Node.js e FFmpeg (incluindo FFprobe). Execute:
+
+```sh
+npm install --prefix assets @napi-rs/canvas@0.1.100
+python gerar_videos.py
+```
+
+O gerador calcula estados da dinâmica em Python e cria os quadros em um diretório temporário, codifica os três MP4 a 30 fps e grava os estados em `video_states.json` e a proveniência em `video_provenance.json` em `videos_reproduzidos/`. Para alterar o destino, use `--output-dir CAMINHO`. Os vídeos publicados foram gerados por esse módulo, que não utiliza a integração JavaScript para determinar as posições. O [registro de reprodução](assets/video_provenance.json) descreve os parâmetros físicos, as versões do software, os hashes SHA-256 e as contagens de quadros. A [tabela de recursos](assets/) descreve o restante da cadeia de dados.
+
+Valide também os dois presets do simulador HTML com Node.js:
+
+```sh
+python verificar_html.py
+```
+
+O relatório [verificacao_html.json](assets/verificacao_html.json) registra os erros máximos por componente de estado e o teste com tolerância absoluta de 10⁻⁷.
+
+[Voltar ao capítulo](../) · [Diretrizes](../../DIRETRIZES.md) · [Índice do curso](../../)

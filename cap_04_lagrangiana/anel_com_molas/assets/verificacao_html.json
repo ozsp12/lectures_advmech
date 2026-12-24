@@ -1,0 +1,24 @@
+{
+  "comparison": "Two HTML presets vs independently integrated Python CSVs at 60 Hz for 12 s",
+  "html": "anel_com_molas.html",
+  "tolerance_absolute_per_component": 1e-07,
+  "cases": {
+    "bead_displaced_12s.csv": {
+      "max_absolute_error_by_state_component": [
+        1.1744077932362984e-15,
+        4.773959005888173e-15,
+        3.885780586188048e-15,
+        1.0658141036401503e-14
+      ]
+    },
+    "ring_displaced_12s.csv": {
+      "max_absolute_error_by_state_component": [
+        1.1102230246251565e-15,
+        2.6645352591003757e-15,
+        4.218847493575595e-15,
+        8.43769498715119e-15
+      ]
+    }
+  },
+  "status": "PASS"
+}

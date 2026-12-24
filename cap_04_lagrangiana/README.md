@@ -2,9 +2,9 @@
 
 ## Ementa
 
-A mecânica lagrangiana é desenvolvida a partir das variedades de configuração, coordenadas generalizadas, espaços tangentes e vínculos, passando pelo trabalho virtual, princípio de d'Alembert, cálculo das variações e princípio de Hamilton. O capítulo reúne as equações de Euler–Lagrange, multiplicadores e reações, simetrias, teorema de Noether, coordenadas cíclicas, redução de Routh e sistemas não holonômicos.
+Variedades de configuração, espaços tangentes e formas diferenciais. Coordenadas generalizadas, vínculos e trabalho virtual. Princípio de d'Alembert. Cálculo das variações. Princípio de Hamilton e equações de Euler–Lagrange. Multiplicadores de Lagrange e forças de vínculo. Simetrias contínuas e teorema de Noether. Coordenadas cíclicas e redução de Routh. Vínculos não holonômicos e rolamento.
 
-## Aulas
+## Notas de aula disponíveis
 
 | Aula | Conteúdo |
 |---|---|
