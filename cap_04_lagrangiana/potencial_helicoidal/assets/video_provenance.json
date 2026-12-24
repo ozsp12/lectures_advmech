@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T12:23:36.840409+00:00",
+  "generated_at_utc": "2026-12-24T15:21:43.585045+00:00",
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
@@ -26,10 +26,9 @@
     "pause_duration_s": 2
   },
   "input_sha256": {
-    "gerar_videos.py": "ad6d5e1d7adb4ca83a6f7d5a3b9cfed4b28482da958755626d5d1903e8e7f35a",
+    "modelo.py": "65edf2c9cfc692ea291c66f345d35f58af9f9cf340a8dc11db9fd67ba503b433",
     "assets/render_video.cjs": "56f834ed940b4f04ca2ba77459be3468d84a726f417767b25a51ccf6b2f81bf1",
-    "assets/video_engine.js": "d94b5650386d3175992dc699e5a066701bce7f5c1ae8573e30ba7e8d20a3cb67",
-    "verify.py": "7c3bcd93fbe8393d7b55a4bb87df5dfb4c23af4cc99a98d4bdc6cd5fee1f47ce"
+    "assets/video_engine.js": "d94b5650386d3175992dc699e5a066701bce7f5c1ae8573e30ba7e8d20a3cb67"
   },
   "outputs": {
     "helix_simulation.mp4": {
@@ -44,5 +43,5 @@
     }
   },
   "states_sha256": "ede92e67b59f79030d38f9cc4c84a84785a54d398b57e21a1a3ee2dd9ca06ea5",
-  "state_generation": "Python verify.py: RK4, dt=1/480 s; estados amostrados a 30 Hz; modos lineares analíticos quando aplicável."
+  "state_generation": "Python modelo.py: RK4, dt=1/480 s; estados amostrados a 30 Hz; modos lineares analíticos quando aplicável."
 }

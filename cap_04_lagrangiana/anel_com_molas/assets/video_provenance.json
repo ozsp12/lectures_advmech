@@ -1,5 +1,5 @@
 {
-  "generated_at_utc": "2026-12-24T12:23:36.526501+00:00",
+  "generated_at_utc": "2026-12-24T15:21:45.115965+00:00",
   "python": "3.12.16",
   "numpy": "2.3.5",
   "scipy": "1.17.0",
@@ -33,10 +33,9 @@
     }
   },
   "input_sha256": {
-    "gerar_videos.py": "543f0128a4cf49de577674a26f915e24761b90e2358aa17a8cc04eb0b6f9e051",
+    "modelo.py": "98ed86f9c446a8021d46edd83797f4790e06f7e458183ccaddcef57ad2194ade",
     "assets/render_video.cjs": "39b08256e317f99052520bc3bc6724a427c59e66abe8528524b2a8ee98e78aa9",
-    "assets/video_engine.js": "779a608cde5385d5d8a113e28e6d4918b014658f82c482cf27199279e7a87edc",
-    "verify.py": "63accca0f22610ff16e432c06d97b3ac041983f7eaa370443213b49ce02117b3"
+    "assets/video_engine.js": "779a608cde5385d5d8a113e28e6d4918b014658f82c482cf27199279e7a87edc"
   },
   "outputs": {
     "ring_release.mp4": {
@@ -71,5 +70,5 @@
     }
   },
   "states_sha256": "1ddfdd49d16edf5a482be04009db1bbc990274b0d704614f4f4dd63fedf5e25c",
-  "state_generation": "Python verify.py: RK4, dt=1/480 s; estados amostrados a 30 Hz; modos lineares analíticos quando aplicável."
+  "state_generation": "Python modelo.py: RK4, dt=1/480 s; estados amostrados a 30 Hz; modos lineares analíticos quando aplicável."
 }

@@ -1,67 +1,54 @@
 {
-  "baseline_commit": "f8f6c7054031f857644de22c88691cae34e36e09",
+  "baseline_commit": "81800d3bce308d3f994541862dca059472d6dcd0",
   "lesson": "potencial_helicoidal",
-  "inventory_scope": "Arquivos publicados da aula; o manifesto exclui a si próprio e arquivos temporários de compilação.",
+  "inventory_scope": "Arquivos publicados da aula, excluindo o próprio inventário e arquivos temporários.",
   "video_manifest": "video_provenance.json",
   "html_validation": "verificacao_html.json",
   "files": [
     {
       "path": "README.md",
-      "bytes": 4372,
-      "sha256": "39992606a3df75ce673afa236b44a5dc18637eb7b85b705839d5152cd9ed3759",
-      "git_blob_sha1": "2a466120786fa174fa7c2ab650a99c826a7504c6",
+      "bytes": 3671,
+      "sha256": "dcfe11cb5c85094deaa891fc36b1cf2700cb130954bd94a97e7e97d7704741d2",
+      "git_blob_sha1": "db8da0057676db10b1b1a4b020a874af1446f8ac",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/README.md",
-      "previous_git_blob_sha1": "dfb4426fbb9731adbfc20ec17dc98a0c39f9b05b",
+      "previous_git_blob_sha1": "2a466120786fa174fa7c2ab650a99c826a7504c6",
       "unchanged_from_baseline": false
     },
     {
       "path": "assets/README.md",
-      "bytes": 3322,
-      "sha256": "cdc5204a8eb04c22a22202661fba15ed60c18e300e313379a2bf15eb4e4456f8",
-      "git_blob_sha1": "b050eaac6751517928935f9645bc11ca398e2cd2",
-      "provenance": "Arquivo de código, documentação ou referência"
+      "bytes": 3268,
+      "sha256": "66f11c3424ae99a049076ff810caba47c831669beaa8e78b4e1c227d2a52071a",
+      "git_blob_sha1": "6a60f0f02173cfcd2b3c83e157eb0f6872174d64",
+      "provenance": "Arquivo de código, documentação ou referência",
+      "previous_git_blob_sha1": "b050eaac6751517928935f9645bc11ca398e2cd2",
+      "unchanged_from_baseline": false
     },
     {
       "path": "assets/exact_12s.csv",
       "bytes": 163773,
       "sha256": "a541e8c575fea0636ff2aee5accc79ac8a040456262e006b67588a959feb7254",
       "git_blob_sha1": "6682cdf28e03b7ac317464f49b4e8794e79808cf",
-      "provenance": "verify.py; integração RK4",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/exact_12s.csv",
+      "provenance": "modelo.py verificar; integração RK4",
       "previous_git_blob_sha1": "6682cdf28e03b7ac317464f49b4e8794e79808cf",
       "unchanged_from_baseline": true
-    },
-    {
-      "path": "assets/gerar_capa.py",
-      "bytes": 1703,
-      "sha256": "d487894ccadf3102dffa4e1fb514865c3eae421120e7280aaffc105395f3d67c",
-      "git_blob_sha1": "e00d5240ea37fbbb013dc9afc130d012179975cf",
-      "provenance": "Arquivo de código, documentação ou referência"
-    },
-    {
-      "path": "assets/gerar_helicoide.py",
-      "bytes": 4081,
-      "sha256": "89b16b22e2bd38cfe9842fa0a11a9974c32e6d2d23ac4772cfed0be082903c77",
-      "git_blob_sha1": "bb9ee1c98e5249cdcefb4f1e2aca7730d4445881",
-      "provenance": "Arquivo de código, documentação ou referência"
     },
     {
       "path": "assets/helicoid_cover.pdf",
       "bytes": 26025,
       "sha256": "53a279f462cb713fa25dc0fc6d1f18eafe49895faf2aefcf087a31a46d2e14b3",
       "git_blob_sha1": "3031ed1e61a5777d0ebcc27391de2ae5c8e1ea0b",
-      "provenance": "assets/gerar_capa.py; visualização vetorial do helicoide"
+      "provenance": "modelo.py graficos; visualização vetorial do helicoide",
+      "previous_git_blob_sha1": "3031ed1e61a5777d0ebcc27391de2ae5c8e1ea0b",
+      "unchanged_from_baseline": true
     },
     {
       "path": "assets/helix.pdf",
       "bytes": 41730,
       "sha256": "b07c58b0e20c2fbd563687ef0f6154e47f70f56b849e3d8646e3592d7db623af",
       "git_blob_sha1": "6743e7ceb72d74d933e9ab166264449651d0302c",
-      "provenance": "assets/gerar_helicoide.py; superfície helicoidal e trajetória",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix.pdf",
-      "previous_git_blob_sha1": "fcc77a751b40d10016c26d3f2889bbe45e1f3a9e",
-      "unchanged_from_baseline": false
+      "provenance": "modelo.py graficos; superfície helicoidal e trajetória",
+      "previous_git_blob_sha1": "6743e7ceb72d74d933e9ab166264449651d0302c",
+      "unchanged_from_baseline": true
     },
     {
       "path": "assets/helix_at_6s.jpg",
@@ -69,7 +56,6 @@
       "sha256": "6447a2dbf29a4395724c201c2f17ad922ec65000c79e78d6d85a481fbaf04443",
       "git_blob_sha1": "8e1dea056b54fa3161883fb5e764a2d8047c7da8",
       "provenance": "Poster histórico preservado; render_posters.cjs documenta o procedimento",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix_at_6s.jpg",
       "previous_git_blob_sha1": "8e1dea056b54fa3161883fb5e764a2d8047c7da8",
       "unchanged_from_baseline": true
     },
@@ -78,10 +64,9 @@
       "bytes": 18808,
       "sha256": "1ae14531f9a48bfe113efe4e99bd44f1043b74ef3b69df02e827cce59dc4f8ea",
       "git_blob_sha1": "03f116e7cddd585f67618476ebced6bc9066e940",
-      "provenance": "gerar_graficos.py; dados de verify.py",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix_exchange.pdf",
-      "previous_git_blob_sha1": "3546087835b64d98a24beef633393a5c979fbc75",
-      "unchanged_from_baseline": false
+      "provenance": "modelo.py graficos; dados de modelo.py verificar",
+      "previous_git_blob_sha1": "03f116e7cddd585f67618476ebced6bc9066e940",
+      "unchanged_from_baseline": true
     },
     {
       "path": "assets/helix_field.pdf",
@@ -89,7 +74,6 @@
       "sha256": "1000801123714572f5f9b4c5f93360bc978893f86ed9f481a65f3ce812f1e10b",
       "git_blob_sha1": "c9a05847f131816a9eb54cfeb80958ca34e34181",
       "provenance": "Figura geométrica histórica preservada; gerador original não disponível",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix_field.pdf",
       "previous_git_blob_sha1": "c9a05847f131816a9eb54cfeb80958ca34e34181",
       "unchanged_from_baseline": true
     },
@@ -98,28 +82,25 @@
       "bytes": 20865,
       "sha256": "009da3d4973a5282b687196243d90fd301847c3546139108df4a3550344cace8",
       "git_blob_sha1": "0c9de888182ba989acca0056a9a9e4f8a56845da",
-      "provenance": "gerar_graficos.py; dados de verify.py",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix_projection.pdf",
-      "previous_git_blob_sha1": "dad1eeacee71c621c6f2778ef0e7ee043cb89112",
-      "unchanged_from_baseline": false
+      "provenance": "modelo.py graficos; dados de modelo.py verificar",
+      "previous_git_blob_sha1": "0c9de888182ba989acca0056a9a9e4f8a56845da",
+      "unchanged_from_baseline": true
     },
     {
       "path": "assets/helix_runs.pdf",
       "bytes": 18689,
       "sha256": "74f09cabe532aa18818d5e58469716eb273663db6319460b49aa1d4f3ff1070f",
       "git_blob_sha1": "1da3e9db2423e80d0ed43c96b74de7fe9cbd808f",
-      "provenance": "gerar_graficos.py; dados de verify.py",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix_runs.pdf",
-      "previous_git_blob_sha1": "7bc4cccd0044b5433dcbf98d6bed52cbf35f2d62",
-      "unchanged_from_baseline": false
+      "provenance": "modelo.py graficos; dados de modelo.py verificar",
+      "previous_git_blob_sha1": "1da3e9db2423e80d0ed43c96b74de7fe9cbd808f",
+      "unchanged_from_baseline": true
     },
     {
       "path": "assets/helix_simulation.mp4",
       "bytes": 1371396,
       "sha256": "330d00511be27c80835402e1e394d5c94d0ce20d65c4b845185cda475974d2b4",
       "git_blob_sha1": "22f203d1f870f290e7d708d47871f475d7f0eccc",
-      "provenance": "gerar_videos.py → video_states.json → render_video.cjs → FFmpeg",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/helix_simulation.mp4",
+      "provenance": "modelo.py videos → video_states.json → render_video.cjs → FFmpeg",
       "previous_git_blob_sha1": "22f203d1f870f290e7d708d47871f475d7f0eccc",
       "unchanged_from_baseline": true
     },
@@ -128,8 +109,7 @@
       "bytes": 165044,
       "sha256": "e5bfca47ffe544b19622868680a6a9046c86749c5f3bd3f21d2c6f0a914dc228",
       "git_blob_sha1": "753a284ff6ae85e4ebcb1caa41bdd870e7e702e8",
-      "provenance": "verify.py; integração RK4",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/perturbed_12s.csv",
+      "provenance": "modelo.py verificar; integração RK4",
       "previous_git_blob_sha1": "753a284ff6ae85e4ebcb1caa41bdd870e7e702e8",
       "unchanged_from_baseline": true
     },
@@ -139,7 +119,6 @@
       "sha256": "a7d2d62291fa624723bf8cd4e377e2fe47ef27ab31b8cb427f30d4671a644945",
       "git_blob_sha1": "401a2f306f1e8429308a3ee5b4f3fec074bdcd76",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/aula_02_potencial_helicoidal.html",
       "previous_git_blob_sha1": "401a2f306f1e8429308a3ee5b4f3fec074bdcd76",
       "unchanged_from_baseline": true
     },
@@ -149,7 +128,6 @@
       "sha256": "5fc20ebb117547131c503218fc0ea770431cd3a0e2eb18ca19ed455aed33ec1f",
       "git_blob_sha1": "df56e852257e12a0fe0219eb6e1faab5e25adacf",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/render_posters.cjs",
       "previous_git_blob_sha1": "df56e852257e12a0fe0219eb6e1faab5e25adacf",
       "unchanged_from_baseline": true
     },
@@ -159,17 +137,15 @@
       "sha256": "56f834ed940b4f04ca2ba77459be3468d84a726f417767b25a51ccf6b2f81bf1",
       "git_blob_sha1": "e9024367dbcc69fccef9ffe945833b5d22a55650",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/render_video.cjs",
-      "previous_git_blob_sha1": "f527993e74971545d6238b2ae89a0cbeacf16ca6",
-      "unchanged_from_baseline": false
+      "previous_git_blob_sha1": "e9024367dbcc69fccef9ffe945833b5d22a55650",
+      "unchanged_from_baseline": true
     },
     {
       "path": "assets/verificacao_complementar.txt",
       "bytes": 486,
       "sha256": "13ac19308c4a8d399cec3f120015d037803f001f7ccfe84312b4e2284c0816ac",
       "git_blob_sha1": "3f8e6eeb283921a466995d3fb1b80ff8b09a3654",
-      "provenance": "assets/verificar_estabilidade.py; verificação SciPy",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/verificacao_complementar.txt",
+      "provenance": "modelo.py estabilidade; verificação SciPy",
       "previous_git_blob_sha1": "3f8e6eeb283921a466995d3fb1b80ff8b09a3654",
       "unchanged_from_baseline": true
     },
@@ -178,16 +154,8 @@
       "bytes": 550,
       "sha256": "3801656c2eb31f27f5b4d520ecbdd36a21ae394a3ae81c9a777de57dfba0c8ea",
       "git_blob_sha1": "03cce2db3feb0f446681d4855eed6f344f070fc3",
-      "provenance": "verificar_html.py; comparação dos presets HTML com CSVs Python"
-    },
-    {
-      "path": "assets/verificar_estabilidade.py",
-      "bytes": 1653,
-      "sha256": "35b1184c293ba6adaac59d14780c2f7818bafce1e152351ea5b5f04b60b08b13",
-      "git_blob_sha1": "87f2328303a1866dc810c17743bb188b1de2e579",
-      "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/verificar_estabilidade.py",
-      "previous_git_blob_sha1": "87f2328303a1866dc810c17743bb188b1de2e579",
+      "provenance": "modelo.py html; comparação dos presets HTML com CSVs Python",
+      "previous_git_blob_sha1": "03cce2db3feb0f446681d4855eed6f344f070fc3",
       "unchanged_from_baseline": true
     },
     {
@@ -195,8 +163,7 @@
       "bytes": 616,
       "sha256": "40d25b80f407b5e7279571112fb5316677c93ca6f54e97905a64eb3493815202",
       "git_blob_sha1": "ede912d6289b8f217bb25c9b6fd6beabd0e224c5",
-      "provenance": "verify.py; integração RK4",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/verification.json",
+      "provenance": "modelo.py verificar; integração RK4",
       "previous_git_blob_sha1": "ede912d6289b8f217bb25c9b6fd6beabd0e224c5",
       "unchanged_from_baseline": true
     },
@@ -206,37 +173,63 @@
       "sha256": "d94b5650386d3175992dc699e5a066701bce7f5c1ae8573e30ba7e8d20a3cb67",
       "git_blob_sha1": "2c5db64921d82ba01008a8dd581e0ff75a2719a6",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/assets/video_engine.js",
       "previous_git_blob_sha1": "2c5db64921d82ba01008a8dd581e0ff75a2719a6",
       "unchanged_from_baseline": true
     },
     {
       "path": "assets/video_provenance.json",
-      "bytes": 1623,
-      "sha256": "be16a43ae48723c4a708e90f6317698c35fb69cead1c425ef2f7ab19ca01cb3f",
-      "git_blob_sha1": "315282ee39a4b1f518f33169f73c501d3a47add6",
-      "provenance": "gerar_videos.py; manifesto da execução dos vídeos"
+      "bytes": 1532,
+      "sha256": "e837526090aeb5318679f5e9c5c9f09be1b7da2df8bd4ce535832492619d94bc",
+      "git_blob_sha1": "90a97f66ce18821a1e7b523989b8bd2b3c24b708",
+      "provenance": "modelo.py videos; manifesto da execução dos vídeos",
+      "previous_git_blob_sha1": "315282ee39a4b1f518f33169f73c501d3a47add6",
+      "unchanged_from_baseline": false
     },
     {
       "path": "assets/video_states.json",
       "bytes": 85382,
       "sha256": "ede92e67b59f79030d38f9cc4c84a84785a54d398b57e21a1a3ee2dd9ca06ea5",
       "git_blob_sha1": "6e975dc067a81a4f5384b404ac91a9743af61433",
-      "provenance": "gerar_videos.py; estados físicos amostrados a 30 Hz"
+      "provenance": "modelo.py videos; estados físicos amostrados a 30 Hz",
+      "previous_git_blob_sha1": "6e975dc067a81a4f5384b404ac91a9743af61433",
+      "unchanged_from_baseline": true
     },
     {
-      "path": "gerar_graficos.py",
-      "bytes": 2344,
-      "sha256": "c1733cbb4a3f1aa15450ee295758fb626828a7c64087c0c51d4f4f4043dc7f61",
-      "git_blob_sha1": "7b5b389c91cb1e461572e13c4a45338394259c01",
-      "provenance": "Arquivo de código, documentação ou referência"
-    },
-    {
-      "path": "gerar_videos.py",
-      "bytes": 5212,
-      "sha256": "ad6d5e1d7adb4ca83a6f7d5a3b9cfed4b28482da958755626d5d1903e8e7f35a",
-      "git_blob_sha1": "49a98ea28fbe5aede3c2b53cfa4621437b6eb684",
-      "provenance": "Arquivo de código, documentação ou referência"
+      "path": "modelo.py",
+      "bytes": 19278,
+      "sha256": "65edf2c9cfc692ea291c66f345d35f58af9f9cf340a8dc11db9fd67ba503b433",
+      "git_blob_sha1": "34bc521bbc99cc3c48dda592a0d4022bfa98da4a",
+      "provenance": "Consolidação funcional dos módulos Python anteriores, incluindo os geradores geométricos quando aplicável.",
+      "consolidated_from": [
+        {
+          "path": "assets/gerar_capa.py",
+          "git_blob_sha1": "e00d5240ea37fbbb013dc9afc130d012179975cf"
+        },
+        {
+          "path": "assets/gerar_helicoide.py",
+          "git_blob_sha1": "bb9ee1c98e5249cdcefb4f1e2aca7730d4445881"
+        },
+        {
+          "path": "assets/verificar_estabilidade.py",
+          "git_blob_sha1": "87f2328303a1866dc810c17743bb188b1de2e579"
+        },
+        {
+          "path": "gerar_graficos.py",
+          "git_blob_sha1": "7b5b389c91cb1e461572e13c4a45338394259c01"
+        },
+        {
+          "path": "gerar_videos.py",
+          "git_blob_sha1": "49a98ea28fbe5aede3c2b53cfa4621437b6eb684"
+        },
+        {
+          "path": "verificar_html.py",
+          "git_blob_sha1": "a25f245c94f1977b556b388ca636f8866f039d69"
+        },
+        {
+          "path": "verify.py",
+          "git_blob_sha1": "653fa3803c47a14e135a945b6ecc0f77a76731d1"
+        }
+      ]
     },
     {
       "path": "potencial_helicoidal.pdf",
@@ -244,9 +237,8 @@
       "sha256": "283ded34a2474584c6fe2d4820465df43b2754a1f59a5fc3c23b8d030bbc6aa2",
       "git_blob_sha1": "210daf5c1cb181e1216118eb14b2368e0f2c7a0d",
       "provenance": "pdflatex / bibtex; fonte potencial_helicoidal.tex e figuras em assets/",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/lecture_02_helix.pdf",
-      "previous_git_blob_sha1": "20f21e4e923a14cfb46b80346bb72f287a10b972",
-      "unchanged_from_baseline": false
+      "previous_git_blob_sha1": "210daf5c1cb181e1216118eb14b2368e0f2c7a0d",
+      "unchanged_from_baseline": true
     },
     {
       "path": "potencial_helicoidal.tex",
@@ -254,9 +246,8 @@
       "sha256": "6d4620261de03f24ec33edcec92ab4199a15d41a4016b188ba7bf8d1ea51043b",
       "git_blob_sha1": "2b223f4e1b1b07d80ce5de2388764c73ec13fcf4",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/lecture_02_helix.tex",
-      "previous_git_blob_sha1": "6856e66ac272cb9ac2ea6fa565a58744e6f17a8c",
-      "unchanged_from_baseline": false
+      "previous_git_blob_sha1": "2b223f4e1b1b07d80ce5de2388764c73ec13fcf4",
+      "unchanged_from_baseline": true
     },
     {
       "path": "references.bib",
@@ -264,26 +255,13 @@
       "sha256": "7c5dc6a83f7fd05d761213c0e83a6aeaf4a1f73b720a52b784d0f41d4e980e89",
       "git_blob_sha1": "966c3ccd6f196a27d2e908b83337439649ba4c3f",
       "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/references.bib",
       "previous_git_blob_sha1": "966c3ccd6f196a27d2e908b83337439649ba4c3f",
       "unchanged_from_baseline": true
-    },
-    {
-      "path": "verificar_html.py",
-      "bytes": 1548,
-      "sha256": "178a341a933f4028a4a19bd93765d5391317f5852a99c09293dbba3d9633543f",
-      "git_blob_sha1": "a25f245c94f1977b556b388ca636f8866f039d69",
-      "provenance": "Arquivo de código, documentação ou referência"
-    },
-    {
-      "path": "verify.py",
-      "bytes": 1866,
-      "sha256": "7c3bcd93fbe8393d7b55a4bb87df5dfb4c23af4cc99a98d4bdc6cd5fee1f47ce",
-      "git_blob_sha1": "653fa3803c47a14e135a945b6ecc0f77a76731d1",
-      "provenance": "Arquivo de código, documentação ou referência",
-      "previous_path": "cap_04_lagrangiana/potencial_helicoidal/verify.py",
-      "previous_git_blob_sha1": "653fa3803c47a14e135a945b6ecc0f77a76731d1",
-      "unchanged_from_baseline": true
     }
-  ]
+  ],
+  "validation": {
+    "reference_csv_and_reports": "byte-for-byte equal to published baseline",
+    "figures": "rasterized at 90 dpi; identical to published figures; retained original PDFs",
+    "videos": "regenerated by modelo.py videos; hashes in video_provenance.json"
+  }
 }
