@@ -1,11 +1,11 @@
 # Capítulo 1 — Fundamentos matemáticos e cinemática
 
-## Conteúdo
+## Ementa
 
-- 1.1. Espaços euclidianos, vetores e mudanças de base
-- 1.2. Curvas, triedro de Frenet e referenciais móveis
-- 1.3. Coordenadas curvilíneas e tensor métrico
-- 1.4. Campos vetoriais, potencial e forças conservativas
-- 1.5. Transformações lineares, espaços duais e tensores
+Este capítulo reúne os instrumentos matemáticos para descrever o movimento: espaços euclidianos, vetores, mudanças de base, curvas e referenciais móveis, coordenadas curvilíneas e métricas, campos vetoriais e conservatividade, transformações lineares, espaços duais e tensores. A ementa poderá ser ampliada conforme o desenvolvimento das aulas.
 
-[Índice geral](../) · [Bibliografia](../bibliografia/)
+## Aulas
+
+Nenhuma aula publicada neste capítulo.
+
+[Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

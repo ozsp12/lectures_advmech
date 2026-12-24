@@ -6,7 +6,7 @@ import numpy as np
 m,U0,b=1.,.6,7.5
 kappa=2*np.pi/b
 DT=1/480
-OUT=Path(__file__).resolve().parent/"recursos"
+OUT=Path(__file__).resolve().parent/"assets"
 
 def rhs(y):
     x,y,z,u,v,w=y

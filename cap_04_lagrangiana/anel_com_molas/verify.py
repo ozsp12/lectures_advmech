@@ -5,7 +5,7 @@ import numpy as np
 
 M, m, a, k, g = 2.4, .9, .95, 14., 9.81
 DT = 1 / 480
-OUT = Path(__file__).resolve().parent / "recursos"
+OUT = Path(__file__).resolve().parent / "assets"
 
 def rhs(state):
     X, q, v, w = state

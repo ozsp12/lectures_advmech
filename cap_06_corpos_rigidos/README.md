@@ -1,11 +1,11 @@
 # Capítulo 6 — Dinâmica dos corpos rígidos
 
-## Conteúdo
+## Ementa
 
-- 6.1. Tensor de inércia e eixos principais
-- 6.2. Rotações finitas, grupo SO(3), ângulos de Euler e velocidade angular
-- 6.3. Equações de Euler e movimento sem torque
-- 6.4. Instabilidade do eixo intermediário
-- 6.5. Pião simétrico pesado: precessão e nutação
+O movimento de corpos rígidos é estudado por meio do tensor de inércia, eixos principais, rotações finitas, grupo SO(3), ângulos de Euler e velocidade angular. Incluem-se as equações de Euler, movimento sem torque, instabilidade do eixo intermediário e dinâmica do pião, com precessão e nutação.
 
-[Índice geral](../) · [Bibliografia](../bibliografia/)
+## Aulas
+
+Nenhuma aula publicada neste capítulo.
+
+[Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

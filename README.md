@@ -3,9 +3,9 @@
 **Osvaldo L. Santos-Pereira, PhD**<br>
 Instituto de Física, Universidade Federal do Rio de Janeiro (UFRJ)
 
-Este projeto reúne notas de aula, apresentações, estudos de problemas físicos, simulações computacionais e referências bibliográficas de mecânica avançada. O conteúdo parte da cinemática e da mecânica newtoniana, desenvolve os formalismos lagrangiano e hamiltoniano e culmina no estudo da mecânica geométrica, da dinâmica não linear, dos sistemas contínuos e da mecânica relativística.
+Este projeto reúne notas de aula, estudos de problemas físicos, simulações computacionais e referências bibliográficas de mecânica avançada. O conteúdo parte da cinemática e da mecânica newtoniana, desenvolve os formalismos lagrangiano e hamiltoniano e culmina no estudo da mecânica geométrica, da dinâmica não linear, dos sistemas contínuos e da mecânica relativística.
 
-O material é destinado a estudantes de graduação avançada e pós-graduação em Física, Matemática e áreas afins. Pressupõe conhecimentos de cálculo diferencial e integral, álgebra linear e equações diferenciais ordinárias. As aulas serão numeradas independentemente dos capítulos e organizadas de acordo com o formalismo físico empregado.
+O material é destinado a estudantes de graduação avançada e pós-graduação em Física, Matemática e áreas afins. Pressupõe conhecimentos de cálculo diferencial e integral, álgebra linear e equações diferenciais ordinárias. Os capítulos têm ementas abertas, e as aulas são identificadas por tema, sem numeração. Cada aula inclui a nota e os recursos com documentação de proveniência.
 
 ## Sumário
 
@@ -24,10 +24,14 @@ O material é destinado a estudantes de graduação avançada e pós-graduação
 
 ## Aulas disponíveis
 
-| Aula | Tema | Material |
-|---|---|---|
-| 01 | Uma partícula em um anel preso a molas | [Nota, apresentação, simulações e códigos](cap_04_lagrangiana/aula_01_anel/) |
-| 02 | Movimento em um potencial helicoidal | [Nota, apresentação, simulações e códigos](cap_04_lagrangiana/aula_02_helice/) |
+| Aula | Conteúdo |
+|---|---|
+| [Anel com molas](cap_04_lagrangiana/anel_com_molas/) | Vínculos móveis e modos normais. |
+| [Potencial helicoidal](cap_04_lagrangiana/potencial_helicoidal/) | Simetria helicoidal e órbitas. |
+
+## Diretrizes
+
+[Organização das aulas, recursos e proveniência](DIRETRIZES.md).
 
 ## Bibliografia
 
@@ -54,4 +58,4 @@ O material é destinado a estudantes de graduação avançada e pós-graduação
 
 ---
 
-[Estrutura anterior do repositório (histórico)](https://github.com/ozsp12/lectures_advmech/tree/3de2da4be6b9d4ab46f3fd107f2f170464db825c)
+[Materiais históricos anteriores à diretriz (incluindo apresentações descontinuadas)](https://github.com/ozsp12/lectures_advmech/tree/638ae8f24b918696d0523765d4a6b6eb2ecf5e2e)

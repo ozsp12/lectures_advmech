@@ -1,13 +1,11 @@
 # Capítulo 7 — Mecânica hamiltoniana e geométrica
 
-## Conteúdo
+## Ementa
 
-- 7.1. Transformação de Legendre e equações de Hamilton
-- 7.2. Espaço de fase e fibrado cotangente
-- 7.3. Formas simpléticas e fluxos hamiltonianos
-- 7.4. Parênteses de Poisson e geradores
-- 7.5. Transformações canônicas
-- 7.6. Teorema de Liouville e densidades no espaço de fase
-- 7.7. Mapas de momento e redução por simetrias
+O formalismo hamiltoniano é construído a partir da transformação de Legendre e das equações de Hamilton, do espaço de fase e fibrado cotangente, das formas simpléticas, dos parênteses de Poisson, das transformações canônicas e do teorema de Liouville. A perspectiva geométrica inclui densidades no espaço de fase, mapas de momento e redução por simetrias.
 
-[Índice geral](../) · [Bibliografia](../bibliografia/)
+## Aulas
+
+Nenhuma aula publicada neste capítulo.
+
+[Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

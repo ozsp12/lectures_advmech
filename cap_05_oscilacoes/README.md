@@ -1,10 +1,11 @@
 # Capítulo 5 — Oscilações e estabilidade linear
 
-## Conteúdo
+## Ementa
 
-- 5.1. Oscilador harmônico, amortecimento e forças externas
-- 5.2. Ressonância e dissipação
-- 5.3. Equilíbrios e linearização
-- 5.4. Osciladores acoplados e modos normais
+O capítulo investiga oscilações harmônicas, amortecimento, forças externas, ressonância e dissipação, além da estabilidade linear de equilíbrios, oscilações acopladas e modos normais.
 
-[Índice geral](../) · [Bibliografia](../bibliografia/)
+## Aulas
+
+Nenhuma aula publicada neste capítulo.
+
+[Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

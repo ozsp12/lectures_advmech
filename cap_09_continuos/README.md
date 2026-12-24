@@ -1,10 +1,11 @@
 # Capítulo 9 — Sistemas contínuos e campos clássicos
 
-## Conteúdo
+## Ementa
 
-- 9.1. Limite contínuo de sistemas discretos e equação de ondas
-- 9.2. Densidades lagrangianas e equações de campo
-- 9.3. Condições de contorno
-- 9.4. Fluidos ideais, circulação e vorticidade
+O estudo de sistemas contínuos parte do limite de sistemas discretos e da equação de ondas, desenvolvendo densidades lagrangianas, equações de campo, condições de contorno e fluidos ideais, com circulação e vorticidade.
 
-[Índice geral](../) · [Bibliografia](../bibliografia/)
+## Aulas
+
+Nenhuma aula publicada neste capítulo.
+
+[Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)

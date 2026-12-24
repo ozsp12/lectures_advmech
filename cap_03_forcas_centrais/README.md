@@ -1,9 +1,11 @@
 # Capítulo 3 — Forças centrais e mecânica orbital
 
-## Conteúdo
+## Ementa
 
-- 3.1. Forças centrais, potenciais efetivos e estabilidade orbital
-- 3.2. Problema de Kepler e órbitas
-- 3.3. Espalhamento clássico
+Estudam-se forças centrais, potenciais efetivos, estabilidade e classificação de órbitas, o problema de Kepler e o espalhamento clássico, relacionando a geometria das trajetórias às leis de conservação.
 
-[Índice geral](../) · [Bibliografia](../bibliografia/)
+## Aulas
+
+Nenhuma aula publicada neste capítulo.
+
+[Índice geral](../) · [Diretrizes](../DIRETRIZES.md) · [Bibliografia](../bibliografia/)
